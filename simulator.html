@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>BJ Roaster - Factory Simulator Game</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    ::-webkit-scrollbar { display: none; }
+    body { -ms-overflow-style: none; scrollbar-width: none; }
+    .pb-safe { padding-bottom: env(safe-area-inset-bottom, 24px); }
+    @keyframes pulse-border {
+      0%, 100% { border-color: #000; }
+      50% { border-color: #9ca3af; }
+    }
+    .active-glow { animation: pulse-border 1.5s infinite; }
+  </style>
+</head>
+<body class="bg-white text-black font-sans antialiased selection:bg-gray-200">
+
+  <div id="app-layout" class="flex min-h-screen">
+    
+    <!-- 💻 Sidebar Desktop -->
+    <aside class="hidden md:flex flex-col w-64 fixed left-0 top-0 h-screen bg-white border-r border-gray-200 pt-7 pb-6 px-4 z-40 shadow-sm">
+      <div class="px-2 mb-7">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 bg-black text-white font-black flex items-center justify-center rounded-lg text-sm tracking-tighter">BJ</div>
+          <div>
+            <h2 class="text-sm font-black text-black tracking-tight leading-none">BJ ROASTER</h2>
+            <span class="text-[9px] font-bold text-gray-400 uppercase tracking-widest block mt-0.5">SIMULATOR MODE</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex-1 space-y-6 overflow-y-auto">
+        <div>
+          <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest px-3 mb-2">การปฏิบัติการ</p>
+          <nav class="space-y-1">
+            <a href="index.html" class="flex items-center gap-3 text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg font-bold text-xs transition">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg> หน้าแรก
+            </a>
+            <a href="planner.html" class="flex items-center gap-3 text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg font-bold text-xs transition">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.78.929l-.15.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg> ทำงานจริง
+            </a>
+            <a href="simulator.html" class="flex items-center gap-3 bg-black text-white px-3 py-2 rounded-lg font-bold text-xs transition shadow-sm">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" /></svg> เกมจำลองโรงคั่ว
+            </a>
+            <a href="stock.html" class="flex items-center gap-3 text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg font-bold text-xs transition">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg> สต๊อกสินค้า
+            </a>
+            <a href="report.html" class="flex items-center gap-3 text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg font-bold text-xs transition">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg> รายงาน
+            </a>
+          </nav>
+        </div>
+
+        <div class="p-3 bg-gray-50 rounded-xl border border-gray-200 space-y-2 text-[11px]">
+          <span class="font-black text-black uppercase block">สถานะเซิร์ฟเวอร์จำลอง</span>
+          <p class="text-gray-500">ทำงานในเบราว์เซอร์ 100% ไม่เชื่อมฐานข้อมูล Google Sheet จริง ทดสอบได้เต็มที่</p>
+          <button onclick="resetSimulator()" class="w-full py-1.5 bg-white hover:bg-gray-100 text-black border border-black rounded font-bold text-xs transition cursor-pointer">
+            รีเซ็ตโรงงานใหม่
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-gray-100">
+        <span class="text-[10px] font-bold text-gray-400 block px-3">BJ ROASTER SANDBOX v1.0</span>
+      </div>
+    </aside>
+
+    <!-- 🎮 พื้นที่เกมหลัก 🎮 -->
+    <main class="w-full md:ml-64 relative flex flex-col min-h-screen bg-gray-50/40">
+      
+      <!-- 🌟 HUD แถบสถานะเกมด้านบน 🌟 -->
+      <div class="sticky top-0 z-30 bg-white border-b-2 border-black px-4 md:px-6 py-3 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-4">
+            <div>
+              <span class="text-[9px] font-bold text-gray-400 uppercase block">SHIFT / DAY</span>
+              <b id="hud-day" class="text-base font-black text-black font-mono">วันที่ 1</b>
+            </div>
+            <div class="h-7 w-px bg-gray-200"></div>
+            <div>
+              <span class="text-[9px] font-bold text-gray-400 uppercase block">SCORE</span>
+              <b id="hud-score" class="text-base font-black text-black font-mono">0 pts</b>
+            </div>
+            <div class="h-7 w-px bg-gray-200"></div>
+            <div>
+              <span class="text-[9px] font-bold text-gray-400 uppercase block">REVENUE</span>
+              <b id="hud-revenue" class="text-base font-black text-black font-mono">0 ฿</b>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="spawnInboundTruck()" class="px-3 py-1.5 bg-white hover:bg-gray-100 text-black border border-black rounded-lg text-xs font-bold transition cursor-pointer active:scale-95">
+              + เรียกรถสารเข้า
+            </button>
+            <button onclick="spawnRandomOrder()" class="px-3 py-1.5 bg-white hover:bg-gray-100 text-black border border-black rounded-lg text-xs font-bold transition cursor-pointer active:scale-95">
+              + สุ่มออเดอร์ลูกค้า
+            </button>
+            <button onclick="openEndShiftModal()" class="px-4 py-1.5 bg-black hover:bg-gray-800 text-white rounded-lg text-xs font-bold transition cursor-pointer active:scale-95">
+              จบวัน & สรุปเกรด
+            </button>
+            <button onclick="resetSimulator()" class="md:hidden px-2.5 py-1.5 bg-gray-100 text-black rounded-lg text-xs font-bold">
+              รีเซ็ต
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 👇 กระดานโรงงาน & คิวงาน 👇 -->
+      <div class="p-4 md:p-6 pb-32 grid grid-cols-1 lg:grid-cols-12 gap-5 max-w-7xl w-full">
+        
+        <!-- 🏭 คอลัมน์ซ้าย (8 ส่วน): ผังโรงงาน 4 สเต็ป (Inbound -> Rack BJ -> Roast -> 7-11 Stock) -->
+        <div class="lg:col-span-8 space-y-5">
+
+          <!-- 1. ลานรับสินค้า (DOCK-STAGE) & แร็คคลังใหญ่ BJ -->
+          <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm space-y-4">
+            <div class="flex justify-between items-center border-b border-gray-100 pb-2">
+              <div>
+                <h3 class="text-sm font-black text-black">1. คลังสารดิบใหญ่ (DOCK-STAGE & RACK BJ)</h3>
+                <p class="text-[11px] text-gray-400">คลิกพาเลทที่ลาน DOCK เพื่อย้ายขึ้นแร็ค หรือคลิกพาเลทบนแร็คเพื่อเบิกเข้าโรงคั่ว</p>
+              </div>
+              <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-gray-100 text-black" id="dock-count-badge">ลานรับ: 0 พาเลท</span>
+            </div>
+
+            <!-- ลาน DOCK-STAGE -->
+            <div class="p-3 bg-gray-50 rounded-xl border border-dashed border-gray-400 space-y-2">
+              <span class="text-[10px] font-black text-gray-500 uppercase block">ลานพักรับเข้า DOCK-STAGE (ต้องเคลียร์ให้เป็น 0 ก่อนจบวัน)</span>
+              <div id="sim-dock-list" class="flex flex-wrap gap-2">
+                <span class="text-xs text-gray-400 py-1">ลานรับว่างเปล่า กด "+ เรียกรถสารเข้า" ด้านบนเพื่อรับสินค้า</span>
+              </div>
+            </div>
+
+            <!-- แร็ค BJ (จำลอง 12 ช่องหลักให้คลิกง่ายเต็มตา) -->
+            <div>
+              <span class="text-[10px] font-black text-gray-500 uppercase block mb-2">ผังแร็ค BJI (คลิกที่ช่องเพื่อเบิกสารเข้าเตา หรือวางพาเลท)</span>
+              <div id="sim-bj-rack-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+            </div>
+          </div>
+
+          <!-- 2. สายการผลิตโรงคั่ว (จุดร่อน -> สารเปิดค้าง -> เตาคั่ว -> ถังพัก RT-REST) -->
+          <div class="bg-white p-4 rounded-xl border-2 border-black shadow-sm space-y-4">
+            <div class="flex justify-between items-center border-b border-gray-100 pb-2">
+              <div>
+                <h3 class="text-sm font-black text-black">2. สายการผลิตหน้าเตาคั่ว (RT PRODUCTION FLOOR)</h3>
+                <p class="text-[11px] text-gray-400">เบิกกระสอบจากแร็ค BJ ➔ ร่อนหรือเข้าเตาคั่ว ➔ พักกาแฟสุกในถัง RT-REST</p>
+              </div>
+              <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-black text-white">กำลังเตา 25 kg/แบทช์</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+              <!-- ถังเปิดค้าง RT-OPEN-01 -->
+              <div class="p-3 bg-gray-50 rounded-xl border border-gray-200 space-y-1.5 flex flex-col justify-between">
+                <div>
+                  <span class="text-[10px] font-black text-gray-400 uppercase block">สารเปิดค้างหน้าเตา</span>
+                  <b class="text-xs font-mono font-black text-black">RT-OPEN-01</b>
+                </div>
+                <div id="sim-open-sack-box" class="py-1 text-[11px] text-gray-400">ว่าง (0 กระสอบ)</div>
+              </div>
+
+              <!-- จุดร่อนสาร RT-SIFT -->
+              <div class="p-3 bg-gray-50 rounded-xl border border-gray-200 space-y-1.5 flex flex-col justify-between">
+                <div>
+                  <span class="text-[10px] font-black text-gray-400 uppercase block">ถังสารสะอาดร่อนแล้ว</span>
+                  <b class="text-xs font-mono font-black text-black">RT-SIFT-01</b>
+                </div>
+                <div id="sim-sift-bin-box" class="py-1 text-[11px] text-gray-400">ว่าง (0.0 kg)</div>
+              </div>
+
+              <!-- ถังพักคลายก๊าซ RT-REST-01 -->
+              <div class="p-3 bg-gray-50 rounded-xl border-2 border-black space-y-1.5 flex flex-col justify-between">
+                <div>
+                  <span class="text-[10px] font-black text-gray-400 uppercase block">ถังพักกาแฟสุก 1</span>
+                  <b class="text-xs font-mono font-black text-black">RT-REST-01</b>
+                </div>
+                <div id="sim-rest-01-box" class="py-1 text-[11px] text-gray-400">ว่าง (พร้อมรับกาแฟคั่ว)</div>
+              </div>
+
+              <!-- ถังพักคลายก๊าซ RT-REST-02 -->
+              <div class="p-3 bg-gray-50 rounded-xl border-2 border-black space-y-1.5 flex flex-col justify-between">
+                <div>
+                  <span class="text-[10px] font-black text-gray-400 uppercase block">ถังพักกาแฟสุก 2</span>
+                  <b class="text-xs font-mono font-black text-black">RT-REST-02</b>
+                </div>
+                <div id="sim-rest-02-box" class="py-1 text-[11px] text-gray-400">ว่าง (พร้อมรับกาแฟคั่ว)</div>
+              </div>
+            </div>
+
+            <!-- แถบ Waste & Defect รวม -->
+            <div class="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-gray-100 text-[11px] text-gray-500">
+              <span>ถัง Defect สะสม <b class="font-mono text-black">PAL-DEF-01</b>: <b id="sim-defect-total" class="text-black font-black">0.0 kg</b></span>
+              <span>ขยะคัดทิ้งร่อนสาร: <b id="sim-sift-waste-total" class="text-black font-black">0.0 kg</b></span>
+              <span>เศษคั่วรอสมทบ <b class="font-mono text-black">RT-REM</b>: <b id="sim-remnant-total" class="text-black font-black">0.0 kg</b></span>
+            </div>
+          </div>
+
+          <!-- 3. คลังสินค้าสำเร็จรูป (7-Eleven Style SKU Stock Pool บนชั้น RT-PACK) -->
+          <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm space-y-3">
+            <div class="flex justify-between items-center border-b border-gray-100 pb-2">
+              <div>
+                <h3 class="text-sm font-black text-black">3. สต๊อกถุงกาแฟสำเร็จรูป (RT-PACK SKU POOL)</h3>
+                <p class="text-[11px] text-gray-400">กาแฟที่ยิงหมึก Inkjet และแพ็คเป็นถุงขนาด 250g / 500g / 1kg พร้อมหยิบส่งตัดออเดอร์</p>
+              </div>
+              <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-gray-100 text-black" id="pack-total-bags-badge">รวม: 0 ถุง</span>
+            </div>
+
+            <div id="sim-sku-pool-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div class="col-span-full py-4 text-center text-xs text-gray-400">ยังไม่มีสินค้าบนชั้นวาง RT-PACK (คลิกถังพัก RT-REST เพื่อแตกถุง)</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 📋 คอลัมน์ขวา (4 ส่วน): กระดานออเดอร์ลูกค้า (Planner) & บันทึกการปฏิบัติการ -->
+        <div class="lg:col-span-4 space-y-5">
+          
+          <!-- คิวออเดอร์ลูกค้า (7-Eleven Order Picking) -->
+          <div class="bg-white p-4 rounded-xl border-2 border-black shadow-sm space-y-3">
+            <div class="flex justify-between items-center border-b border-gray-100 pb-2">
+              <div>
+                <h3 class="text-sm font-black text-black">คิวออเดอร์ลูกค้า (PLANNER)</h3>
+                <p class="text-[10px] text-gray-400">หยิบถุงจาก RT-PACK เพื่อส่งมอบและรับคะแนน</p>
+              </div>
+              <span class="text-[10px] font-mono font-black px-2 py-0.5 rounded bg-black text-white" id="orders-pending-badge">ค้าง: 0</span>
+            </div>
+
+            <div id="sim-orders-list" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <!-- Log กิจกรรมโรงงานแบบ Live -->
+          <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm space-y-2">
+            <div class="flex justify-between items-center border-b border-gray-100 pb-1.5">
+              <h3 class="text-xs font-black text-black uppercase">ประวัติการทำงานในโรงงาน (LIVE LOG)</h3>
+              <span class="text-[10px] text-gray-400">ล่าสุด</span>
+            </div>
+            <div id="sim-activity-log" class="space-y-1.5 text-[11px] max-h-56 overflow-y-auto font-mono"></div>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 🎛️ MODAL 1: ยิงพาเลทขึ้นแร็ค BJ (Putaway Modal) 🎛️ -->
+  <!-- ========================================================================= -->
+  <div id="modal-putaway" style="display: none;" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border-2 border-black max-w-md w-full p-5 space-y-4">
+      <div class="flex justify-between items-center border-b border-gray-100 pb-2">
+        <h3 class="text-sm font-black text-black">ยิงพาเลทขึ้นแร็คจัดเก็บ (Putaway)</h3>
+        <button onclick="closeModal('modal-putaway')" class="font-bold text-lg">&times;</button>
+      </div>
+      <div class="p-3 bg-gray-50 rounded-xl border border-gray-200 text-xs">
+        <span class="text-gray-400 block">พาเลทที่เลือก:</span>
+        <b id="mdl-put-pallet-info" class="text-sm font-black text-black">-</b>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-black mb-1.5">เลือกช่องแร็ค BJI ที่ว่างเพื่อวางพาเลท:</label>
+        <div id="mdl-put-rack-options" class="grid grid-cols-4 gap-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 🔥 MODAL 2: เบิกสารเข้าจุดร่อน หรือ เตาคั่ว (Roast / Sift Modal) 🔥 -->
+  <!-- ========================================================================= -->
+  <div id="modal-roast" style="display: none;" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border-2 border-black max-w-md w-full p-5 space-y-4 text-xs">
+      <div class="flex justify-between items-center border-b border-gray-100 pb-2">
+        <h3 class="text-sm font-black text-black">เบิกสาร & สั่งคั่วกาแฟ (Roasting Station)</h3>
+        <button onclick="closeModal('modal-roast')" class="font-bold text-lg">&times;</button>
+      </div>
+
+      <div class="p-3 bg-gray-50 rounded-xl border border-gray-200">
+        <span class="text-gray-400 block">แหล่งสารดิบต้นทาง:</span>
+        <b id="mdl-roast-source-info" class="text-sm font-black text-black">-</b>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block font-bold text-black mb-1">เบิกมากี่กระสอบ:</label>
+          <input type="number" id="mdl-roast-sacks" min="1" value="1" oninput="calcSimRoastModal()" class="w-full px-3 py-2 border-2 border-black rounded-lg font-black text-center">
+        </div>
+        <div>
+          <label class="block font-bold text-black mb-1">นน. เทลงเตาคั่ว (kg):</label>
+          <input type="number" id="mdl-roast-green-w" step="1" value="25" oninput="calcSimRoastModal()" class="w-full px-3 py-2 border-2 border-black rounded-lg font-black text-center">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block font-bold text-black mb-1">ระดับการคั่ว:</label>
+          <select id="mdl-roast-level" class="w-full px-3 py-2 border border-gray-300 rounded-lg font-bold bg-white">
+            <option value="L">L (คั่วอ่อน)</option>
+            <option value="M" selected>M (คั่วกลาง)</option>
+            <option value="MD">MD (กลางเข้ม)</option>
+            <option value="D">D (คั่วเข้ม)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-bold text-black mb-1">ถังพักปลายทาง:</label>
+          <select id="mdl-roast-dest" class="w-full px-3 py-2 border border-gray-300 rounded-lg font-bold bg-white">
+            <option value="RT-REST-01">RT-REST-01</option>
+            <option value="RT-REST-02">RT-REST-02</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="mdl-roast-preview" class="p-3 bg-gray-100 rounded-lg text-[11px] font-medium space-y-1"></div>
+
+      <div class="flex gap-2">
+        <button onclick="executeSimSiftOnly()" id="btn-sim-sift" class="flex-1 py-3 bg-white hover:bg-gray-100 text-black border-2 border-black rounded-lg font-bold transition cursor-pointer">
+          ส่งไปร่อนสารก่อน
+        </button>
+        <button onclick="executeSimRoast()" class="flex-1 py-3 bg-black hover:bg-gray-800 text-white rounded-lg font-bold transition cursor-pointer">
+          คั่วลงถังพักทันที
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 📦 MODAL 3: แตกถังกาแฟสุกเป็นถุงหลายขนาดแบบ 7-Eleven (Pack & Split) 📦 -->
+  <!-- ========================================================================= -->
+  <div id="modal-pack" style="display: none;" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border-2 border-black max-w-lg w-full p-5 space-y-4 text-xs">
+      <div class="flex justify-between items-center border-b border-gray-100 pb-2">
+        <h3 class="text-sm font-black text-black">บรรจุ & แตกขนาดถุง (7-Eleven Multi-Size Pack)</h3>
+        <button onclick="closeModal('modal-pack')" class="font-bold text-lg">&times;</button>
+      </div>
+
+      <div class="p-3 bg-gray-50 rounded-xl border border-gray-200 flex justify-between items-center">
+        <div>
+          <span class="text-gray-400 block">กาแฟคั่วสุกในถังพัก:</span>
+          <b id="mdl-pack-bean-info" class="text-sm font-black text-black">-</b>
+        </div>
+        <b id="mdl-pack-avail-w" class="text-base font-black font-mono text-black">0.0 kg</b>
+      </div>
+
+      <div class="space-y-2.5">
+        <span class="font-bold text-black block">ระบุจำนวนถุงที่ต้องการยิงหมึก Inkjet & แพ็คขึ้นชั้น RT-PACK:</span>
+        
+        <div class="grid grid-cols-3 gap-2 items-center bg-gray-50 p-2.5 rounded-lg border border-gray-200">
+          <span class="font-bold text-black">ถุงขนาด 250g (0.25 kg)</span>
+          <input type="number" id="mdl-pack-q250" min="0" value="0" oninput="calcSimPackSplit()" class="px-2 py-1.5 border-2 border-black rounded text-center font-black">
+          <span class="text-right font-mono font-bold text-gray-600" id="mdl-pack-w250">0.0 kg</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 items-center bg-gray-50 p-2.5 rounded-lg border border-gray-200">
+          <span class="font-bold text-black">ถุงขนาด 500g (0.50 kg)</span>
+          <input type="number" id="mdl-pack-q500" min="0" value="0" oninput="calcSimPackSplit()" class="px-2 py-1.5 border-2 border-black rounded text-center font-black">
+          <span class="text-right font-mono font-bold text-gray-600" id="mdl-pack-w500">0.0 kg</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 items-center bg-gray-50 p-2.5 rounded-lg border border-gray-200">
+          <span class="font-bold text-black">ถุงขนาด 1kg (1.00 kg)</span>
+          <input type="number" id="mdl-pack-q1000" min="0" value="0" oninput="calcSimPackSplit()" class="px-2 py-1.5 border-2 border-black rounded text-center font-black">
+          <span class="text-right font-mono font-bold text-gray-600" id="mdl-pack-w1000">0.0 kg</span>
+        </div>
+      </div>
+
+      <div class="p-3 bg-gray-100 rounded-lg flex justify-between items-center font-bold">
+        <span>ใช้บรรจุรวม: <b id="mdl-pack-used-w" class="text-black">0.0 kg</b></span>
+        <span>เศษก้นถังเข้า RT-REM: <b id="mdl-pack-tail-w" class="text-black">0.0 kg</b></span>
+      </div>
+
+      <button onclick="executeSimPack()" id="btn-sim-pack-confirm" class="w-full py-3.5 bg-black hover:bg-gray-800 text-white rounded-lg font-bold text-sm transition cursor-pointer">
+        ยิงหมึก Inkjet & แพ็คขึ้นชั้นวาง RT-PACK
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 🏆 MODAL 4: สรุปผลจบกะ (End Shift Grade Modal) 🏆 -->
+  <!-- ========================================================================= -->
+  <div id="modal-endshift" style="display: none;" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border-4 border-black max-w-md w-full p-6 space-y-4 text-center">
+      <span class="text-[10px] font-black uppercase tracking-widest text-gray-400">END OF SHIFT REPORT</span>
+      <h2 class="text-xl font-black text-black">สรุปผลการบริหารโรงคั่ววันนี้</h2>
+      
+      <div class="py-4 bg-gray-50 rounded-xl border-2 border-black">
+        <span class="text-xs font-bold text-gray-500 block">เกรดประสิทธิภาพการทำงาน</span>
+        <b id="end-grade-letter" class="text-6xl font-black text-black block mt-1">A</b>
+        <p id="end-grade-comment" class="text-xs font-bold text-gray-600 mt-1">-</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 text-xs text-left">
+        <div class="p-2.5 bg-gray-50 rounded border border-gray-200">ออเดอร์ที่ส่งมอบแล้ว: <b id="end-orders-done" class="float-right">0</b></div>
+        <div class="p-2.5 bg-gray-50 rounded border border-gray-200">ลาน DOCK คงค้าง: <b id="end-dock-left" class="float-right">0</b></div>
+        <div class="p-2.5 bg-gray-50 rounded border border-gray-200">คะแนนกะนี้: <b id="end-score" class="float-right">0</b></div>
+        <div class="p-2.5 bg-gray-50 rounded border border-gray-200">รายได้จำลอง: <b id="end-revenue" class="float-right">0 ฿</b></div>
+      </div>
+
+      <div class="flex gap-2 pt-2">
+        <button onclick="proceedToNextDay()" class="flex-1 py-3 bg-black text-white rounded-lg font-bold text-xs cursor-pointer">
+          ลุยต่อวันที่ถัดไป ➔
+        </button>
+        <button onclick="closeModal('modal-endshift')" class="px-4 py-3 bg-gray-100 text-black rounded-lg font-bold text-xs cursor-pointer">
+          ปิด
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 📱 Bottom Navigation มือถือ -->
+  <div id="bottom-nav" class="fixed bottom-0 w-full bg-white border-t border-gray-200 pb-safe z-50 md:hidden shadow-lg">
+    <div class="flex justify-around items-center pt-2.5 pb-1 px-1">
+      <div onclick="window.location.href='index.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 cursor-pointer"><span class="text-[10px] font-medium">หน้าแรก</span></div>
+      <div onclick="window.location.href='planner.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 cursor-pointer"><span class="text-[10px] font-medium">ทำงานจริง</span></div>
+      <div class="flex flex-col items-center justify-center w-[20%] text-black cursor-pointer"><span class="text-[10px] font-black underline">Simulator</span></div>
+      <div onclick="window.location.href='stock.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 cursor-pointer"><span class="text-[10px] font-medium">สต๊อก</span></div>
+      <div onclick="window.location.href='report.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 cursor-pointer"><span class="text-[10px] font-medium">รายงาน</span></div>
+    </div>
+  </div>
+
+  <script>
+    // 🔊 เสียงติ๊ดสแกนเนอร์จำลอง (Web Audio API - ไม่ต้องพึ่งไฟล์นอก)
+    let audioCtx = null;
+    function playBeep(freq = 1350, duration = 0.07) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch(e) {}
+    }
+
+    // 🌟 โครงสร้าง State เกมทั้งหมด 🌟
+    const DEFAULT_RACK_SLOTS = [
+      "BJI01A", "BJI01B", "BJI01C", "BJI01D", "BJI01E", "BJI01F",
+      "BJI02A", "BJI02B", "BJI02C", "BJI02D", "BJI02E", "BJI02F"
+    ];
+
+    let simState = {};
+    let activePutawayPalletId = null;
+    let activeRoastSource = null;
+    let activePackRestId = null;
+
+    function initDefaultState() {
+      return {
+        day: 1,
+        score: 0,
+        revenue: 0,
+        ordersFulfilledCount: 0,
+        woCounter: 1,
+        dock: [
+          { id: "PAL-AD05-01", bean: "AD05 ปางขอน", short: "AD05", weight: 200, sacks: 4, lot: "LOT-2609-AD01" }
+        ],
+        racks: {
+          "BJI01A": { id: "PAL-PY-01", bean: "PY พะเยา", short: "PY", weight: 200, sacks: 5, lot: "LOT-2609-PY01" },
+          "BJI01B": { id: "PAL-L-01", bean: "L ลาวโบลาเวน", short: "L", weight: 150, sacks: 3, lot: "LOT-2609-L01" }
+        },
+        openSack: null, // { bean, short, weight, lot }
+        siftBin: null,  // { bean, short, weight, lot }
+        restBins: {
+          "RT-REST-01": null,
+          "RT-REST-02": null
+        },
+        defectTotal: 0,
+        siftWasteTotal: 0,
+        remnantTotal: 0,
+        skuPool: {
+          // Key format: "SHORT-LEVEL|SIZE" e.g. "AD05-M|250g"
+        },
+        orders: [
+          { id: "ORD-01", customer: "คุณลี", type: "SINGLE", items: [{ sku: "AD05-M", size: "250g", bags: 20 }], reward: 4500, status: "Open" },
+          { id: "ORD-02", customer: "พี่กานต์", type: "SINGLE", items: [{ sku: "PY-M", size: "500g", bags: 10 }], reward: 3200, status: "Open" },
+          { id: "ORD-03", customer: "คุณเนิส (Blend 68:32)", type: "BLEND", items: [{ sku: "PY-D", size: "250g", bags: 14 }, { sku: "PY-MD", size: "250g", bags: 6 }], reward: 5500, status: "Open" }
+        ],
+        logs: ["เริ่มกะวันที่ 1: ยินดีต้อนรับสู่โรงคั่วจำลอง BJ Roaster"]
+      };
+    }
+
+    window.onload = function() {
+      const saved = localStorage.getItem('bj_sim_state_v1');
+      if (saved) {
+        try { simState = JSON.parse(saved); } catch(e) { simState = initDefaultState(); }
+      } else {
+        simState = initDefaultState();
+      }
+      renderAll();
+    };
+
+    function saveAndRender() {
+      localStorage.setItem('bj_sim_state_v1', JSON.stringify(simState));
+      renderAll();
+    }
+
+    function addLog(msg) {
+      const time = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      simState.logs.unshift(`[${time}] ${msg}`);
+      if(simState.logs.length > 30) simState.logs.pop();
+    }
+
+    function resetSimulator() {
+      if(!confirm("ต้องการรีเซ็ตโรงงานจำลองกลับไปเริ่มต้นวันที่ 1 ใช่หรือไม่?")) return;
+      playBeep(800, 0.1);
+      simState = initDefaultState();
+      saveAndRender();
+    }
+
+    // 🎨 เรนเดอร์หน้าจอเกมทั้งหมด 🎨
+    function renderAll() {
+      // HUD
+      document.getElementById('hud-day').innerText = `วันที่ ${simState.day}`;
+      document.getElementById('hud-score').innerText = `${simState.score} pts`;
+      document.getElementById('hud-revenue').innerText = `${simState.revenue.toLocaleString()} ฿`;
+
+      // Dock
+      const dockEl = document.getElementById('sim-dock-list');
+      document.getElementById('dock-count-badge').innerText = `ลานรับ: ${simState.dock.length} พาเลท`;
+      if(simState.dock.length === 0) {
+        dockEl.innerHTML = `<span class="text-xs text-gray-400 py-1">ลานรับว่างเปล่า (สะอาดสมบูรณ์)</span>`;
+      } else {
+        dockEl.innerHTML = simState.dock.map(p => `
+          <button onclick="openPutawayModal('${p.id}')" class="px-3 py-2 bg-white border-2 border-black rounded-lg text-left shadow-sm hover:bg-gray-100 transition active-glow cursor-pointer">
+            <span class="text-[9px] font-mono font-bold text-gray-400 block">${p.id}</span>
+            <b class="text-xs font-black text-black">${p.bean}</b>
+            <span class="text-[10px] font-bold text-black block">${p.weight} kg (${p.sacks} กระสอบ) ➔ คลิกขึ้นแร็ค</span>
+          </button>
+        `).join('');
+      }
+
+      // BJ Racks
+      const rackGrid = document.getElementById('sim-bj-rack-grid');
+      rackGrid.innerHTML = DEFAULT_RACK_SLOTS.map(slot => {
+        const item = simState.racks[slot];
+        if(item && item.weight > 0) {
+          return `
+            <button onclick="openRoastModal('RACK', '${slot}')" class="p-2 bg-black text-white rounded-lg text-left hover:bg-gray-800 transition cursor-pointer flex flex-col justify-between min-h-[76px]">
+              <div class="flex justify-between items-center w-full">
+                <span class="font-mono font-black text-[10px] text-gray-300">${slot}</span>
+                <span class="text-[9px] bg-white text-black px-1 rounded font-bold">${item.sacks} กส.</span>
+              </div>
+              <div>
+                <b class="text-[11px] font-bold block leading-tight truncate">${item.short}</b>
+                <span class="text-[10px] font-mono text-gray-300">${item.weight.toFixed(0)} kg</span>
+              </div>
+            </button>`;
+        } else {
+          return `
+            <div class="p-2 bg-gray-50 border border-gray-200 rounded-lg text-center flex flex-col items-center justify-center min-h-[76px] text-gray-400">
+              <span class="font-mono font-bold text-[10px]">${slot}</span>
+              <span class="text-[9px]">ว่าง</span>
+            </div>`;
+        }
+      }).join('');
+
+      // Open Sack RT-OPEN-01
+      const openBox = document.getElementById('sim-open-sack-box');
+      if(simState.openSack && simState.openSack.weight > 0) {
+        openBox.innerHTML = `
+          <button onclick="openRoastModal('OPEN', 'RT-OPEN-01')" class="w-full p-2 bg-black text-white rounded-lg text-left font-bold cursor-pointer">
+            <div>${simState.openSack.bean}</div>
+            <div class="font-mono text-[10px] text-gray-300">1 กระสอบ (${simState.openSack.weight.toFixed(1)} kg) ➔ คลิกคั่ว</div>
+          </button>`;
+      } else {
+        openBox.innerHTML = `<span class="text-gray-400">ว่าง (0 กระสอบ)</span>`;
+      }
+
+      // Sift Bin RT-SIFT-01
+      const siftBox = document.getElementById('sim-sift-bin-box');
+      if(simState.siftBin && simState.siftBin.weight > 0) {
+        siftBox.innerHTML = `
+          <button onclick="openRoastModal('SIFT', 'RT-SIFT-01')" class="w-full p-2 bg-black text-white rounded-lg text-left font-bold cursor-pointer">
+            <div>${simState.siftBin.bean}</div>
+            <div class="font-mono text-[10px] text-gray-300">${simState.siftBin.weight.toFixed(1)} kg ➔ คลิกเข้าเตา</div>
+          </button>`;
+      } else {
+        siftBox.innerHTML = `<span class="text-gray-400">ว่าง (0.0 kg)</span>`;
+      }
+
+      // Resting Bins RT-REST-01 & 02
+      ['RT-REST-01', 'RT-REST-02'].forEach(binId => {
+        const el = document.getElementById(binId === 'RT-REST-01' ? 'sim-rest-01-box' : 'sim-rest-02-box');
+        const bin = simState.restBins[binId];
+        if(bin && bin.weight > 0) {
+          el.innerHTML = `
+            <button onclick="openPackModal('${binId}')" class="w-full p-2 bg-black text-white rounded-lg text-left font-bold cursor-pointer hover:bg-gray-800">
+              <div class="font-mono text-[9px] text-gray-300">${bin.wo}</div>
+              <div>${bin.short}-${bin.level}</div>
+              <div class="font-mono text-xs">${bin.weight.toFixed(1)} kg ➔ คลิกแพ็ค</div>
+            </button>`;
+        } else {
+          el.innerHTML = `<span class="text-gray-400">ว่าง (พร้อมรับกาแฟคั่ว)</span>`;
+        }
+      });
+
+      // Totals
+      document.getElementById('sim-defect-total').innerText = `${simState.defectTotal.toFixed(1)} kg`;
+      document.getElementById('sim-sift-waste-total').innerText = `${simState.siftWasteTotal.toFixed(1)} kg`;
+      document.getElementById('sim-remnant-total').innerText = `${simState.remnantTotal.toFixed(1)} kg`;
+
+      // 7-Eleven SKU Pool RT-PACK
+      const skuGrid = document.getElementById('sim-sku-pool-grid');
+      const skuKeys = Object.keys(simState.skuPool).filter(k => simState.skuPool[k] > 0);
+      let totalBags = 0;
+
+      if(skuKeys.length === 0) {
+        skuGrid.innerHTML = `<div class="col-span-full py-4 text-center text-xs text-gray-400">ยังไม่มีสินค้าบนชั้นวาง RT-PACK (คลิกถังพัก RT-REST เพื่อแตกถุง)</div>`;
+      } else {
+        skuGrid.innerHTML = skuKeys.map(key => {
+          const [sku, size] = key.split('|');
+          const qty = simState.skuPool[key];
+          totalBags += qty;
+          return `
+            <div class="p-3 bg-gray-50 border border-gray-300 rounded-xl flex flex-col justify-between">
+              <div class="flex justify-between items-center">
+                <span class="font-black text-xs text-black">${sku}</span>
+                <span class="text-[10px] font-mono font-bold bg-white px-1.5 py-0.5 border border-gray-200 rounded">${size}</span>
+              </div>
+              <div class="mt-2 pt-1.5 border-t border-gray-200 flex justify-between items-baseline">
+                <span class="text-[10px] text-gray-500">คงเหลือ:</span>
+                <b class="text-sm font-black text-black font-mono">${qty} ถุง</b>
+              </div>
+            </div>`;
+        }).join('');
+      }
+      document.getElementById('pack-total-bags-badge').innerText = `รวม: ${totalBags} ถุง`;
+
+      // Orders List
+      const ordersEl = document.getElementById('sim-orders-list');
+      const openOrders = simState.orders.filter(o => o.status === "Open");
+      document.getElementById('orders-pending-badge').innerText = `ค้าง: ${openOrders.length}`;
+
+      if(simState.orders.length === 0) {
+        ordersEl.innerHTML = `<div class="py-6 text-center text-xs text-gray-400">ไม่มีออเดอร์ค้าง กด "+ สุ่มออเดอร์ลูกค้า"</div>`;
+      } else {
+        ordersEl.innerHTML = simState.orders.map(o => {
+          const isDone = o.status === "Fulfilled";
+          // Check stock availability
+          const canFulfill = !isDone && o.items.every(it => (simState.skuPool[`${it.sku}|${it.size}`] || 0) >= it.bags);
+
+          return `
+            <div class="p-3 rounded-xl border ${isDone ? 'bg-gray-100 border-gray-200 opacity-60' : 'bg-white border-black'} space-y-2 text-xs">
+              <div class="flex justify-between items-center">
+                <b class="font-black text-black">${o.customer}</b>
+                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded ${isDone ? 'bg-black text-white' : 'bg-gray-100 text-black'}">${isDone ? 'ส่งมอบแล้ว' : o.id}</span>
+              </div>
+              <div class="space-y-1 text-[11px]">
+                ${o.items.map(it => {
+                  const have = simState.skuPool[`${it.sku}|${it.size}`] || 0;
+                  const ok = have >= it.bags;
+                  return `<div class="flex justify-between">
+                    <span class="font-bold text-gray-700">${it.sku} (${it.size})</span>
+                    <span class="font-mono font-bold ${isDone ? 'text-gray-500' : (ok ? 'text-black' : 'text-gray-400')}">สั่ง ${it.bags} ถุง ${!isDone ? `(มี ${have})` : ''}</span>
+                  </div>`;
+                }).join('')}
+              </div>
+              ${!isDone ? `
+                <button onclick="executePickAndShip('${o.id}')" class="w-full py-2 rounded-lg font-bold text-xs transition cursor-pointer ${canFulfill ? 'bg-black hover:bg-gray-800 text-white' : 'bg-gray-100 text-gray-400 cursor-not-allowed'}" ${!canFulfill ? 'disabled' : ''}>
+                  ${canFulfill ? `หยิบจากชั้นวาง & ส่งมอบ (+${o.reward.toLocaleString()} ฿)` : 'ของบนชั้นวาง RT-PACK ยังไม่ครบ'}
+                </button>` : ''}
+            </div>`;
+        }).join('');
+      }
+
+      // Logs
+      document.getElementById('sim-activity-log').innerHTML = simState.logs.map(l => `<div class="text-gray-600 border-b border-gray-50 pb-1">${l}</div>`).join('');
+    }
+
+    // 🚚 1. เรียกรถสารเข้าลาน DOCK 🚚
+    function spawnInboundTruck() {
+      playBeep(1100, 0.08);
+      const presets = [
+        { bean: "AD05 ปางขอน", short: "AD05", weight: 200, sacks: 4, lot: `LOT-AD-${simState.day}${Math.floor(Math.random()*90)}` },
+        { bean: "PY พะเยา", short: "PY", weight: 160, sacks: 4, lot: `LOT-PY-${simState.day}${Math.floor(Math.random()*90)}` },
+        { bean: "BS บราซิลซานโตส", short: "BS", weight: 150, sacks: 5, lot: `LOT-BS-${simState.day}${Math.floor(Math.random()*90)}` }
+      ];
+      const pick = presets[Math.floor(Math.random() * presets.length)];
+      const palId = `PAL-${pick.short}-${Date.now().toString().slice(-3)}`;
+
+      simState.dock.push({ id: palId, bean: pick.bean, short: pick.short, weight: pick.weight, sacks: pick.sacks, lot: pick.lot });
+      addLog(`รถบรรทุกนำสาร [${pick.bean}] (${pick.weight} kg) ลงที่ลาน DOCK-STAGE`);
+      saveAndRender();
+    }
+
+    // 🏗️ ยิงพาเลทขึ้นแร็ค BJ 🏗️
+    function openPutawayModal(palletId) {
+      playBeep();
+      activePutawayPalletId = palletId;
+      const pal = simState.dock.find(p => p.id === palletId);
+      if(!pal) return;
+
+      document.getElementById('mdl-put-pallet-info').innerText = `[${pal.id}] ${pal.bean} (${pal.weight} kg / ${pal.sacks} กระสอบ)`;
+      const optBox = document.getElementById('mdl-put-rack-options');
+      optBox.innerHTML = DEFAULT_RACK_SLOTS.map(slot => {
+        const occupied = simState.racks[slot] && simState.racks[slot].weight > 0;
+        if(occupied) {
+          return `<button disabled class="py-2 bg-gray-200 text-gray-400 rounded font-mono text-[10px] font-bold cursor-not-allowed">${slot} (เต็ม)</button>`;
+        } else {
+          return `<button onclick="executePutaway('${slot}')" class="py-2 bg-black hover:bg-gray-800 text-white rounded font-mono text-[10px] font-bold cursor-pointer">${slot}</button>`;
+        }
+      }).join('');
+
+      document.getElementById('modal-putaway').style.display = 'flex';
+    }
+
+    function executePutaway(slot) {
+      playBeep(1500, 0.08);
+      const idx = simState.dock.findIndex(p => p.id === activePutawayPalletId);
+      if(idx > -1) {
+        const pal = simState.dock.splice(idx, 1)[0];
+        simState.racks[slot] = pal;
+        simState.score += 20;
+        addLog(`ย้าย [${pal.id}] จากลาน DOCK ขึ้นแร็ค [${slot}] (+20 pts)`);
+        closeModal('modal-putaway');
+        saveAndRender();
+      }
+    }
+
+    // 🔥 2. เบิกสารเข้าเตา / ร่อนสาร 🔥
+    function openRoastModal(type, key) {
+      playBeep();
+      activeRoastSource = { type, key };
+      let item = null;
+      let maxSacks = 1;
+      let maxWeight = 0;
+
+      if(type === 'RACK') {
+        item = simState.racks[key];
+        maxSacks = item.sacks;
+        maxWeight = item.weight;
+        document.getElementById('btn-sim-sift').style.display = 'block';
+      } else if(type === 'OPEN') {
+        item = simState.openSack;
+        maxSacks = 1;
+        maxWeight = item.weight;
+        document.getElementById('btn-sim-sift').style.display = 'none';
+      } else if(type === 'SIFT') {
+        item = simState.siftBin;
+        maxSacks = 1;
+        maxWeight = item.weight;
+        document.getElementById('btn-sim-sift').style.display = 'none';
+      }
+
+      document.getElementById('mdl-roast-source-info').innerText = `[${key}] ${item.bean} (มีอยู่ ${maxWeight.toFixed(1)} kg / ${maxSacks} กระสอบ)`;
+      document.getElementById('mdl-roast-sacks').value = 1;
+      document.getElementById('mdl-roast-sacks').max = maxSacks;
+      document.getElementById('mdl-roast-sacks').disabled = (type !== 'RACK');
+      document.getElementById('mdl-roast-green-w').value = Math.min(25, maxWeight);
+
+      calcSimRoastModal();
+      document.getElementById('modal-roast').style.display = 'flex';
+    }
+
+    function calcSimRoastModal() {
+      const { type, key } = activeRoastSource;
+      let item = type === 'RACK' ? simState.racks[key] : (type === 'OPEN' ? simState.openSack : simState.siftBin);
+      const avgSackW = type === 'RACK' ? (item.weight / item.sacks) : item.weight;
+      const pickedSacks = parseInt(document.getElementById('mdl-roast-sacks').value) || 1;
+      const pickedW = pickedSacks * avgSackW;
+      const roastGreenW = parseFloat(document.getElementById('mdl-roast-green-w').value) || 0;
+      const openLeft = pickedW - roastGreenW;
+      const estRoasted = roastGreenW * 0.85; // ~15% loss
+
+      const prevEl = document.getElementById('mdl-roast-preview');
+      if(roastGreenW > pickedW) {
+        prevEl.innerHTML = `<span class="text-red-600 font-bold">น้ำหนักเข้าเตาเกินกว่าที่เบิกมา (${pickedW.toFixed(1)} kg) กรุณาเพิ่มกระสอบ!</span>`;
+      } else {
+        prevEl.innerHTML = `
+          <div>• นน. ที่เบิกมา: <b>${pickedW.toFixed(1)} kg</b> (เข้าเตา ${roastGreenW.toFixed(1)} kg)</div>
+          <div>• คาดว่าจะได้กาแฟดีคั่วสุก: <b>~${estRoasted.toFixed(1)} kg</b></div>
+          ${openLeft > 0 ? `<div class="text-black font-bold">• เศษสารเปิดค้าง: <b>1 กระสอบ (${openLeft.toFixed(1)} kg) ➔ เข้า RT-OPEN-01</b></div>` : ''}
+        `;
+      }
+    }
+
+    function executeSimSiftOnly() {
+      const { key } = activeRoastSource;
+      const item = simState.racks[key];
+      const avgSackW = item.weight / item.sacks;
+      const pickedSacks = parseInt(document.getElementById('mdl-roast-sacks').value) || 1;
+      if(pickedSacks > item.sacks) return alert("จำนวนกระสอบไม่พอ");
+
+      const pickedW = pickedSacks * avgSackW;
+      const wasteW = parseFloat((pickedW * 0.02).toFixed(2)); // ~2% waste
+      const cleanW = pickedW - wasteW;
+
+      // Deduct from BJ
+      item.sacks -= pickedSacks;
+      item.weight -= pickedW;
+      if(item.sacks <= 0 || item.weight <= 0.1) delete simState.racks[key];
+
+      // Put in Sift bin
+      simState.siftBin = { bean: item.bean, short: item.short, weight: (simState.siftBin ? simState.siftBin.weight : 0) + cleanW, lot: item.lot };
+      simState.siftWasteTotal += wasteW;
+      simState.score += 15;
+
+      playBeep(1400, 0.08);
+      addLog(`ร่อนสาร [${item.bean}] ${pickedSacks} กระสอบ ➔ ได้สารสะอาด ${cleanW.toFixed(1)} kg (ขยะ ${wasteW} kg)`);
+      closeModal('modal-roast');
+      saveAndRender();
+    }
+
+    function executeSimRoast() {
+      const { type, key } = activeRoastSource;
+      let item = type === 'RACK' ? simState.racks[key] : (type === 'OPEN' ? simState.openSack : simState.siftBin);
+
+      const destBin = document.getElementById('mdl-roast-dest').value;
+      if(simState.restBins[destBin] && simState.restBins[destBin].weight > 0) {
+        return alert(`ถังพัก ${destBin} มีกาแฟค้างอยู่! กรุณาแพ็คเคลียร์ถังให้ว่างก่อน`);
+      }
+
+      const avgSackW = type === 'RACK' ? (item.weight / item.sacks) : item.weight;
+      const pickedSacks = type === 'RACK' ? (parseInt(document.getElementById('mdl-roast-sacks').value) || 1) : 1;
+      const pickedW = pickedSacks * avgSackW;
+      const roastGreenW = parseFloat(document.getElementById('mdl-roast-green-w').value) || 0;
+
+      if(roastGreenW <= 0 || roastGreenW > pickedW + 0.1) return alert("น้ำหนักเข้าเตาไม่ถูกต้อง");
+
+      const level = document.getElementById('mdl-roast-level').value;
+      const openLeft = pickedW - roastGreenW;
+
+      // Deduct source
+      if(type === 'RACK') {
+        item.sacks -= pickedSacks;
+        item.weight -= pickedW;
+        if(item.sacks <= 0 || item.weight <= 0.1) delete simState.racks[key];
+      } else if(type === 'OPEN') {
+        simState.openSack = null;
+      } else if(type === 'SIFT') {
+        item.weight -= roastGreenW;
+        if(item.weight <= 0.1) simState.siftBin = null;
+      }
+
+      // Handle open sack remainder
+      if(openLeft > 0.1 && type === 'RACK') {
+        simState.openSack = { bean: item.bean, short: item.short, weight: openLeft, lot: item.lot };
+      }
+
+      // Calculate realistic roast yield
+      const lossRate = 0.145; // 14.5% roast loss
+      const defectW = parseFloat((roastGreenW * 0.015).toFixed(2)); // 1.5% defect
+      const goodW = parseFloat(((roastGreenW * (1 - lossRate)) - defectW).toFixed(2));
+
+      const woNum = `WO-R${simState.day}${String(simState.woCounter++).padStart(2, '0')}`;
+      simState.defectTotal += defectW;
+      simState.restBins[destBin] = { wo: woNum, bean: item.bean, short: item.short, level: level, weight: goodW, lot: item.lot };
+      simState.score += 30;
+
+      playBeep(1600, 0.1);
+      addLog(`คั่ว [${woNum}] ${item.short}-${level} เข้า ${roastGreenW} kg ➔ ได้กาแฟดี ${goodW} kg เข้า [${destBin}] (+30 pts)`);
+      closeModal('modal-roast');
+      saveAndRender();
+    }
+
+    // 📦 3. แพ็คแตกถุงแบบ 7-Eleven 📦
+    function openPackModal(binId) {
+      playBeep();
+      activePackRestId = binId;
+      const bin = simState.restBins[binId];
+      if(!bin) return;
+
+      document.getElementById('mdl-pack-bean-info').innerText = `[${bin.wo}] ${bin.short}-${bin.level} (Lot: ${bin.lot})`;
+      document.getElementById('mdl-pack-avail-w').innerText = `${bin.weight.toFixed(2)} kg`;
+      document.getElementById('mdl-pack-q250').value = 0;
+      document.getElementById('mdl-pack-q500').value = 0;
+      document.getElementById('mdl-pack-q1000').value = 0;
+
+      calcSimPackSplit();
+      document.getElementById('modal-pack').style.display = 'flex';
+    }
+
+    function calcSimPackSplit() {
+      const bin = simState.restBins[activePackRestId];
+      const q250 = parseInt(document.getElementById('mdl-pack-q250').value) || 0;
+      const q500 = parseInt(document.getElementById('mdl-pack-q500').value) || 0;
+      const q1000 = parseInt(document.getElementById('mdl-pack-q1000').value) || 0;
+
+      const w250 = q250 * 0.25;
+      const w500 = q500 * 0.50;
+      const w1000 = q1000 * 1.00;
+      const totalUsed = w250 + w500 + w1000;
+      const tail = bin.weight - totalUsed;
+
+      document.getElementById('mdl-pack-w250').innerText = `${w250.toFixed(2)} kg`;
+      document.getElementById('mdl-pack-w500').innerText = `${w500.toFixed(2)} kg`;
+      document.getElementById('mdl-pack-w1000').innerText = `${w1000.toFixed(2)} kg`;
+      document.getElementById('mdl-pack-used-w').innerText = `${totalUsed.toFixed(2)} kg`;
+      document.getElementById('mdl-pack-tail-w').innerText = `${tail.toFixed(2)} kg`;
+
+      const btn = document.getElementById('btn-sim-pack-confirm');
+      if(totalUsed > bin.weight + 0.01) {
+        btn.disabled = true;
+        btn.innerText = "น้ำหนักบรรจุเกินกว่ากาแฟที่มีในถัง!";
+        btn.className = "w-full py-3.5 bg-red-600 text-white rounded-lg font-bold text-sm cursor-not-allowed";
+      } else {
+        btn.disabled = false;
+        btn.innerText = "ยิงหมึก Inkjet & แพ็คขึ้นชั้นวาง RT-PACK";
+        btn.className = "w-full py-3.5 bg-black hover:bg-gray-800 text-white rounded-lg font-bold text-sm transition cursor-pointer";
+      }
+    }
+
+    function executeSimPack() {
+      const bin = simState.restBins[activePackRestId];
+      const q250 = parseInt(document.getElementById('mdl-pack-q250').value) || 0;
+      const q500 = parseInt(document.getElementById('mdl-pack-q500').value) || 0;
+      const q1000 = parseInt(document.getElementById('mdl-pack-q1000').value) || 0;
+      const totalUsed = (q250 * 0.25) + (q500 * 0.5) + (q1000 * 1.0);
+      if(totalUsed <= 0) return alert("กรุณาระบุจำนวนถุงอย่างน้อย 1 ขนาด");
+
+      const skuPrefix = `${bin.short}-${bin.level}`;
+      if(q250 > 0) simState.skuPool[`${skuPrefix}|250g`] = (simState.skuPool[`${skuPrefix}|250g`] || 0) + q250;
+      if(q500 > 0) simState.skuPool[`${skuPrefix}|500g`] = (simState.skuPool[`${skuPrefix}|500g`] || 0) + q500;
+      if(q1000 > 0) simState.skuPool[`${skuPrefix}|1kg`] = (simState.skuPool[`${skuPrefix}|1kg`] || 0) + q1000;
+
+      const tail = bin.weight - totalUsed;
+      if(tail > 0) simState.remnantTotal += tail;
+
+      // Clear Rest Bin
+      simState.restBins[activePackRestId] = null;
+      simState.score += 25;
+
+      playBeep(1700, 0.08);
+      addLog(`แพ็ค [${bin.wo}] ขึ้นชั้น RT-PACK (250g:${q250}, 500g:${q500}, 1kg:${q1000}) เศษ ${tail.toFixed(1)}kg ➔ RT-REM`);
+      closeModal('modal-pack');
+      saveAndRender();
+    }
+
+    // 🚚 4. หยิบส่งมอบตัดยอด Planner แบบ 7-Eleven 🚚
+    function executePickAndShip(orderId) {
+      const order = simState.orders.find(o => o.id === orderId);
+      if(!order || order.status === "Fulfilled") return;
+
+      // Deduct from SKU pool
+      order.items.forEach(it => {
+        simState.skuPool[`${it.sku}|${it.size}`] -= it.bags;
+      });
+
+      order.status = "Fulfilled";
+      simState.ordersFulfilledCount++;
+      simState.revenue += order.reward;
+      simState.score += 100;
+
+      playBeep(1900, 0.12);
+      addLog(`ส่งมอบออเดอร์ [${order.id}] ของ [${order.customer}] สำเร็จ! (+100 pts, +${order.reward.toLocaleString()} ฿)`);
+      saveAndRender();
+    }
+
+    // 🎲 สุ่มออเดอร์ลูกค้าใหม่ 🎲
+    function spawnRandomOrder() {
+      playBeep(1200, 0.08);
+      const templates = [
+        { customer: "คุณลี", type: "SINGLE", items: [{ sku: "AD05-M", size: "250g", bags: 20 }], reward: 4500 },
+        { customer: "คุณโอ๊ค", type: "SINGLE", items: [{ sku: "AD05-D", size: "1kg", bags: 10 }], reward: 6000 },
+        { customer: "Office", type: "SINGLE", items: [{ sku: "L-M", size: "250g", bags: 12 }], reward: 3000 },
+        { customer: "คุณเนิส (Blend)", type: "BLEND", items: [{ sku: "PY-D", size: "250g", bags: 14 }, { sku: "PY-MD", size: "250g", bags: 6 }], reward: 5500 }
+      ];
+      const pick = templates[Math.floor(Math.random() * templates.length)];
+      const id = `ORD-${simState.day}${String(simState.orders.length + 1).padStart(2, '0')}`;
+      simState.orders.unshift({ id, ...pick, status: "Open" });
+      addLog(`ออเดอร์ใหม่เข้า: [${id}] จาก ${pick.customer}`);
+      saveAndRender();
+    }
+
+    // 🏆 5. จบวัน & สรุปเกรด 🏆
+    function openEndShiftModal() {
+      playBeep(1500, 0.1);
+      const dockLeft = simState.dock.length;
+      const doneOrders = simState.ordersFulfilledCount;
+
+      let grade = "C";
+      let comment = "ยังค้างออเดอร์หรือลานรับของอยู่มาก ลองจัดคิวใหม่ครับ";
+      if(dockLeft === 0 && doneOrders >= 3) {
+        grade = "S"; comment = "สุดยอดผู้จัดการโรงคั่ว! ลานรับสะอาดและส่งครบทุกออเดอร์";
+      } else if(dockLeft === 0 && doneOrders >= 1) {
+        grade = "A"; comment = "บริหารจัดการดีเยี่ยม เคลียร์ลาน DOCK หมดจด";
+      } else if(doneOrders >= 1) {
+        grade = "B"; comment = "ส่งมอบงานได้ตามเป้า แต่ระวังอย่าให้พาเลทค้างที่ลาน DOCK";
+      }
+
+      document.getElementById('end-grade-letter').innerText = grade;
+      document.getElementById('end-grade-comment').innerText = comment;
+      document.getElementById('end-orders-done').innerText = `${doneOrders} ออเดอร์`;
+      document.getElementById('end-dock-left').innerText = `${dockLeft} พาเลท`;
+      document.getElementById('end-score').innerText = `${simState.score} pts`;
+      document.getElementById('end-revenue').innerText = `${simState.revenue.toLocaleString()} ฿`;
+
+      document.getElementById('modal-endshift').style.display = 'flex';
+    }
+
+    function proceedToNextDay() {
+      simState.day++;
+      closeModal('modal-endshift');
+      spawnRandomOrder();
+      addLog(`เริ่มต้นกะการทำงานวันที่ ${simState.day}`);
+      saveAndRender();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+  </script>
+</body>
+</html>
