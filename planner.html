@@ -3,184 +3,298 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>BJ Roaster - แผนการผลิต & คุมออเดอร์ลูกค้า</title>
+  <title>BJ Roaster ERP - วางแผนและออเดอร์</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     ::-webkit-scrollbar { display: none; }
-    body { -ms-overflow-style: none; scrollbar-width: none; }
+    body { -ms-overflow-style: none; scrollbar-width: none; background-color: #F8FAFC; }
     .pb-safe { padding-bottom: env(safe-area-inset-bottom, 24px); }
   </style>
 </head>
-<body class="bg-white text-black font-sans antialiased selection:bg-gray-200">
+<body class="text-slate-800 font-sans antialiased selection:bg-emerald-100 selection:text-emerald-900">
 
   <div id="app-layout" class="flex min-h-screen">
     
-    <!-- 💻 Sidebar Desktop (4 เมนูมาตรฐาน สะอาด คลีน) -->
-    <aside class="hidden md:flex flex-col w-64 fixed left-0 top-0 h-screen bg-white border-r border-gray-200 pt-7 pb-6 px-4 z-40 shadow-sm no-print">
-      <div class="px-2 mb-7">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 bg-black text-white font-black flex items-center justify-center rounded-lg text-sm tracking-tighter">BJ</div>
-          <div>
-            <h2 class="text-sm font-black text-black tracking-tight leading-none">BJ ROASTER</h2>
-            <span class="text-[9px] font-bold text-gray-400 uppercase tracking-widest block mt-0.5">ROASTERY & WMS</span>
+    <!-- 💻 Sidebar Desktop (Grouped Style) -->
+    <aside class="hidden md:flex flex-col w-64 fixed left-0 top-0 h-screen bg-white border-r border-slate-200 pt-5 pb-4 px-3.5 z-40">
+      <div class="px-2 mb-6 flex items-center gap-2.5">
+        <div class="w-9 h-9 bg-emerald-700 text-white rounded-xl flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" /></svg>
+        </div>
+        <div>
+          <span class="text-sm font-black text-slate-900 tracking-tight block leading-none">BJ ROASTER</span>
+          <span class="text-[10px] font-bold text-emerald-700 uppercase tracking-widest mt-0.5 block">ERP & WMS</span>
+        </div>
+      </div>
+
+      <div class="flex-1 space-y-5 overflow-y-auto pr-1">
+        <div>
+          <a href="index.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2.5 rounded-xl font-semibold text-xs transition">
+            <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" /></svg>
+            แดชบอร์ดภาพรวม
+          </a>
+        </div>
+
+        <div>
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-1.5">สายการผลิต</p>
+          <nav class="space-y-0.5">
+            <a href="planner.html" class="flex items-center gap-3 bg-emerald-50 text-emerald-800 border-l-4 border-emerald-700 px-3 py-2.5 rounded-r-xl font-bold text-xs transition">
+              <svg class="w-4 h-4 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>
+              วางแผนและออเดอร์
+            </a>
+            <a href="wip.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" /></svg>
+              เบิกคั่วและร่อนสาร
+            </a>
+            <a href="packing.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" /></svg>
+              บรรจุสินค้า
+            </a>
+            <a href="shipping.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" /></svg>
+              จัดส่งสินค้า
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-1.5">คลังสินค้าและวัตถุดิบ</p>
+          <nav class="space-y-0.5">
+            <a href="inbound.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3.75H6.912a2.25 2.25 0 00-2.15 1.588L2.35 13.177a2.25 2.25 0 00-.1.661V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18v-4.162c0-.224-.034-.447-.1-.661L19.24 5.338a2.25 2.25 0 00-2.15-1.588H15M2.25 13.5h3.86a2.25 2.25 0 012.012 1.244l.256.512a2.25 2.25 0 002.013 1.244h3.218a2.25 2.25 0 002.013-1.244l.256-.512a2.25 2.25 0 012.013-1.244h3.859M12 3v8.25m0 0l-3-3m3 3l3-3" /></svg>
+              รับสินค้าเข้า
+            </a>
+            <a href="stock.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg>
+              สต๊อกและผังแร็ค
+            </a>
+            <a href="location.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+              พิกัดจัดเก็บ
+            </a>
+            <a href="item_master.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" /></svg>
+              ฐานข้อมูลสารกาแฟ
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-1.5">รายงานและระบบ</p>
+          <nav class="space-y-0.5">
+            <a href="report.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
+              รายงานสรุปผลผลิต
+            </a>
+            <a href="simulator.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" /></svg>
+              โหมดฝึกซ้อมโรงคั่ว
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100">
+        <div class="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl border border-slate-200">
+          <div class="flex items-center gap-2.5">
+            <div class="w-7 h-7 bg-emerald-700 text-white rounded-lg flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z" /></svg>
+            </div>
+            <div>
+              <span class="text-[10px] font-bold text-slate-400 block leading-none">โรงงาน</span>
+              <span class="text-xs font-bold text-slate-800">BJ Roaster หลัก</span>
+            </div>
           </div>
+          <button onclick="handleLogout()" title="ออกจากระบบ" class="text-slate-400 hover:text-rose-600 cursor-pointer p-1">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" /></svg>
+          </button>
         </div>
-      </div>
-
-      <div class="flex-1 space-y-6 overflow-y-auto">
-        <div>
-          <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest px-3 mb-2">การปฏิบัติการ</p>
-          <nav class="space-y-1">
-            <a href="index.html" class="flex items-center gap-3 text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg font-bold text-xs transition">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg> หน้าแรก
-            </a>
-            <a href="planner.html" class="flex items-center gap-3 bg-black text-white px-3 py-2 rounded-lg font-bold text-xs transition shadow-sm">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.78.929l-.15.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg> ทำงาน
-            </a>
-            <a href="stock.html" class="flex items-center gap-3 text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg font-bold text-xs transition">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg> สต๊อกสินค้า
-            </a>
-            <a href="report.html" class="flex items-center gap-3 text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg font-bold text-xs transition">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg> รายงาน
-            </a>
-          </nav>
-        </div>
-
-        <div>
-          <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest px-3 mb-2">การจัดการระบบ</p>
-          <nav class="space-y-1">
-            <a href="profile.html" class="flex items-center gap-3 text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg font-bold text-xs transition">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg> โปรไฟล์
-            </a>
-          </nav>
-        </div>
-      </div>
-
-      <div class="pt-4 border-t border-gray-100">
-        <button onclick="handleLogout()" class="w-full flex items-center gap-3 text-gray-400 hover:text-black hover:bg-gray-50 px-3 py-2 rounded-lg font-bold text-xs transition cursor-pointer">
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" /></svg> ออกจากระบบ
-        </button>
       </div>
     </aside>
 
-    <main class="w-full md:ml-64 relative flex flex-col min-h-screen">
+    <!-- พื้นที่เนื้อหาหลัก -->
+    <main class="w-full md:ml-64 flex flex-col min-h-screen">
       
-      <!-- 🌟 แถบเมนูด้านบน สไตล์ Binance Tab Header 🌟 -->
-      <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-gray-200 no-print">
-        <div class="flex items-center gap-2 overflow-x-auto px-4 md:px-8 py-2.5 snap-x">
-          <button class="px-4 py-2 rounded-lg text-sm font-bold bg-black text-white whitespace-nowrap shadow-sm">วางแผน</button>
-          <button onclick="window.location.href='wip.html'" class="px-4 py-2 rounded-lg text-sm font-bold text-gray-400 hover:text-black hover:bg-gray-100 transition whitespace-nowrap">เบิกคั่ว</button>
-          <button onclick="window.location.href='packing.html'" class="px-4 py-2 rounded-lg text-sm font-bold text-gray-400 hover:text-black hover:bg-gray-100 transition whitespace-nowrap">บรรจุสินค้า</button>
-          <button onclick="window.location.href='shipping.html'" class="px-4 py-2 rounded-lg text-sm font-bold text-gray-400 hover:text-black hover:bg-gray-100 transition whitespace-nowrap">จัดส่ง</button>
-          <button onclick="window.location.href='item_master.html'" class="px-4 py-2 rounded-lg text-sm font-bold text-gray-400 hover:text-black hover:bg-gray-100 transition whitespace-nowrap">เพิ่มข้อมูลใหม่</button>
-          <button onclick="window.location.href='inbound.html'" class="px-4 py-2 rounded-lg text-sm font-bold text-gray-400 hover:text-black hover:bg-gray-100 transition whitespace-nowrap">รับสินค้าเข้า</button>
-        </div>
-      </div>
-
-      <!-- 👇 พื้นที่ทำงานวางแผน & กระดานคุมออเดอร์ 👇 -->
-      <div class="p-4 md:p-8 pb-32 max-w-5xl space-y-6">
-        
-        <!-- Header & ปุ่มเปิดคู่มือ SOP ประจำหน้าจอ -->
-        <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3 border-b border-gray-100 pb-3 no-print">
-          <div>
-            <h1 class="text-xl font-black text-black tracking-tight">กระดานคุมออเดอร์ & แผนผลิตลูกค้า</h1>
-            <p class="text-xs text-gray-400">บันทึกเป้าหมายออเดอร์ลูกค้า ➔ ติดตามความคืบหน้าการบรรจุจริง (อิสระหน้าเตาคั่ว 100%)</p>
+      <!-- 🌟 Top Header Bar 🌟 -->
+      <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 md:px-8 py-3 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-1 max-w-md">
+          <div class="w-8 h-8 bg-emerald-700 text-white rounded-lg flex md:hidden items-center justify-center font-black text-xs shrink-0">BJ</div>
+          <div class="relative w-full">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>
+            </div>
+            <input type="text" id="order_search_input" oninput="renderBookingTable()" placeholder="ค้นหารหัสออเดอร์ ชื่อลูกค้า หรือสารกาแฟ..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:bg-white focus:border-emerald-700 focus:outline-none transition">
           </div>
-          <!-- ปุ่มเปิดคู่มือหลัก -->
-          <button type="button" onclick="toggleGlobalSOPGuide()" class="flex items-center gap-1.5 px-3 py-1.5 bg-black hover:bg-gray-800 text-white rounded-lg text-xs font-bold transition cursor-pointer self-start sm:self-auto shadow-sm">
-            <span>คู่มือการทำงาน (SOP)</span>
-            <span id="sop-toggle-icon" class="text-[10px]">▼</span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button onclick="toggleGlobalSOPGuide()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition cursor-pointer">
+            <svg class="w-4 h-4 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" /></svg>
+            <span>คู่มือการทำงาน</span>
           </button>
+
+          <div onclick="window.location.href='profile.html'" class="flex items-center gap-2.5 pl-2 border-l border-slate-200 cursor-pointer">
+            <div class="w-8 h-8 rounded-full bg-emerald-700 text-white flex items-center justify-center font-black text-xs" id="header-avatar">BJ</div>
+            <div class="hidden sm:block text-left">
+              <span id="header-user-name" class="text-xs font-bold text-slate-900 block leading-none">ผู้วางแผน</span>
+              <span id="header-user-role" class="text-[10px] font-semibold text-slate-400 block mt-0.5">Planner</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- 👇 พื้นที่ทำงานหลัก Planner 👇 -->
+      <div class="p-4 md:p-8 pb-32 max-w-7xl w-full space-y-6">
+
+        <!-- Page Title & Actions -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>
+            </div>
+            <div>
+              <h1 class="text-xl font-black text-slate-900 tracking-tight">วางแผนและออเดอร์ลูกค้า</h1>
+              <p class="text-xs text-slate-500">จัดการยอดสั่งคั่ว ตรวจสอบสารดิบในคลัง และติดตามความคืบหน้าการผลิต</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleGlobalSOPGuide()" class="sm:hidden px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700">คู่มือ</button>
+            <button onclick="toggleCreateOrderDrawer()" id="btn-toggle-create" class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold shadow-sm transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
+              <span>สร้างออเดอร์ใหม่</span>
+            </button>
+          </div>
         </div>
 
-        <!-- 🌟 กล่องคู่มือการทำงาน SOP ประจำหน้าจอ (เปิด-ปิดได้ สไตล์คลีน 100%) 🌟 -->
-        <div id="sop-guide-drawer" class="hidden p-5 bg-gray-50 rounded-2xl border-2 border-black space-y-4 no-print transition-all">
-          <div class="flex justify-between items-center border-b border-gray-200 pb-2">
+        <!-- 🌟 กล่องคู่มือการทำงาน SOP 🌟 -->
+        <div id="sop-guide-drawer" class="hidden p-5 bg-white rounded-2xl border-2 border-emerald-700 shadow-sm space-y-4">
+          <div class="flex justify-between items-center border-b border-slate-100 pb-2.5">
             <div>
-              <span class="text-[10px] font-black uppercase tracking-widest text-gray-400 block">PRODUCTION PLANNING & ORDER SOP</span>
-              <h3 class="text-sm font-black text-black">คู่มือกระดานคุมออเดอร์และการตัดยอดความคืบหน้า</h3>
+              <span class="text-[10px] font-black uppercase tracking-widest text-emerald-700 block">PRODUCTION PLANNING SOP</span>
+              <h3 class="text-sm font-black text-slate-900">มาตรฐานการรับออเดอร์และตรวจสอบความพร้อมสารดิบ</h3>
             </div>
-            <button type="button" onclick="toggleGlobalSOPGuide()" class="text-gray-400 hover:text-black font-bold text-lg leading-none">&times;</button>
+            <button type="button" onclick="toggleGlobalSOPGuide()" class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none cursor-pointer">&times;</button>
           </div>
-
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-            <div class="p-3.5 bg-white rounded-xl border border-gray-200 space-y-1.5">
-              <span class="font-black text-black text-xs block">1. บันทึกออเดอร์ลูกค้า (Demand)</span>
-              <p class="text-[11px] text-gray-500">บันทึกยอดที่ลูกค้าสั่ง (คุณลี, พี่กานต์, เนิส) เลือกสารและระดับคั่ว (รองรับ Blend) เพื่อเป็นเป้าหมายรวม</p>
+            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+              <span class="font-black text-slate-900 block">1. บันทึกออเดอร์ชุดเดียวหลายรายการ</span>
+              <p class="text-[11px] text-slate-500">เลือกชื่อลูกค้า สัปดาห์ผลิต และเพิ่มสารกาแฟหลายตัวหรือสูตรเบลนด์ 68:32 ในคำสั่งเดียว</p>
             </div>
-            <div class="p-3.5 bg-white rounded-xl border border-gray-200 space-y-1.5">
-              <span class="font-black text-black text-xs block">2. หน้าเตาคั่วทำงานอย่างอิสระ</span>
-              <p class="text-[11px] text-gray-500">คนคั่วเบิกสารหน้าเตาตามความสะดวก คั่วรวมล็อตใหญ่ได้ ไม่มีการล็อคใบงานหน้าเตาให้เสียเวลา</p>
+            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+              <span class="font-black text-slate-900 block">2. ตรวจสอบสต๊อกสารดิบฝั่งขวา</span>
+              <p class="text-[11px] text-slate-500">ระบบคำนวณสารดิบที่ต้องใช้ด้วยอัตราส่วน 1.25 เทียบกับยอดคงเหลือจริงในคลัง BJ ทันที</p>
             </div>
-            <div class="p-3.5 bg-white rounded-xl border border-gray-200 space-y-1.5">
-              <span class="font-black text-black text-xs block">3. แผนกแพ็คเป็นคนตัดยอดส่งมอบ</span>
-              <p class="text-[11px] text-gray-500">เมื่อแพ็คใส่ถุงเสร็จ คนแพ็คจะเลือกตัดยอดส่งมอบให้ออเดอร์ลูกค้าในระบบ กระดานนี้จะคำนวณยอดคงเหลือทันที</p>
+            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+              <span class="font-black text-slate-900 block">3. คืนอิสระหน้าเตาคั่วและตัดยอดอัตโนมัติ</span>
+              <p class="text-[11px] text-slate-500">ไม่ล็อคคิวหน้าเตาคั่ว คนคั่วเบิกสารอิสระ ยอดความคืบหน้าจะอัปเดตเมื่อแผนกบรรจุและจัดส่งตัดยอด</p>
             </div>
           </div>
         </div>
 
-        <!-- แดชบอร์ดสรุปยอดแผนจองคั่ว -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-xs">
-          <div class="p-3.5 bg-gray-50 rounded-xl border border-gray-200">
-            <span class="text-gray-400 block text-[10px]">เป้าหมายสั่งคั่วรวม</span>
-            <b id="kpi-booked-roasted" class="text-base font-black text-black">0.0 kg</b>
-            <span class="text-[10px] text-gray-400 mt-0.5 block" id="kpi-booked-orders">0 รายการ</span>
-          </div>
-          <div class="p-3.5 bg-gray-50 rounded-xl border border-gray-200">
-            <span class="text-gray-400 block text-[10px]">บรรจุเสร็จแล้ว</span>
-            <b id="kpi-fulfilled-weight" class="text-base font-black text-black">0.0 kg</b>
-            <span class="text-[10px] text-gray-400 mt-0.5 block" id="kpi-fulfillment-pct">0% ของเป้าหมาย</span>
-          </div>
-          <div class="p-3.5 bg-gray-50 rounded-xl border border-gray-200">
-            <span class="text-gray-400 block text-[10px]">คงเหลือรอผลิต</span>
-            <b id="kpi-pending-weight" class="text-base font-black text-black">0.0 kg</b>
-            <span class="text-[10px] text-gray-400 mt-0.5 block">ยอดที่ยังค้างส่ง</span>
-          </div>
-          <div class="p-3.5 bg-gray-50 rounded-xl border border-gray-200">
-            <span class="text-gray-400 block text-[10px]">สารดิบที่ต้องใช้รวม</span>
-            <b id="kpi-est-green" class="text-base font-black text-black">0.0 kg</b>
-            <span class="text-[10px] text-gray-400 mt-0.5 block">Factor 1.25x</span>
-          </div>
-        </div>
-
-        <!-- 📝 ฟอร์มลงทะเบียนบันทึกออเดอร์เป้าหมายลูกค้า (Multi-Item Order Form) 📝 -->
-        <div class="bg-white p-6 rounded-xl border-2 border-black shadow-sm space-y-5">
-          <div class="border-b border-gray-100 pb-3 flex justify-between items-center">
-            <div>
-              <h2 class="text-base font-bold text-black">ลงทะเบียนออเดอร์ลูกค้า (Customer Roast Order)</h2>
-              <p class="text-xs text-gray-400">บันทึกความต้องการสั่งผลิตของลูกค้าเป็นชุดข้อมูลเป้าหมาย (รองรับสูตร Blend 68:32)</p>
-            </div>
-            <span class="text-xs font-mono font-bold bg-gray-100 text-black px-2.5 py-1 rounded" id="today-date-badge">2026-09-17</span>
-          </div>
-
-          <form id="form-create-booking" onsubmit="event.preventDefault(); submitCreateMultiBooking();" class="space-y-5 text-xs">
-            
-            <!-- ส่วนหัวออเดอร์ -->
-            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-gray-50 p-4 rounded-xl border border-gray-200">
-              <div>
-                <label class="block font-bold text-black mb-1">รหัสออเดอร์ (Order ID) *</label>
-                <input type="text" id="order_booking_id" required class="w-full px-3 py-2 border-2 border-black rounded-lg font-mono font-black text-black uppercase focus:outline-none">
+        <!-- 🌟 4 การ์ด KPI พร้อมกราฟ Sparkline 🌟 -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 010 3.75H5.625a1.875 1.875 0 010-3.75z" /></svg>
               </div>
-
               <div>
-                <label class="block font-bold text-black mb-1">ชื่อลูกค้า / ฝ่ายสั่งผลิต *</label>
-                <div class="flex gap-1">
-                  <input type="text" id="order_customer_name" required placeholder="เช่น คุณลี, เนิส, พี่กานต์" class="w-full px-3 py-2 border border-gray-300 rounded-lg font-bold text-black focus:border-black focus:outline-none">
-                  <select onchange="document.getElementById('order_customer_name').value=this.value;" class="px-2 border border-gray-300 rounded-lg bg-white text-xs font-bold text-black cursor-pointer">
+                <span class="text-[11px] font-bold text-slate-500 block">เป้าหมายสั่งคั่วรวม</span>
+                <b id="kpi-target-total" class="text-lg font-black text-slate-900">0.0 kg</b>
+              </div>
+            </div>
+            <div class="flex items-end justify-between">
+              <span id="kpi-orders-count" class="text-[11px] font-bold text-emerald-700">0 รายการ</span>
+              <div class="w-20 h-7"><canvas id="plan-spark-1"></canvas></div>
+            </div>
+          </div>
+
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              </div>
+              <div>
+                <span class="text-[11px] font-bold text-slate-500 block">บรรจุเสร็จแล้ว</span>
+                <b id="kpi-fulfilled-total" class="text-lg font-black text-slate-900">0.0 kg</b>
+              </div>
+            </div>
+            <div class="flex items-end justify-between">
+              <span id="kpi-fulfilled-pct" class="text-[11px] font-bold text-sky-600">0% ของแผน</span>
+              <div class="w-20 h-7"><canvas id="plan-spark-2"></canvas></div>
+            </div>
+          </div>
+
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              </div>
+              <div>
+                <span class="text-[11px] font-bold text-slate-500 block">คงเหลือค้างผลิต</span>
+                <b id="kpi-pending-total" class="text-lg font-black text-slate-900">0.0 kg</b>
+              </div>
+            </div>
+            <div class="flex items-end justify-between">
+              <span id="kpi-pending-orders" class="text-[11px] font-bold text-amber-600">0 รายการค้าง</span>
+              <div class="w-20 h-7"><canvas id="plan-spark-3"></canvas></div>
+            </div>
+          </div>
+
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375" /></svg>
+              </div>
+              <div>
+                <span class="text-[11px] font-bold text-slate-500 block">สารดิบที่ต้องใช้</span>
+                <b id="kpi-green-needed-total" class="text-lg font-black text-slate-900">0.0 kg</b>
+              </div>
+            </div>
+            <div class="flex items-end justify-between">
+              <span class="text-[11px] font-bold text-slate-500">ตัวคูณ 1.25</span>
+              <div class="w-20 h-7"><canvas id="plan-spark-4"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 🌟 ส่วนสร้างออเดอร์ใหม่ (Split Panel: ซ้ายฟอร์ม - ขวาเช็คสารดิบ เหมือน FoodFlow Image 8) 🌟 -->
+        <div id="create-order-panel" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5 bg-white p-5 rounded-2xl border-2 border-emerald-700 shadow-md">
+          
+          <!-- ฝั่งซ้าย: รายละเอียดออเดอร์ (7 คอลัมน์) -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+              <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" /></svg>
+                <h2 class="text-sm font-black text-slate-900">รายละเอียดออเดอร์ลูกค้า</h2>
+              </div>
+              <button type="button" onclick="toggleCreateOrderDrawer()" class="text-slate-400 hover:text-slate-700 text-lg font-bold cursor-pointer">&times;</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">รหัสออเดอร์</label>
+                <input type="text" id="order_booking_id" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-mono font-bold text-slate-900 focus:bg-white focus:border-emerald-700 focus:outline-none">
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">ชื่อลูกค้าหรือฝ่ายสั่งผลิต</label>
+                <div class="flex gap-1.5">
+                  <input type="text" id="order_customer_name" placeholder="ระบุชื่อลูกค้า" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-bold text-slate-900 focus:border-emerald-700 focus:outline-none">
+                  <select onchange="if(this.value) document.getElementById('order_customer_name').value=this.value;" class="px-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 cursor-pointer">
                     <option value="">เลือกด่วน</option>
                     <option value="คุณลี">คุณลี</option>
                     <option value="พี่กานต์">พี่กานต์</option>
                     <option value="เนิส">เนิส</option>
                     <option value="คุณโอ๊ค">คุณโอ๊ค</option>
                     <option value="Office">Office</option>
-                    <option value="คั่ว Stock">คั่ว Stock โรงงาน</option>
+                    <option value="คั่ว Stock">คั่ว Stock</option>
                   </select>
                 </div>
               </div>
-
               <div>
-                <label class="block font-bold text-gray-700 mb-1">สัปดาห์ที่ผลิต (Week) *</label>
-                <select id="order_week_select" class="w-full px-3 py-2 border border-gray-300 rounded-lg font-bold bg-white text-black focus:outline-none">
+                <label class="block font-bold text-slate-700 mb-1">สัปดาห์ที่ผลิต</label>
+                <select id="order_week_select" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-bold text-slate-900 focus:border-emerald-700 focus:outline-none">
                   <option value="W1" selected>สัปดาห์ที่ 1</option>
                   <option value="W2">สัปดาห์ที่ 2</option>
                   <option value="W3">สัปดาห์ที่ 3</option>
@@ -188,107 +302,187 @@
                   <option value="W5">สัปดาห์ที่ 5</option>
                 </select>
               </div>
-
               <div>
-                <label class="block font-bold text-black mb-1">วันรับด่วน / วันนัดรับ *</label>
-                <input type="date" id="order_due_date" required class="w-full px-3 py-2 border border-black rounded-lg font-bold text-black focus:outline-none">
+                <label class="block font-bold text-slate-700 mb-1">วันนัดรับด่วน</label>
+                <input type="date" id="order_due_date" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-bold text-slate-900 focus:border-emerald-700 focus:outline-none">
               </div>
             </div>
 
-            <!-- ตารางรายการสารที่จะคั่วในออเดอร์นี้ -->
-            <div class="space-y-3">
+            <!-- ตารางเพิ่มหลายรายการสาร -->
+            <div class="space-y-2 pt-1">
               <div class="flex justify-between items-center">
-                <span class="font-black text-black uppercase text-xs">รายการสารกาแฟที่สั่งคั่วในออเดอร์นี้ (Order Items & Blends)</span>
-                <button type="button" onclick="addNewBookingItemRow()" class="px-3 py-1.5 bg-black hover:bg-gray-800 text-white font-bold rounded-lg text-xs transition cursor-pointer shadow-sm">
-                  + เพิ่มรายการสาร
+                <span class="text-xs font-bold text-slate-800">รายการสารกาแฟที่สั่งผลิต</span>
+                <button type="button" onclick="addNewBookingItemRow()" class="inline-flex items-center gap-1 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 rounded-lg text-xs font-bold transition cursor-pointer">
+                  <span>+ เพิ่มรายการสาร</span>
                 </button>
               </div>
 
-              <div class="overflow-x-auto border border-gray-300 rounded-xl">
+              <div class="overflow-x-auto border border-slate-200 rounded-xl">
                 <table class="min-w-full text-xs">
-                  <thead class="bg-gray-100 text-black border-b border-gray-300 font-bold">
+                  <thead class="bg-slate-50 text-slate-500 border-b border-slate-200 font-bold">
                     <tr>
-                      <th class="py-2.5 px-3 text-left w-52">สารกาแฟ *</th>
-                      <th class="py-2.5 px-3 text-center w-48">ระดับคั่ว / สูตร Blend *</th>
-                      <th class="py-2.5 px-3 text-center w-28">ขนาดถุง *</th>
-                      <th class="py-2.5 px-3 text-right w-32">สั่งคั่วสุก (kg) *</th>
-                      <th class="py-2.5 px-3 text-right w-32">สารดิบใช้ (kg)</th>
-                      <th class="py-2.5 px-3 text-center w-28">แบทช์เตา</th>
-                      <th class="py-2.5 px-3 text-center w-12">ลบ</th>
+                      <th class="py-2 px-2.5 text-left">สารกาแฟ</th>
+                      <th class="py-2 px-2.5 text-center">ระดับคั่ว</th>
+                      <th class="py-2 px-2.5 text-center">ขนาดถุง</th>
+                      <th class="py-2 px-2.5 text-right">สั่งคั่วสุก</th>
+                      <th class="py-2 px-2.5 text-center w-10">ลบ</th>
                     </tr>
                   </thead>
-                  <tbody id="booking-items-tbody" class="divide-y divide-gray-200 bg-white">
-                    <!-- แถวจะถูกเพิ่มเข้ามาที่นี่ -->
-                  </tbody>
+                  <tbody id="booking-items-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
                 </table>
               </div>
             </div>
+          </div>
 
-            <!-- กล่องสรุปผลรวมทั้งออเดอร์ (Grand Total Box) -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs p-3.5 bg-gray-100 rounded-xl">
-              <div>
-                <span class="text-gray-500 block">จำนวนรายการในออเดอร์</span>
-                <b id="grand-items-count" class="text-base font-black text-black">0 รายการ</b>
+          <!-- ฝั่งขวา: ตรวจสอบสารดิบคงคลังอัตโนมัติ (5 คอลัมน์ เหมือน Raw Materials Check) -->
+          <div class="lg:col-span-5 flex flex-col justify-between bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375" /></svg>
+                  <h3 class="text-xs font-black text-slate-900">ตรวจสอบสารดิบในคลัง</h3>
+                </div>
+                <button type="button" onclick="loadInitialPlannerData()" class="px-2.5 py-1 bg-emerald-700 text-white rounded-lg text-[10px] font-bold cursor-pointer">เช็คสต๊อก</button>
               </div>
-              <div>
-                <span class="text-gray-500 block">กาแฟคั่วสุกรวม</span>
-                <b id="grand-roasted-weight" class="text-base font-black text-black">0.0 kg</b>
+
+              <div class="overflow-x-auto bg-white rounded-xl border border-slate-200">
+                <table class="min-w-full text-[11px]">
+                  <thead class="bg-slate-50 text-slate-500 border-b border-slate-100 font-bold">
+                    <tr>
+                      <th class="py-2 px-2.5 text-left">ชนิดสารดิบ</th>
+                      <th class="py-2 px-2 text-right">ต้องใช้</th>
+                      <th class="py-2 px-2 text-right">ในคลัง</th>
+                      <th class="py-2 px-2 text-center">สถานะ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="raw-material-check-tbody" class="divide-y divide-slate-100">
+                    <tr><td colspan="4" class="py-4 text-center text-slate-400">กรอกน้ำหนักสั่งคั่วเพื่อเช็คสต๊อก</td></tr>
+                  </tbody>
+                </table>
               </div>
-              <div>
-                <span class="text-gray-500 block">สารดิบที่ต้องใช้รวม</span>
-                <b id="grand-green-weight" class="text-base font-black text-black">0.0 kg</b>
-              </div>
-              <div>
-                <span class="text-gray-500 block">เวลารวมเตาคั่ว</span>
-                <b id="grand-total-time" class="text-base font-black text-black">0:00 ชม.</b>
+
+              <!-- Production Summary Box -->
+              <div class="grid grid-cols-3 gap-2 text-center text-xs pt-1">
+                <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                  <span class="text-[10px] text-slate-400 block">ยอดคั่วรวม</span>
+                  <b id="grand-roasted-weight" class="text-sm font-black text-slate-900">0.0 kg</b>
+                </div>
+                <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                  <span class="text-[10px] text-slate-400 block">ใช้สารดิบรวม</span>
+                  <b id="grand-green-weight" class="text-sm font-black text-emerald-700">0.0 kg</b>
+                </div>
+                <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                  <span class="text-[10px] text-slate-400 block">เวลาเตาคั่ว</span>
+                  <b id="grand-total-time" class="text-sm font-black text-slate-900">0:00 ชม.</b>
+                </div>
               </div>
             </div>
 
-            <button type="submit" id="btn-save-multi-booking" class="w-full bg-black hover:bg-gray-800 text-white font-bold py-4 rounded-lg text-sm transition active:scale-95 cursor-pointer">
-              บันทึกออเดอร์เป้าหมายการผลิต (Save Production Order)
-            </button>
-          </form>
+            <div class="flex gap-2 pt-2">
+              <button type="button" onclick="toggleCreateOrderDrawer()" class="px-4 py-2.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-xl text-xs font-bold cursor-pointer">ยกเลิก</button>
+              <button type="button" onclick="submitCreateMultiBooking()" id="btn-save-multi-booking" class="flex-1 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold shadow-sm transition cursor-pointer">
+                บันทึกออเดอร์ลงแผนผลิต
+              </button>
+            </div>
+          </div>
         </div>
 
-        <!-- 📋 กระดานคุมออเดอร์ลูกค้า & ติดตามความคืบหน้าการส่งมอบ 📋 -->
-        <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden p-5 space-y-3">
-          <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-gray-100 pb-2">
-            <div>
-              <h3 class="font-bold text-black text-sm">กระดานคุมออเดอร์ & ติดตามความคืบหน้า (Fulfillment Tracker)</h3>
-              <p class="text-[11px] text-gray-400">แสดงความคืบหน้าการบรรจุจริงเทียบกับยอดสั่งของลูกค้า</p>
+        <!-- 🌟 ส่วนหลัก Master-Detail Layout (ซ้าย: ตารางออเดอร์ - ขวา: การ์ด Order Details เหมือน Image 2) 🌟 -->
+        <div class="space-y-3">
+          
+          <!-- Filter Pills & Week Dropdown -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+              <button onclick="setOrderStatusFilter('ALL')" id="pill-ALL" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-700 text-white shadow-sm cursor-pointer whitespace-nowrap">ทั้งหมด</button>
+              <button onclick="setOrderStatusFilter('Open')" id="pill-Open" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 cursor-pointer whitespace-nowrap">รอผลิต</button>
+              <button onclick="setOrderStatusFilter('In Progress')" id="pill-In Progress" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 cursor-pointer whitespace-nowrap">กำลังผลิต</button>
+              <button onclick="setOrderStatusFilter('Fulfilled')" id="pill-Fulfilled" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 cursor-pointer whitespace-nowrap">ครบยอดแล้ว</button>
             </div>
-            <div class="flex gap-2">
-              <select id="filter_week_select" onchange="renderBookingTable()" class="px-2.5 py-1 bg-gray-50 border border-gray-200 rounded text-xs font-bold text-black">
-                <option value="ALL">ดูทุกสัปดาห์</option>
+
+            <div class="flex items-center gap-2">
+              <select id="filter_week_select" onchange="renderBookingTable()" class="px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none">
+                <option value="ALL">ทุกสัปดาห์</option>
                 <option value="W1">สัปดาห์ที่ 1</option>
                 <option value="W2">สัปดาห์ที่ 2</option>
                 <option value="W3">สัปดาห์ที่ 3</option>
                 <option value="W4">สัปดาห์ที่ 4</option>
                 <option value="W5">สัปดาห์ที่ 5</option>
               </select>
-              <button onclick="loadInitialPlannerData()" class="text-xs font-bold text-black bg-gray-100 hover:bg-gray-200 px-3 py-1 rounded transition cursor-pointer">รีเฟรช</button>
+              <button onclick="loadInitialPlannerData()" class="px-3 py-1.5 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 cursor-pointer">รีเฟรช</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            
+            <!-- ฝั่งซ้าย: ตารางรายการออเดอร์ (8 คอลัมน์) -->
+            <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="min-w-full text-xs">
+                  <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                    <tr>
+                      <th class="py-3 px-4 text-left font-bold">รหัสออเดอร์</th>
+                      <th class="py-3 px-3 text-left font-bold">ลูกค้า</th>
+                      <th class="py-3 px-3 text-left font-bold">สารกาแฟและระดับคั่ว</th>
+                      <th class="py-3 px-3 text-right font-bold">เป้าหมาย</th>
+                      <th class="py-3 px-3 text-center font-bold">ความคืบหน้า</th>
+                      <th class="py-3 px-3 text-center font-bold">สถานะ</th>
+                      <th class="py-3 px-4 text-center font-bold">จัดการ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="booking-plans-tbody" class="divide-y divide-slate-100 text-slate-800">
+                    <tr><td colspan="7" class="py-8 text-center text-slate-400">กำลังโหลดรายการออเดอร์...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- ฝั่งขวา: การ์ดเจาะลึกรายละเอียดออเดอร์ (4 คอลัมน์ เหมือน Order Details) -->
+            <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4 sticky top-20">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-slate-700" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" /></svg>
+                  <span class="text-xs font-black text-slate-900">รายละเอียดออเดอร์</span>
+                </div>
+                <span id="det-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">เลือกแถว</span>
+              </div>
+
+              <div id="order-detail-content" class="space-y-4 text-xs">
+                <div class="py-10 text-center text-slate-400">คลิกที่รายการในตารางฝั่งซ้ายเพื่อดูรายละเอียด</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 🌟 ตาราง Gantt Schedule แผนการผลิตรายสัปดาห์ (เหมือน Image 6) 🌟 -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12" /></svg>
+              <h3 class="text-sm font-black text-slate-900">ตารางแผนการผลิตรายสัปดาห์</h3>
+            </div>
+            <div class="flex items-center gap-4 text-[11px] font-bold text-slate-500">
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> คั่วเดี่ยว</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span> สูตรเบลนด์</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> งานด่วน</span>
             </div>
           </div>
 
           <div class="overflow-x-auto">
-            <table class="min-w-full text-xs">
-              <thead class="bg-gray-50 text-gray-500 border-b border-gray-200">
-                <tr>
-                  <th class="py-2.5 px-3 text-left font-bold">รหัสออเดอร์</th>
-                  <th class="py-2.5 px-3 text-left font-bold">ลูกค้า / สัปดาห์</th>
-                  <th class="py-2.5 px-3 text-left font-bold">สารกาแฟ & ระดับคั่ว</th>
-                  <th class="py-2.5 px-3 text-right font-bold">เป้าหมาย (kg)</th>
-                  <th class="py-2.5 px-3 text-right font-bold">บรรจุแล้ว (kg)</th>
-                  <th class="py-2.5 px-3 text-right font-bold">ค้างผลิต (kg)</th>
-                  <th class="py-2.5 px-3 text-center font-bold">ความคืบหน้า</th>
-                  <th class="py-2.5 px-3 text-center font-bold">นัดรับด่วน</th>
-                  <th class="py-2.5 px-3 text-center font-bold">สถานะ</th>
-                  <th class="py-2.5 px-3 text-center font-bold">การจัดการ</th>
+            <table class="min-w-[700px] w-full text-xs border-collapse">
+              <thead>
+                <tr class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                  <th class="py-2.5 px-3 text-left font-bold w-40">สายการผลิต</th>
+                  <th class="py-2.5 px-2 text-center font-bold">จันทร์</th>
+                  <th class="py-2.5 px-2 text-center font-bold">อังคาร</th>
+                  <th class="py-2.5 px-2 text-center font-bold">พุธ</th>
+                  <th class="py-2.5 px-2 text-center font-bold">พฤหัส</th>
+                  <th class="py-2.5 px-2 text-center font-bold">ศุกร์</th>
+                  <th class="py-2.5 px-2 text-center font-bold">เสาร์</th>
+                  <th class="py-2.5 px-2 text-center font-bold">อาทิตย์</th>
                 </tr>
               </thead>
-              <tbody id="booking-plans-tbody" class="text-black divide-y divide-gray-100">
-                <tr><td colspan="10" class="py-6 text-center text-gray-400">กำลังโหลดรายการออเดอร์...</td></tr>
-              </tbody>
+              <tbody id="gantt-schedule-tbody" class="divide-y divide-slate-100"></tbody>
             </table>
           </div>
         </div>
@@ -297,35 +491,40 @@
     </main>
   </div>
 
-  <!-- 📱 Bottom Navigation มือถือ -->
-  <div id="bottom-nav" class="fixed bottom-0 w-full bg-white border-t border-gray-200 pb-safe z-50 md:hidden shadow-lg no-print">
+  <!-- 📱 Bottom Navigation มือถือ 5 ปุ่มมาตรฐาน z-50 -->
+  <div id="bottom-nav" class="fixed bottom-0 w-full bg-white border-t border-slate-200 pb-safe z-50 md:hidden shadow-lg">
     <div class="flex justify-around items-center pt-2.5 pb-1 px-1">
-      <div onclick="window.location.href='index.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 hover:text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg><span class="text-[10px] font-medium">หน้าแรก</span>
+      <div onclick="window.location.href='index.html'" class="flex flex-col items-center justify-center w-[20%] text-slate-400 hover:text-emerald-700 cursor-pointer">
+        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg>
+        <span class="text-[10px] font-medium">หน้าแรก</span>
       </div>
-      <div onclick="window.location.href='planner.html'" class="flex flex-col items-center justify-center w-[20%] text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.78.929l-.15.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg><span class="text-[10px] font-bold">ทำงาน</span>
+      <div onclick="window.location.href='planner.html'" class="flex flex-col items-center justify-center w-[20%] text-emerald-700 cursor-pointer">
+        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>
+        <span class="text-[10px] font-bold">วางแผน</span>
       </div>
-      <div onclick="window.location.href='report.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 hover:text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg><span class="text-[10px] font-medium">รายงาน</span>
+      <div onclick="window.location.href='wip.html'" class="flex flex-col items-center justify-center w-[20%] text-slate-400 hover:text-emerald-700 cursor-pointer">
+        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" /></svg>
+        <span class="text-[10px] font-medium">เบิกคั่ว</span>
       </div>
-      <div onclick="window.location.href='stock.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 hover:text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg><span class="text-[10px] font-medium">สต๊อก</span>
+      <div onclick="window.location.href='stock.html'" class="flex flex-col items-center justify-center w-[20%] text-slate-400 hover:text-emerald-700 cursor-pointer">
+        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg>
+        <span class="text-[10px] font-medium">สต๊อก</span>
       </div>
-      <div onclick="window.location.href='profile.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 hover:text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg><span class="text-[10px] font-medium">โปรไฟล์</span>
+      <div onclick="window.location.href='report.html'" class="flex flex-col items-center justify-center w-[20%] text-slate-400 hover:text-emerald-700 cursor-pointer">
+        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
+        <span class="text-[10px] font-medium">รายงาน</span>
       </div>
     </div>
   </div>
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxQywqP4da0BYdt_dHQtQl-kYlvGxmdJWNA59oqnZ_AM7SRyEESbMd73UD3Xx6VffQ/exec";
-    
+
     const PRESET_BEANS = [
-      "PY พะเยา (GB01)",
       "AD05 ปางขอน",
-      "AD05 (P) สาร 3 สี",
-      "AD05 (PB) ดอยช้าง",
+      "PY พะเยา",
+      "AD05 สาร 3 สี",
+      "AD05 ดอยช้าง",
       "L ลาวโบลาเวน",
       "BS บราซิลซานโตส",
       "BC บราซิลเซราโด้",
@@ -336,73 +535,91 @@
     let availableBeanList = [...PRESET_BEANS];
     let allInventoryData = [];
     let bookingPlansList = [];
+    let activeStatusFilter = 'ALL';
+    let selectedOrderId = null;
     let rowCounter = 0;
 
+    document.addEventListener('DOMContentLoaded', () => {
+      const userName = localStorage.getItem('name') || 'ผู้วางแผน';
+      document.getElementById('header-user-name').innerText = userName;
+      document.getElementById('header-user-role').innerText = localStorage.getItem('role') || 'Planner';
+      document.getElementById('header-avatar').innerText = userName.slice(0, 2).toUpperCase();
+
+      const now = new Date();
+      document.getElementById('order_due_date').value = now.toISOString().split('T')[0];
+      initDefaultBookingID();
+      addNewBookingItemRow();
+      loadInitialPlannerData();
+      drawPlannerSparklines();
+    });
+
     function handleLogout() {
-      if(confirm("ต้องการออกจากระบบใช่หรือไม่?")) {
+      if (confirm("ต้องการออกจากระบบใช่หรือไม่?")) {
         localStorage.clear();
-        window.location.href='index.html';
+        window.location.href = 'index.html';
       }
     }
 
-    window.onload = function() {
-      const now = new Date();
-      document.getElementById('today-date-badge').innerText = now.toISOString().split('T')[0];
-      document.getElementById('order_due_date').value = now.toISOString().split('T')[0];
-      initDefaultBookingID();
-      loadInitialPlannerData();
-      addNewBookingItemRow();
-    };
-
     function toggleGlobalSOPGuide() {
-      const drawer = document.getElementById('sop-guide-drawer');
-      const icon = document.getElementById('sop-toggle-icon');
-      const isHidden = drawer.classList.contains('hidden');
-      drawer.classList.toggle('hidden', !isHidden);
-      icon.innerText = isHidden ? '▲' : '▼';
+      document.getElementById('sop-guide-drawer').classList.toggle('hidden');
+    }
+
+    function toggleCreateOrderDrawer() {
+      const panel = document.getElementById('create-order-panel');
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {
+        updateRawMaterialsCheckPanel();
+      }
     }
 
     function initDefaultBookingID() {
       const now = new Date();
-      const yyyy = now.getFullYear();
+      const yy = String(now.getFullYear()).slice(-2);
       const mm = String(now.getMonth() + 1).padStart(2, '0');
       const dd = String(now.getDate()).padStart(2, '0');
       const rand = String(now.getTime()).slice(-4);
-      document.getElementById('order_booking_id').value = `ORD-${String(yyyy).slice(-2)}${mm}${dd}-${rand}`;
+      document.getElementById('order_booking_id').value = `ORD-${yy}${mm}${dd}-${rand}`;
     }
 
     async function loadInitialPlannerData() {
       try {
-        const resItem = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: 'get_items' }) });
-        const resItemJson = await resItem.json();
-        if(resItemJson.success && resItemJson.data && resItemJson.data.length > 0) {
-          resItemJson.data.forEach(item => {
+        const [resItem, resInv, resPlans] = await Promise.all([
+          fetch(API_URL, { method: "POST", body: JSON.stringify({ action: 'get_items' }) }).then(r => r.json()),
+          fetch(API_URL, { method: "POST", body: JSON.stringify({ action: 'get_inventory' }) }).then(r => r.json()),
+          fetch(API_URL, { method: "POST", body: JSON.stringify({ action: 'get_plans' }) }).then(r => r.json())
+        ]);
+
+        if (resItem.success && resItem.data) {
+          resItem.data.forEach(item => {
             const name = item.bean_name || item.product_name;
-            if(name && !availableBeanList.includes(name)) availableBeanList.push(name);
+            if (name && !availableBeanList.includes(name)) availableBeanList.push(name);
           });
         }
 
-        const resInv = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: 'get_inventory' }) });
-        const resInvJson = await resInv.json();
-        if(resInvJson.success && resInvJson.data && resInvJson.data.length > 0) {
-          allInventoryData = resInvJson.data;
-          resInvJson.data.forEach(inv => {
-            if(inv.item_name && !availableBeanList.includes(inv.item_name)) {
+        if (resInv.success && resInv.data) {
+          allInventoryData = resInv.data;
+          resInv.data.forEach(inv => {
+            if (inv.category === 'Green Bean' && inv.item_name && !availableBeanList.includes(inv.item_name)) {
               availableBeanList.push(inv.item_name);
             }
           });
         }
 
         refreshAllBeanDropdowns();
+        updateRawMaterialsCheckPanel();
 
-        const resPlans = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: 'get_plans' }) });
-        const resPlansJson = await resPlans.json();
-        if(resPlansJson.success && resPlansJson.data) {
-          bookingPlansList = resPlansJson.data;
+        if (resPlans.success && resPlans.data) {
+          bookingPlansList = resPlans.data;
+          if (!selectedOrderId && bookingPlansList.length > 0) {
+            selectedOrderId = bookingPlansList[0].plan_id;
+          }
           renderBookingTable();
+          renderGanttSchedule();
         }
-      } catch(e) {
+      } catch (e) {
         refreshAllBeanDropdowns();
+        renderBookingTable();
+        renderGanttSchedule();
       }
     }
 
@@ -411,72 +628,51 @@
       const tbody = document.getElementById('booking-items-tbody');
       const tr = document.createElement('tr');
       tr.id = `item-row-${rowCounter}`;
-      tr.className = "hover:bg-gray-50 transition";
+      tr.className = "hover:bg-slate-50 transition";
 
       const beanOptions = availableBeanList.map(b => `<option value="${b}">${b}</option>`).join('');
 
       tr.innerHTML = `
         <td class="py-2 px-2">
-          <select id="row_bean_${rowCounter}" onchange="calculateGrandTotals()" class="w-full px-2 py-1.5 border border-gray-300 rounded font-bold text-xs bg-white text-black focus:outline-none">
+          <select id="row_bean_${rowCounter}" onchange="updateRawMaterialsCheckPanel()" class="w-full px-2 py-1.5 border border-slate-200 rounded-lg font-bold text-xs bg-white text-slate-900 focus:border-emerald-700 focus:outline-none">
             ${beanOptions}
           </select>
-          <div id="blend_sub_hint_${rowCounter}" class="hidden text-[10px] text-gray-500 font-bold mt-1 bg-gray-50 p-1 rounded border border-gray-200">
-            สูตรผสม: Dark (68%) + MD (32%)
-          </div>
         </td>
-        <td class="py-2 px-2 text-center">
-          <select id="row_level_${rowCounter}" onchange="onRoastLevelChanged(${rowCounter})" class="w-full px-1.5 py-1.5 border border-gray-300 rounded font-bold text-xs bg-white text-black text-center focus:outline-none">
-            <option value="L">L (คั่วอ่อน)</option>
-            <option value="M" selected>M (คั่วกลาง)</option>
-            <option value="MD">MD (กลางเข้ม)</option>
-            <option value="D">D (คั่วเข้ม)</option>
-            <option value="DD">DD (เข้มมาก)</option>
-            <option value="F">F (Filter)</option>
-            <option value="BLEND_68_32" class="font-black text-black bg-gray-100">B (Blend 68:32)</option>
+        <td class="py-2 px-2">
+          <select id="row_level_${rowCounter}" onchange="updateRawMaterialsCheckPanel()" class="w-full px-2 py-1.5 border border-slate-200 rounded-lg font-bold text-xs bg-white text-slate-900 focus:border-emerald-700 focus:outline-none">
+            <option value="L">คั่วอ่อน</option>
+            <option value="M" selected>คั่วกลาง</option>
+            <option value="MD">กลางค่อนเข้ม</option>
+            <option value="D">คั่วเข้ม</option>
+            <option value="DD">เข้มพิเศษ</option>
+            <option value="F">ฟิลเตอร์</option>
+            <option value="BLEND_68_32">สูตรเบลนด์ 68:32</option>
           </select>
         </td>
-        <td class="py-2 px-2 text-center">
-          <select id="row_size_${rowCounter}" onchange="calculateGrandTotals()" class="w-full px-1.5 py-1.5 border border-gray-300 rounded font-bold text-xs bg-white text-black text-center focus:outline-none">
-            <option value="0.25" selected>250g</option>
-            <option value="0.50">500g</option>
-            <option value="1.00">1kg</option>
-            <option value="bulk">ถังคั่ว</option>
+        <td class="py-2 px-2">
+          <select id="row_size_${rowCounter}" class="w-full px-2 py-1.5 border border-slate-200 rounded-lg font-bold text-xs bg-white text-slate-900 focus:border-emerald-700 focus:outline-none">
+            <option value="250g" selected>250 กรัม</option>
+            <option value="500g">500 กรัม</option>
+            <option value="1kg">1 กิโลกรัม</option>
+            <option value="ถังคั่ว">ถังคั่ว</option>
           </select>
         </td>
-        <td class="py-2 px-2 text-right">
-          <input type="number" id="row_target_${rowCounter}" oninput="calculateGrandTotals()" step="0.5" placeholder="0.0" class="w-full px-2 py-1.5 border-2 border-black rounded font-black text-xs text-right text-black focus:outline-none">
-        </td>
-        <td class="py-2 px-2 text-right font-black text-black" id="row_green_${rowCounter}">
-          0.0 kg
-        </td>
-        <td class="py-2 px-2 text-center font-mono font-bold text-gray-700" id="row_batch_${rowCounter}">
-          0 แบทช์
+        <td class="py-2 px-2">
+          <input type="number" id="row_target_${rowCounter}" oninput="updateRawMaterialsCheckPanel()" step="0.5" placeholder="0.0" class="w-20 px-2 py-1.5 border border-slate-300 rounded-lg font-black text-xs text-right text-slate-900 focus:border-emerald-700 focus:outline-none">
         </td>
         <td class="py-2 px-2 text-center">
-          <button type="button" onclick="removeBookingItemRow(${rowCounter})" class="text-gray-400 hover:text-black font-black text-base cursor-pointer">&times;</button>
+          <button type="button" onclick="removeBookingItemRow(${rowCounter})" class="text-slate-400 hover:text-rose-600 font-black text-base cursor-pointer">&times;</button>
         </td>
       `;
-
       tbody.appendChild(tr);
-      calculateGrandTotals();
-    }
-
-    function onRoastLevelChanged(id) {
-      const levelVal = document.getElementById(`row_level_${id}`).value;
-      const hint = document.getElementById(`blend_sub_hint_${id}`);
-      if(levelVal === 'BLEND_68_32') {
-        hint.classList.remove('hidden');
-      } else {
-        hint.classList.add('hidden');
-      }
-      calculateGrandTotals();
+      updateRawMaterialsCheckPanel();
     }
 
     function removeBookingItemRow(id) {
       const row = document.getElementById(`item-row-${id}`);
-      if(row) {
+      if (row) {
         row.remove();
-        calculateGrandTotals();
+        updateRawMaterialsCheckPanel();
       }
     }
 
@@ -484,69 +680,68 @@
       const beanOptions = availableBeanList.map(b => `<option value="${b}">${b}</option>`).join('');
       for (let i = 1; i <= rowCounter; i++) {
         const sel = document.getElementById(`row_bean_${i}`);
-        if(sel) {
-          const currentVal = sel.value;
+        if (sel) {
+          const cur = sel.value;
           sel.innerHTML = beanOptions;
-          if(currentVal) sel.value = currentVal;
+          if (cur) sel.value = cur;
         }
       }
     }
 
-    function calculateGrandTotals() {
-      let totalItems = 0;
+    // 🌟 คำนวณสารดิบที่ต้องใช้ & เช็คสต๊อกจริงฝั่งขวา 🌟
+    function updateRawMaterialsCheckPanel() {
+      const beanRequirementMap = {};
       let totalRoasted = 0;
-      let totalGreen = 0;
-      let totalBatches = 0;
 
       for (let i = 1; i <= rowCounter; i++) {
-        const targetInput = document.getElementById(`row_target_${i}`);
-        const levelSel = document.getElementById(`row_level_${i}`);
-
-        if (targetInput && levelSel) {
-          const targetW = parseFloat(targetInput.value) || 0;
-          const levelVal = levelSel.value;
-          const hint = document.getElementById(`blend_sub_hint_${i}`);
-
-          if (targetW > 0) totalItems++;
-
-          if (levelVal === 'BLEND_68_32') {
-            const darkRoasted = targetW * 0.68;
-            const mdRoasted = targetW * 0.32;
-            const rowTotalGreen = (darkRoasted * 1.25) + (mdRoasted * 1.25);
-            const rowBatches = Math.ceil((darkRoasted * 1.25) / 25) + Math.ceil((mdRoasted * 1.25) / 25);
-
-            document.getElementById(`row_green_${i}`).innerText = `${rowTotalGreen.toFixed(1)} kg`;
-            document.getElementById(`row_batch_${i}`).innerText = `${rowBatches} แบทช์ (D+MD)`;
-
-            if (hint) {
-              hint.innerText = `Dark (68%): ${darkRoasted.toFixed(1)}kg | MD (32%): ${mdRoasted.toFixed(1)}kg`;
-            }
-
-            totalRoasted += targetW;
-            totalGreen += rowTotalGreen;
-            totalBatches += rowBatches;
-          } else {
-            const greenW = targetW * 1.25;
-            const batches = greenW > 0 ? Math.ceil(greenW / 25) : 0;
-
-            document.getElementById(`row_green_${i}`).innerText = `${greenW.toFixed(1)} kg`;
-            document.getElementById(`row_batch_${i}`).innerText = `${batches} แบทช์`;
-
-            totalRoasted += targetW;
-            totalGreen += greenW;
-            totalBatches += batches;
+        const targetEl = document.getElementById(`row_target_${i}`);
+        const beanEl = document.getElementById(`row_bean_${i}`);
+        if (targetEl && beanEl) {
+          const w = parseFloat(targetEl.value) || 0;
+          if (w > 0) {
+            totalRoasted += w;
+            const bName = beanEl.value;
+            beanRequirementMap[bName] = (beanRequirementMap[bName] || 0) + (w * 1.25);
           }
         }
       }
 
-      document.getElementById('grand-items-count').innerText = `${totalItems} รายการ`;
+      const totalGreen = totalRoasted * 1.25;
+      const batches = totalGreen > 0 ? Math.ceil(totalGreen / 25) : 0;
+      const mins = batches * 20;
+
       document.getElementById('grand-roasted-weight').innerText = `${totalRoasted.toFixed(1)} kg`;
       document.getElementById('grand-green-weight').innerText = `${totalGreen.toFixed(1)} kg`;
+      document.getElementById('grand-total-time').innerText = `${Math.floor(mins / 60)}:${String(mins % 60).padStart(2, '0')} ชม.`;
 
-      const totalMins = totalBatches * 20;
-      const hrs = Math.floor(totalMins / 60);
-      const mins = totalMins % 60;
-      document.getElementById('grand-total-time').innerText = `${hrs}:${String(mins).padStart(2, '0')} ชม.`;
+      const tbody = document.getElementById('raw-material-check-tbody');
+      const requiredBeans = Object.keys(beanRequirementMap);
+
+      if (requiredBeans.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="py-4 text-center text-slate-400">กรอกน้ำหนักสั่งคั่วเพื่อเช็คสต๊อกสารดิบ</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = requiredBeans.map(bean => {
+        const reqQty = beanRequirementMap[bean];
+        const shortKey = bean.split(' ')[0].toUpperCase();
+        const availQty = allInventoryData
+          .filter(inv => inv.status === 'Active' && (inv.category === 'Green Bean' || !inv.category) && inv.item_name && (inv.item_name.includes(bean) || inv.item_name.toUpperCase().includes(shortKey)))
+          .reduce((s, inv) => s + (parseFloat(inv.weight_current) || 0), 0);
+
+        const isEnough = availQty >= reqQty;
+        const statusBadge = isEnough
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>พร้อม</span>`
+          : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 font-bold"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>ไม่พอ</span>`;
+
+        return `
+          <tr>
+            <td class="py-2 px-2.5 font-bold text-slate-800">${bean}</td>
+            <td class="py-2 px-2 text-right font-mono font-bold text-slate-900">${reqQty.toFixed(1)} kg</td>
+            <td class="py-2 px-2 text-right font-mono font-bold text-slate-600">${availQty.toFixed(1)} kg</td>
+            <td class="py-2 px-2 text-center">${statusBadge}</td>
+          </tr>`;
+      }).join('');
     }
 
     async function submitCreateMultiBooking() {
@@ -555,183 +750,311 @@
       const week = document.getElementById('order_week_select').value;
       const dueDate = document.getElementById('order_due_date').value;
 
-      if(!bookingId || !customer) {
-        return alert("กรุณาระบุรหัสออเดอร์และชื่อลูกค้า");
-      }
+      if (!bookingId || !customer) return alert("กรุณาระบุรหัสออเดอร์และชื่อลูกค้า");
 
       const itemsToBook = [];
       for (let i = 1; i <= rowCounter; i++) {
-        const targetInput = document.getElementById(`row_target_${i}`);
-        if (targetInput) {
-          const targetW = parseFloat(targetInput.value) || 0;
-          if (targetW > 0) {
-            const beanName = document.getElementById(`row_bean_${i}`).value;
-            const levelVal = document.getElementById(`row_level_${i}`).value;
-            const sizeVal = document.getElementById(`row_size_${i}`).value;
-
+        const targetEl = document.getElementById(`row_target_${i}`);
+        if (targetEl) {
+          const w = parseFloat(targetEl.value) || 0;
+          if (w > 0) {
+            const levelEl = document.getElementById(`row_level_${i}`);
+            const levelText = levelEl.value === 'BLEND_68_32' ? 'สูตรเบลนด์ 68:32' : levelEl.options[levelEl.selectedIndex].text;
             itemsToBook.push({
-              bean: beanName,
-              level: levelVal === 'BLEND_68_32' ? 'Blend (D68:MD32)' : levelVal,
-              size: sizeVal,
-              target_weight: targetW
+              bean: document.getElementById(`row_bean_${i}`).value,
+              level: levelText,
+              size: document.getElementById(`row_size_${i}`).value,
+              target_weight: w
             });
           }
         }
       }
 
-      if(itemsToBook.length === 0) {
-        return alert("กรุณาระบุน้ำหนักสั่งคั่วอย่างน้อย 1 รายการสาร");
-      }
-
-      const totalW = itemsToBook.reduce((s, it) => s + it.target_weight, 0);
-      const confirmMsg = `ยืนยันบันทึกออเดอร์เป้าหมายของ [${customer}]?\n\n` +
-        `- รหัสออเดอร์: ${bookingId} (${week})\n` +
-        `- วันนัดรับ: ${dueDate}\n` +
-        `- จำนวนรายการสาร: ${itemsToBook.length} รายการ\n` +
-        `- น้ำหนักสั่งรวม: ${totalW.toFixed(1)} kg\n\n` +
-        itemsToBook.map((it, idx) => `  ${idx+1}. ${it.bean} [${it.level}] = ${it.target_weight} kg`).join('\n') +
-        `\n\n*ระบบจะบันทึกลงกระดานเป้าหมายเพื่อรอแผนกแพ็คตัดยอดส่งมอบ*`;
-
-      if(!confirm(confirmMsg)) return;
+      if (itemsToBook.length === 0) return alert("กรุณาระบุน้ำหนักสั่งคั่วอย่างน้อย 1 รายการ");
 
       const btn = document.getElementById('btn-save-multi-booking');
-      btn.innerText = "กำลังบันทึกรายการทั้งหมด...";
+      btn.innerText = "กำลังบันทึกข้อมูล...";
       btn.disabled = true;
 
       try {
         for (let idx = 0; idx < itemsToBook.length; idx++) {
           const it = itemsToBook[idx];
-          const subPlanId = `${bookingId}-${idx + 1}`;
-          
+          const subId = itemsToBook.length > 1 ? `${bookingId}-${idx + 1}` : bookingId;
+          const desc = `${customer} | ${it.bean} ${it.level} ${it.size} [${week}]`;
+
           await fetch(API_URL, {
             method: "POST",
             body: JSON.stringify({
               action: 'create_plan',
-              plan_id: subPlanId,
+              plan_id: subId,
               plan_date: dueDate,
-              product_code: '',
-              product_name: `${customer} | ${it.bean} (${it.level}) [${week}]`,
+              product_code: it.size,
+              product_name: desc,
               target_weight: it.target_weight,
               operator: localStorage.getItem('name') || "Planner"
             })
           });
 
           bookingPlansList.unshift({
-            plan_id: subPlanId,
+            plan_id: subId,
             plan_date: dueDate,
-            product_name: `${customer} | ${it.bean} (${it.level}) [${week}]`,
+            product_code: it.size,
+            product_name: desc,
             target_weight: it.target_weight,
-            fulfilled_weight: 0, // ยอดที่แพ็คตัดส่งแล้ว
+            fulfilled_weight: 0,
             status: 'Open',
             operator: localStorage.getItem('name') || "Planner"
           });
+          selectedOrderId = subId;
         }
 
-        alert(`บันทึกออเดอร์เป้าหมายของ [${customer}] สำเร็จเรียบร้อย!`);
-
-        renderBookingTable();
+        alert("บันทึกออเดอร์ลงแผนผลิตเรียบร้อยแล้ว");
+        toggleCreateOrderDrawer();
         initDefaultBookingID();
         document.getElementById('booking-items-tbody').innerHTML = '';
         rowCounter = 0;
         addNewBookingItemRow();
-
-      } catch(e) {
-        alert("เชื่อมต่อไม่สำเร็จ หรือบันทึกบางรายการไม่สำเร็จ");
+        renderBookingTable();
+        renderGanttSchedule();
+      } catch (e) {
+        alert("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้");
       } finally {
-        btn.innerText = "บันทึกออเดอร์เป้าหมายการผลิต (Save Production Order)";
+        btn.innerText = "บันทึกออเดอร์ลงแผนผลิต";
         btn.disabled = false;
       }
     }
 
-    // 🌟 แสดงตารางกระดานคุมออเดอร์ & ความคืบหน้าการส่งมอบ 🌟
+    function setOrderStatusFilter(status) {
+      activeStatusFilter = status;
+      ['ALL', 'Open', 'In Progress', 'Fulfilled'].forEach(s => {
+        const el = document.getElementById(`pill-${s}`);
+        el.className = s === status
+          ? "px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-700 text-white shadow-sm cursor-pointer whitespace-nowrap"
+          : "px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 cursor-pointer whitespace-nowrap";
+      });
+      renderBookingTable();
+    }
+
     function renderBookingTable() {
       const tbody = document.getElementById('booking-plans-tbody');
       const weekFilter = document.getElementById('filter_week_select').value;
+      const searchQ = document.getElementById('order_search_input').value.trim().toLowerCase();
 
       let filtered = bookingPlansList;
-      if (weekFilter !== "ALL") {
-        filtered = bookingPlansList.filter(p => p.product_name && p.product_name.includes(`[${weekFilter}]`));
+      if (weekFilter !== 'ALL') {
+        filtered = filtered.filter(p => p.product_name && p.product_name.includes(`[${weekFilter}]`));
+      }
+      if (activeStatusFilter !== 'ALL') {
+        filtered = filtered.filter(p => {
+          const st = normalizeStatus(p);
+          return st === activeStatusFilter;
+        });
+      }
+      if (searchQ) {
+        filtered = filtered.filter(p =>
+          (p.plan_id && p.plan_id.toLowerCase().includes(searchQ)) ||
+          (p.product_name && p.product_name.toLowerCase().includes(searchQ))
+        );
       }
 
-      // คำนวณยอดเป้าหมายรวม และยอดที่แพ็คตัดส่งมอบแล้ว
-      const totalTarget = filtered.reduce((s, p) => s + (parseFloat(p.target_weight) || 0), 0);
-      const totalFulfilled = filtered.reduce((s, p) => s + (parseFloat(p.fulfilled_weight) || 0), 0);
-      const totalPending = totalTarget - totalFulfilled;
-      const fulfillPct = totalTarget > 0 ? ((totalFulfilled / totalTarget) * 100).toFixed(1) : 0;
-      const totalGreen = totalTarget * 1.25;
+      // Update KPIs
+      const totalTarget = bookingPlansList.reduce((s, p) => s + (parseFloat(p.target_weight) || 0), 0);
+      const totalFulfilled = bookingPlansList.reduce((s, p) => s + (parseFloat(p.fulfilled_weight) || 0), 0);
+      const pendingW = Math.max(0, totalTarget - totalFulfilled);
+      const pct = totalTarget > 0 ? Math.round((totalFulfilled / totalTarget) * 100) : 0;
+      const pendingCount = bookingPlansList.filter(p => normalizeStatus(p) !== 'Fulfilled').length;
 
-      document.getElementById('kpi-booked-roasted').innerText = `${totalTarget.toFixed(1)} kg`;
-      document.getElementById('kpi-booked-orders').innerText = `${filtered.length} รายการ`;
-      document.getElementById('kpi-fulfilled-weight').innerText = `${totalFulfilled.toFixed(1)} kg`;
-      document.getElementById('kpi-fulfillment-pct').innerText = `${fulfillPct}% ของเป้าหมาย`;
-      document.getElementById('kpi-pending-weight').innerText = `${(totalPending > 0 ? totalPending : 0).toFixed(1)} kg`;
-      document.getElementById('kpi-est-green').innerText = `${totalGreen.toFixed(1)} kg`;
+      document.getElementById('kpi-target-total').innerText = `${totalTarget.toLocaleString('th-TH', { maximumFractionDigits: 1 })} kg`;
+      document.getElementById('kpi-orders-count').innerText = `${bookingPlansList.length} รายการ`;
+      document.getElementById('kpi-fulfilled-total').innerText = `${totalFulfilled.toLocaleString('th-TH', { maximumFractionDigits: 1 })} kg`;
+      document.getElementById('kpi-fulfilled-pct').innerText = `${pct}% ของแผน`;
+      document.getElementById('kpi-pending-total').innerText = `${pendingW.toLocaleString('th-TH', { maximumFractionDigits: 1 })} kg`;
+      document.getElementById('kpi-pending-orders').innerText = `${pendingCount} รายการค้าง`;
+      document.getElementById('kpi-green-needed-total').innerText = `${(totalTarget * 1.25).toLocaleString('th-TH', { maximumFractionDigits: 1 })} kg`;
 
-      if(filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="10" class="py-6 text-center text-gray-400">ไม่มีรายการออเดอร์ในสัปดาห์นี้</td></tr>`;
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">ไม่พบรายการออเดอร์ในเงื่อนไขที่เลือก</td></tr>`;
+        renderOrderDetailCard(null);
         return;
       }
 
       tbody.innerHTML = filtered.map(p => {
         const parts = (p.product_name || '').split('|');
-        const customerPart = parts[0] ? parts[0].trim() : 'ลูกค้า';
-        const beanPart = parts[1] ? parts[1].trim() : p.product_name;
+        const customer = parts[0] ? parts[0].trim() : 'ทั่วไป';
+        const itemDesc = parts[1] ? parts[1].trim() : p.product_name;
         const targetW = parseFloat(p.target_weight) || 0;
         const fulfilledW = parseFloat(p.fulfilled_weight) || 0;
-        const pendingW = (targetW - fulfilledW) > 0 ? (targetW - fulfilledW) : 0;
-        const pct = targetW > 0 ? Math.min(100, Math.round((fulfilledW / targetW) * 100)) : 0;
+        const rowPct = targetW > 0 ? Math.min(100, Math.round((fulfilledW / targetW) * 100)) : 0;
+        const st = normalizeStatus(p);
+        const isSelected = p.plan_id === selectedOrderId;
 
-        let statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-black border border-gray-300">รอผลิต</span>`;
-        if (pct >= 100) {
-          statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-black text-white">ครบยอดแล้ว</span>`;
-        } else if (fulfilledW > 0) {
-          statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-gray-800 text-white">ทยอยผลิต</span>`;
-        }
+        const badge = getStatusPill(st);
 
         return `
-          <tr class="hover:bg-gray-50 transition">
-            <td class="py-2.5 px-3 font-mono font-black text-black">${p.plan_id}</td>
-            <td class="py-2.5 px-3 font-bold text-black">${customerPart}</td>
-            <td class="py-2.5 px-3 text-black font-medium">${beanPart}</td>
-            <td class="py-2.5 px-3 text-right font-black text-black">${targetW.toFixed(1)} kg</td>
-            <td class="py-2.5 px-3 text-right font-bold text-gray-600">${fulfilledW.toFixed(1)} kg</td>
-            <td class="py-2.5 px-3 text-right font-black ${pendingW > 0 ? 'text-black' : 'text-gray-400'}">${pendingW.toFixed(1)} kg</td>
-            <td class="py-2.5 px-3 text-center">
-              <div class="w-full bg-gray-200 rounded-full h-1.5 mb-1 overflow-hidden">
-                <div class="bg-black h-1.5 rounded-full" style="width: ${pct}%"></div>
+          <tr onclick="selectOrderRow('${p.plan_id}')" class="cursor-pointer transition ${isSelected ? 'bg-emerald-50/70' : 'hover:bg-slate-50'}">
+            <td class="py-3 px-4 font-mono font-bold text-slate-900">${p.plan_id}</td>
+            <td class="py-3 px-3 font-bold text-slate-800">${customer}</td>
+            <td class="py-3 px-3 font-medium text-slate-700">${itemDesc}</td>
+            <td class="py-3 px-3 text-right font-black text-slate-900">${targetW.toFixed(1)} kg</td>
+            <td class="py-3 px-3 text-center w-28">
+              <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden mb-1">
+                <div class="bg-emerald-600 h-1.5 rounded-full" style="width: ${rowPct}%"></div>
               </div>
-              <span class="font-mono text-[10px] font-bold text-gray-600">${pct}%</span>
+              <span class="text-[10px] font-mono font-bold text-slate-500">${rowPct}%</span>
             </td>
-            <td class="py-2.5 px-3 text-center font-mono font-bold text-black">${p.plan_date || '-'}</td>
-            <td class="py-2.5 px-3 text-center">
-              ${statusBadge}
+            <td class="py-3 px-3 text-center">${badge}</td>
+            <td class="py-3 px-4 text-center">
+              <button type="button" onclick="event.stopPropagation(); selectOrderRow('${p.plan_id}')" class="px-2.5 py-1 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-lg text-[11px] font-bold cursor-pointer">ดู</button>
             </td>
-            <td class="py-2.5 px-3 text-center">
-              <button type="button" onclick="cancelBookingPlan('${p.plan_id}', '${customerPart}')" class="px-2.5 py-1 bg-white hover:bg-gray-100 text-gray-500 hover:text-black border border-gray-300 rounded text-xs font-bold transition cursor-pointer" title="ยกเลิกออเดอร์นี้">
-                ยกเลิก
-              </button>
-            </td>
-          </tr>
-        `;
+          </tr>`;
       }).join('');
+
+      const activeOrder = bookingPlansList.find(p => p.plan_id === selectedOrderId) || filtered[0];
+      if (activeOrder) renderOrderDetailCard(activeOrder);
+    }
+
+    function normalizeStatus(p) {
+      const targetW = parseFloat(p.target_weight) || 0;
+      const fulfilledW = parseFloat(p.fulfilled_weight) || 0;
+      if (p.status === 'Fulfilled' || p.status === 'Completed' || (targetW > 0 && fulfilledW >= targetW)) return 'Fulfilled';
+      if (p.status === 'In Progress' || fulfilledW > 0) return 'In Progress';
+      return 'Open';
+    }
+
+    function getStatusPill(st) {
+      if (st === 'Fulfilled') return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 text-[10px] font-bold whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>ครบยอด</span>`;
+      if (st === 'In Progress') return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>กำลังผลิต</span>`;
+      return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[10px] font-bold whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>รอผลิต</span>`;
+    }
+
+    function selectOrderRow(planId) {
+      selectedOrderId = planId;
+      renderBookingTable();
+    }
+
+    function renderOrderDetailCard(p) {
+      const container = document.getElementById('order-detail-content');
+      const badgeEl = document.getElementById('det-status-badge');
+
+      if (!p) {
+        badgeEl.innerText = "ว่าง";
+        container.innerHTML = `<div class="py-10 text-center text-slate-400">คลิกที่รายการในตารางฝั่งซ้ายเพื่อดูรายละเอียด</div>`;
+        return;
+      }
+
+      const parts = (p.product_name || '').split('|');
+      const customer = parts[0] ? parts[0].trim() : 'ทั่วไป';
+      const itemDesc = parts[1] ? parts[1].trim() : p.product_name;
+      const targetW = parseFloat(p.target_weight) || 0;
+      const fulfilledW = parseFloat(p.fulfilled_weight) || 0;
+      const remainW = Math.max(0, targetW - fulfilledW);
+      const pct = targetW > 0 ? Math.min(100, Math.round((fulfilledW / targetW) * 100)) : 0;
+      const greenReq = targetW * 1.25;
+      const isBlend = itemDesc.includes('เบลนด์') || itemDesc.includes('68:32');
+      const st = normalizeStatus(p);
+
+      badgeEl.outerHTML = `<span id="det-status-badge">${getStatusPill(st)}</span>`;
+
+      container.innerHTML = `
+        <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+          <span class="font-mono font-bold text-[10px] text-emerald-700 block">${p.plan_id}</span>
+          <h4 class="text-sm font-black text-slate-900">${customer}</h4>
+          <p class="text-xs font-semibold text-slate-600">${itemDesc}</p>
+        </div>
+
+        ${isBlend ? `
+          <div class="p-3 bg-sky-50 border border-sky-200 rounded-xl space-y-1 text-[11px]">
+            <span class="font-bold text-sky-800 block">ถอดสูตรเบลนด์อัตโนมัติ</span>
+            <div class="flex justify-between text-sky-900"><span>คั่วเข้ม 68%</span><b>${(targetW * 0.68).toFixed(1)} kg</b></div>
+            <div class="flex justify-between text-sky-900"><span>กลางค่อนเข้ม 32%</span><b>${(targetW * 0.32).toFixed(1)} kg</b></div>
+          </div>` : ''}
+
+        <div class="space-y-2 pt-1">
+          <div class="flex justify-between text-xs"><span class="text-slate-500">เป้าหมายสั่งคั่ว</span><b class="font-black text-slate-900">${targetW.toFixed(1)} kg</b></div>
+          <div class="flex justify-between text-xs"><span class="text-slate-500">บรรจุเสร็จแล้ว</span><b class="font-black text-emerald-700">${fulfilledW.toFixed(1)} kg (${pct}%)</b></div>
+          <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+            <div class="bg-emerald-600 h-2 rounded-full" style="width: ${pct}%"></div>
+          </div>
+          <div class="flex justify-between text-xs pt-1"><span class="text-slate-500">คงเหลือค้างผลิต</span><b class="font-black text-slate-900">${remainW.toFixed(1)} kg</b></div>
+          <div class="flex justify-between text-xs"><span class="text-slate-500">สารดิบที่ต้องใช้</span><b class="font-bold text-slate-700">${greenReq.toFixed(1)} kg</b></div>
+          <div class="flex justify-between text-xs"><span class="text-slate-500">กำหนดวันนัดรับ</span><b class="font-mono font-bold text-slate-900">${p.plan_date || '-'}</b></div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex gap-2">
+          <button onclick="window.location.href='packing.html'" class="flex-1 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl font-bold text-xs transition cursor-pointer">ไปหน้าบรรจุตัดยอด</button>
+          <button onclick="cancelBookingPlan('${p.plan_id}', '${customer}')" class="px-3 py-2 bg-white hover:bg-rose-50 text-slate-500 hover:text-rose-600 border border-slate-200 rounded-xl font-bold text-xs transition cursor-pointer">ยกเลิก</button>
+        </div>
+      `;
     }
 
     async function cancelBookingPlan(planId, customer) {
-      if(!confirm(`ยืนยันต้องการ "ยกเลิก" ออเดอร์ [${planId}] ของ [${customer}] ใช่หรือไม่?\n*ข้อมูลจะถูกลบออกจากแผนเป้าหมายทันที*`)) return;
-
+      if (!confirm(`ยืนยันต้องการยกเลิกออเดอร์ ${planId} ของ ${customer} ใช่หรือไม่?`)) return;
       try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          body: JSON.stringify({ action: 'delete_plan', plan_id: planId })
-        });
+        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: 'delete_plan', plan_id: planId }) });
         const result = await res.json();
         alert(result.message || "ยกเลิกออเดอร์เรียบร้อย");
-
         bookingPlansList = bookingPlansList.filter(p => p.plan_id !== planId);
+        selectedOrderId = bookingPlansList.length > 0 ? bookingPlansList[0].plan_id : null;
         renderBookingTable();
-      } catch(e) {
-        alert("เชื่อมต่อไม่สำเร็จ หรือยกเลิกไม่สำเร็จ");
+        renderGanttSchedule();
+      } catch (e) {
+        alert("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้");
       }
+    }
+
+    // 🌟 วาดตาราง Gantt Schedule รายสัปดาห์ 🌟
+    function renderGanttSchedule() {
+      const tbody = document.getElementById('gantt-schedule-tbody');
+      const lines = [
+        { name: 'สายคั่วหลัก 1', items: [] },
+        { name: 'สายคั่วหลัก 2', items: [] },
+        { name: 'สายเบลนด์พิเศษ', items: [] },
+        { name: 'สายบรรจุถุง', items: [] }
+      ];
+
+      // จัดเรียงออเดอร์ลงในวันจันทร์ (1) - อาทิตย์ (0 -> 7)
+      bookingPlansList.slice(0, 12).forEach((p, idx) => {
+        const d = p.plan_date ? new Date(p.plan_date) : new Date();
+        let dayIdx = d.getDay(); // 0=Sun, 1=Mon...
+        dayIdx = dayIdx === 0 ? 6 : dayIdx - 1; // 0=Mon ... 6=Sun
+
+        const isBlend = (p.product_name || '').includes('เบลนด์') || (p.product_name || '').includes('68:32');
+        const lineIdx = isBlend ? 2 : (idx % 2 === 0 ? 0 : 1);
+        const parts = (p.product_name || '').split('|');
+        const label = `${parts[0] ? parts[0].trim() : ''} ${parseFloat(p.target_weight).toFixed(0)}kg`;
+        lines[lineIdx].items.push({ dayIdx, label, isBlend, status: normalizeStatus(p) });
+      });
+
+      tbody.innerHTML = lines.map(line => {
+        const cells = [];
+        for (let d = 0; d < 7; d++) {
+          const dayItems = line.items.filter(it => it.dayIdx === d);
+          const content = dayItems.map(it => {
+            const bg = it.isBlend ? 'bg-sky-100 text-sky-800 border-sky-200' : (it.status === 'Open' ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : 'bg-amber-100 text-amber-800 border-amber-200');
+            return `<div class="px-2 py-1 rounded-lg border text-[10px] font-bold truncate mb-1 ${bg}" title="${it.label}">${it.label}</div>`;
+          }).join('');
+          cells.push(`<td class="py-2 px-1.5 align-top border-l border-slate-100 min-h-[48px]">${content}</td>`);
+        }
+        return `<tr><td class="py-3 px-3 font-bold text-slate-800 bg-slate-50/50">${line.name}</td>${cells.join('')}</tr>`;
+      }).join('');
+    }
+
+    function drawPlannerSparklines() {
+      const cfg = [
+        ['plan-spark-1', [40, 55, 50, 75, 80, 95], '#15803D', 'rgba(21,128,61,0.12)'],
+        ['plan-spark-2', [20, 35, 45, 50, 65, 80], '#0284C7', 'rgba(2,132,199,0.12)'],
+        ['plan-spark-3', [30, 28, 35, 25, 20, 15], '#D97706', 'rgba(217,119,6,0.12)'],
+        ['plan-spark-4', [50, 68, 62, 94, 100, 118], '#15803D', 'rgba(21,128,61,0.12)']
+      ];
+      cfg.forEach(([id, data, color, bg]) => {
+        const ctx = document.getElementById(id);
+        if (!ctx) return;
+        new Chart(ctx, {
+          type: 'line',
+          data: { labels: data.map((_, i) => i), datasets: [{ data, borderColor: color, backgroundColor: bg, borderWidth: 2, fill: true, tension: 0.4, pointRadius: 0 }] },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { enabled: false } }, scales: { x: { display: false }, y: { display: false } } }
+        });
+      });
     }
   </script>
 </body>
