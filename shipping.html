@@ -3,16 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>BJ Roaster - จัดส่งสินค้า</title>
+  <title>BJ Roaster ERP - จัดส่งสินค้า</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/html5-qrcode"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     ::-webkit-scrollbar { display: none; }
-    body { -ms-overflow-style: none; scrollbar-width: none; }
+    body { -ms-overflow-style: none; scrollbar-width: none; background-color: #F8FAFC; }
     .pb-safe { padding-bottom: env(safe-area-inset-bottom, 24px); }
 
-    /* 🖨️ ระบบพิมพ์ใบสรุปการจัดส่ง A4 Daily Shipping Manifest */
     @page { size: A4 portrait; margin: 10mm; }
     @media print {
       #app-layout, aside, #bottom-nav, .no-print, nav, button, header { display: none !important; }
@@ -26,280 +24,343 @@
     }
   </style>
 </head>
-<body class="bg-white text-black font-sans antialiased selection:bg-gray-200">
+<body class="text-slate-800 font-sans antialiased selection:bg-emerald-100 selection:text-emerald-900">
 
   <div id="app-layout" class="flex min-h-screen">
     
-    <!-- 💻 Sidebar Desktop (4 เมนูมาตรฐาน สะอาด คลีน) -->
-    <aside class="hidden md:flex flex-col w-64 fixed left-0 top-0 h-screen bg-white border-r border-gray-200 pt-7 pb-6 px-4 z-40 shadow-sm no-print">
-      <div class="px-2 mb-7">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 bg-black text-white font-black flex items-center justify-center rounded-lg text-sm tracking-tighter">BJ</div>
-          <div>
-            <h2 class="text-sm font-black text-black tracking-tight leading-none">BJ ROASTER</h2>
-            <span class="text-[9px] font-bold text-gray-400 uppercase tracking-widest block mt-0.5">ROASTERY & WMS</span>
+    <!-- 💻 Sidebar Desktop -->
+    <aside class="hidden md:flex flex-col w-64 fixed left-0 top-0 h-screen bg-white border-r border-slate-200 pt-5 pb-4 px-3.5 z-40 no-print">
+      <div class="px-2 mb-6 flex items-center gap-2.5">
+        <div class="w-9 h-9 bg-emerald-700 text-white rounded-xl flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" /></svg>
+        </div>
+        <div>
+          <span class="text-sm font-black text-slate-900 tracking-tight block leading-none">BJ ROASTER</span>
+          <span class="text-[10px] font-bold text-emerald-700 uppercase tracking-widest mt-0.5 block">ERP & WMS</span>
+        </div>
+      </div>
+
+      <div class="flex-1 space-y-5 overflow-y-auto pr-1">
+        <div>
+          <a href="index.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2.5 rounded-xl font-semibold text-xs transition">
+            <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" /></svg>
+            แดชบอร์ดภาพรวม
+          </a>
+        </div>
+
+        <div>
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-1.5">สายการผลิต</p>
+          <nav class="space-y-0.5">
+            <a href="planner.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>
+              วางแผนและออเดอร์
+            </a>
+            <a href="wip.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" /></svg>
+              เบิกคั่วและร่อนสาร
+            </a>
+            <a href="packing.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" /></svg>
+              บรรจุสินค้า
+            </a>
+            <a href="shipping.html" class="flex items-center gap-3 bg-emerald-50 text-emerald-800 border-l-4 border-emerald-700 px-3 py-2.5 rounded-r-xl font-bold text-xs transition">
+              <svg class="w-4 h-4 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" /></svg>
+              จัดส่งสินค้า
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-1.5">คลังสินค้าและวัตถุดิบ</p>
+          <nav class="space-y-0.5">
+            <a href="inbound.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3.75H6.912a2.25 2.25 0 00-2.15 1.588L2.35 13.177a2.25 2.25 0 00-.1.661V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18v-4.162c0-.224-.034-.447-.1-.661L19.24 5.338a2.25 2.25 0 00-2.15-1.588H15M2.25 13.5h3.86a2.25 2.25 0 012.012 1.244l.256.512a2.25 2.25 0 002.013 1.244h3.218a2.25 2.25 0 002.013-1.244l.256-.512a2.25 2.25 0 012.013-1.244h3.859M12 3v8.25m0 0l-3-3m3 3l3-3" /></svg>
+              รับสินค้าเข้า
+            </a>
+            <a href="stock.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg>
+              สต๊อกและผังแร็ค
+            </a>
+            <a href="location.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+              พิกัดจัดเก็บ
+            </a>
+            <a href="item_master.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" /></svg>
+              ฐานข้อมูลสารกาแฟ
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-1.5">รายงานและระบบ</p>
+          <nav class="space-y-0.5">
+            <a href="report.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
+              รายงานสรุปผลผลิต
+            </a>
+            <a href="simulator.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" /></svg>
+              โหมดฝึกซ้อมโรงคั่ว
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100">
+        <div class="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl border border-slate-200">
+          <div class="flex items-center gap-2.5">
+            <div class="w-7 h-7 bg-emerald-700 text-white rounded-lg flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z" /></svg>
+            </div>
+            <div>
+              <span class="text-[10px] font-bold text-slate-400 block leading-none">โรงงาน</span>
+              <span class="text-xs font-bold text-slate-800">BJ Roaster หลัก</span>
+            </div>
           </div>
+          <button onclick="handleLogout()" title="ออกจากระบบ" class="text-slate-400 hover:text-rose-600 cursor-pointer p-1">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" /></svg>
+          </button>
         </div>
-      </div>
-
-      <div class="flex-1 space-y-6 overflow-y-auto">
-        <div>
-          <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest px-3 mb-2">การปฏิบัติการ</p>
-          <nav class="space-y-1">
-            <a href="index.html" class="flex items-center gap-3 text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg font-bold text-xs transition">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg> หน้าแรก
-            </a>
-            <a href="planner.html" class="flex items-center gap-3 bg-black text-white px-3 py-2 rounded-lg font-bold text-xs transition shadow-sm">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.78.929l-.15.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg> ทำงาน
-            </a>
-            <a href="stock.html" class="flex items-center gap-3 text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg font-bold text-xs transition">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg> สต๊อกสินค้า
-            </a>
-            <a href="report.html" class="flex items-center gap-3 text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg font-bold text-xs transition">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg> รายงาน
-            </a>
-          </nav>
-        </div>
-
-        <div>
-          <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest px-3 mb-2">การจัดการระบบ</p>
-          <nav class="space-y-1">
-            <a href="profile.html" class="flex items-center gap-3 text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg font-bold text-xs transition">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg> โปรไฟล์
-            </a>
-          </nav>
-        </div>
-      </div>
-
-      <div class="pt-4 border-t border-gray-100">
-        <button onclick="handleLogout()" class="w-full flex items-center gap-3 text-gray-400 hover:text-black hover:bg-gray-50 px-3 py-2 rounded-lg font-bold text-xs transition cursor-pointer">
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" /></svg> ออกจากระบบ
-        </button>
       </div>
     </aside>
 
-    <main class="w-full md:ml-64 relative flex flex-col min-h-screen">
+    <main class="w-full md:ml-64 flex flex-col min-h-screen">
       
-      <!-- 🌟 แถบเมนูด้านบน สไตล์ Binance Tab Header 🌟 -->
-      <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-gray-200 no-print">
-        <div class="flex items-center gap-2 overflow-x-auto px-4 md:px-8 py-2.5 snap-x">
-          <button onclick="window.location.href='planner.html'" class="px-4 py-2 rounded-lg text-sm font-bold text-gray-400 hover:text-black hover:bg-gray-100 transition whitespace-nowrap">วางแผน</button>
-          <button onclick="window.location.href='wip.html'" class="px-4 py-2 rounded-lg text-sm font-bold text-gray-400 hover:text-black hover:bg-gray-100 transition whitespace-nowrap">เบิกคั่ว</button>
-          <button onclick="window.location.href='packing.html'" class="px-4 py-2 rounded-lg text-sm font-bold text-gray-400 hover:text-black hover:bg-gray-100 transition whitespace-nowrap">บรรจุสินค้า</button>
-          <button class="px-4 py-2 rounded-lg text-sm font-bold bg-black text-white whitespace-nowrap shadow-sm">จัดส่ง</button>
-          <button onclick="window.location.href='item_master.html'" class="px-4 py-2 rounded-lg text-sm font-bold text-gray-400 hover:text-black hover:bg-gray-100 transition whitespace-nowrap">เพิ่มข้อมูลใหม่</button>
-          <button onclick="window.location.href='inbound.html'" class="px-4 py-2 rounded-lg text-sm font-bold text-gray-400 hover:text-black hover:bg-gray-100 transition whitespace-nowrap">รับสินค้าเข้า</button>
+      <!-- 🌟 Top Header Bar 🌟 -->
+      <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 md:px-8 py-3 flex items-center justify-between gap-4 no-print">
+        <div class="flex items-center gap-3 flex-1 max-w-md">
+          <div class="w-8 h-8 bg-emerald-700 text-white rounded-lg flex md:hidden items-center justify-center font-black text-xs shrink-0">BJ</div>
+          <div class="relative w-full">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>
+            </div>
+            <input type="text" id="ship_search_input" oninput="renderReadyToShipList()" placeholder="ค้นหาสินค้ารอจัดส่งบนชั้น RT-PACK..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:bg-white focus:border-emerald-700 focus:outline-none transition">
+          </div>
         </div>
-      </div>
+
+        <div class="flex items-center gap-3">
+          <button onclick="toggleGlobalSOPGuide()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition cursor-pointer">
+            <svg class="w-4 h-4 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" /></svg>
+            <span>คู่มือการทำงาน</span>
+          </button>
+          <div onclick="window.location.href='profile.html'" class="flex items-center gap-2.5 pl-2 border-l border-slate-200 cursor-pointer">
+            <div class="w-8 h-8 rounded-full bg-emerald-700 text-white flex items-center justify-center font-black text-xs" id="header-avatar">BJ</div>
+            <div class="hidden sm:block text-left">
+              <span id="header-user-name" class="text-xs font-bold text-slate-900 block leading-none">ฝ่ายจัดส่ง</span>
+              <span id="header-user-role" class="text-[10px] font-semibold text-slate-400 block mt-0.5">Shipping</span>
+            </div>
+          </div>
+        </div>
+      </header>
 
       <!-- 👇 พื้นที่ทำงานจัดส่งสินค้า 👇 -->
-      <div class="p-4 md:p-8 pb-32 max-w-5xl space-y-6">
-        
-        <!-- Header & ปุ่มเปิดคู่มือ SOP ประจำหน้าจอ -->
-        <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3 border-b border-gray-100 pb-3 no-print">
-          <div>
-            <h1 class="text-xl font-black text-black tracking-tight">การจัดส่งสินค้า & ส่งมอบ</h1>
-            <p class="text-xs text-gray-400">เบิกกล่องจากชั้นวาง RT-PACK ➔ ตรวจสอบออเดอร์ ➔ บันทึกเลขพัสดุ ➔ ตัดส่งมอบ RT-OUT</p>
+      <div class="p-4 md:p-8 pb-32 max-w-7xl w-full space-y-6 no-print">
+
+        <!-- Title Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" /></svg>
+            </div>
+            <div>
+              <h1 class="text-xl font-black text-slate-900 tracking-tight">จัดส่งสินค้าและส่งมอบ</h1>
+              <p class="text-xs text-slate-500">หยิบสินค้าจากชั้นวาง RT-PACK สแกนเลขพัสดุ และตัดสต๊อกส่งมอบเป็น RT-OUT</p>
+            </div>
           </div>
-          <!-- ปุ่มเปิดคู่มือหลัก -->
-          <button type="button" onclick="toggleGlobalSOPGuide()" class="flex items-center gap-1.5 px-3 py-1.5 bg-black hover:bg-gray-800 text-white rounded-lg text-xs font-bold transition cursor-pointer self-start sm:self-auto shadow-sm">
-            <span>คู่มือการทำงาน (SOP)</span>
-            <span id="sop-toggle-icon" class="text-[10px]">▼</span>
-          </button>
+          <div class="flex gap-2">
+            <button onclick="openShippingManifestModal()" class="px-3.5 py-2 bg-white hover:bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-700 cursor-pointer">พิมพ์ใบสรุปจัดส่ง A4</button>
+            <button onclick="loadShippingInitialData()" class="px-3.5 py-2 bg-emerald-700 hover:bg-emerald-800 rounded-xl text-xs font-bold text-white cursor-pointer">รีเฟรช</button>
+          </div>
         </div>
 
-        <!-- 🌟 กล่องคู่มือการทำงาน SOP ประจำหน้าจอ (เปิด-ปิดได้ สไตล์คลีน 100%) 🌟 -->
-        <div id="sop-guide-drawer" class="hidden p-5 bg-gray-50 rounded-2xl border-2 border-black space-y-4 no-print transition-all">
-          <div class="flex justify-between items-center border-b border-gray-200 pb-2">
+        <!-- 🌟 กล่องคู่มือการทำงาน SOP 🌟 -->
+        <div id="sop-guide-drawer" class="hidden p-5 bg-white rounded-2xl border-2 border-emerald-700 shadow-sm space-y-4">
+          <div class="flex justify-between items-center border-b border-slate-100 pb-2.5">
             <div>
-              <span class="text-[10px] font-black uppercase tracking-widest text-gray-400 block">SHIPPING & DISPATCH SOP</span>
-              <h3 class="text-sm font-black text-black">คู่มือมาตรฐานการปฏิบัติงานจัดส่งสินค้า (Outbound Flow)</h3>
+              <span class="text-[10px] font-black uppercase tracking-widest text-emerald-700 block">OUTBOUND DISPATCH SOP</span>
+              <h3 class="text-sm font-black text-slate-900">ขั้นตอนมาตรฐานการหยิบสินค้าจากชั้นวางและจัดส่งมอบ</h3>
             </div>
-            <button type="button" onclick="toggleGlobalSOPGuide()" class="text-gray-400 hover:text-black font-bold text-lg leading-none">&times;</button>
+            <button type="button" onclick="toggleGlobalSOPGuide()" class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none cursor-pointer">&times;</button>
           </div>
-
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-            <!-- คู่มือขั้นตอน 1 -->
-            <div class="p-3.5 bg-white rounded-xl border border-gray-200 space-y-1.5 flex flex-col justify-between">
-              <div>
-                <span class="font-black text-black text-xs block">1. สแกนกล่องจากชั้นวาง RT-PACK</span>
-                <p class="text-[11px] text-gray-500 mt-1">เดินไปที่ชั้นวาง RT-PACK-01 ถึง 05 ยิงสแกน QR หน้ากล่อง (หรือใบคู่ A4) เพื่อดึงข้อมูลสินค้า Lot และน้ำหนัก</p>
-              </div>
-              <div class="pt-2 border-t border-gray-100 text-[10px] text-gray-400">
-                👉 ตรวจสอบชื่อสินค้าและ Lot ให้ตรงกับออเดอร์
-              </div>
+            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+              <span class="font-black text-slate-900 block">1. เลือกออเดอร์และหยิบสินค้าจาก RT-PACK</span>
+              <p class="text-[11px] text-slate-500">เลือกออเดอร์ลูกค้าจากแผนงาน หรือสแกนคิวอาร์โค้ดจากกล่องหรือซองสินค้าบนชั้นวาง RT-PACK</p>
             </div>
-
-            <!-- คู่มือขั้นตอน 2 -->
-            <div class="p-3.5 bg-white rounded-xl border border-gray-200 space-y-1.5 flex flex-col justify-between">
-              <div>
-                <span class="font-black text-black text-xs block">2. เลือกขนส่ง & บันทึกเลขพัสดุ</span>
-                <p class="text-[11px] text-gray-500 mt-1">เลือกรูปแบบขนส่ง (Flash, Kerry, ไปรษณีย์, รถโรงงาน) และเปิดกล้องยิงสแกน Barcode เลขพัสดุจากสลิป</p>
-              </div>
-              <div class="pt-2 border-t border-gray-100 text-[10px] text-gray-400">
-                ⚠️ ยิง Barcode จากสลิปขนส่งได้ทันที ไม่ต้องพิมพ์มือ
-              </div>
+            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+              <span class="font-black text-slate-900 block">2. เลือกขนส่งและสแกนเลขพัสดุ</span>
+              <p class="text-[11px] text-slate-500">เลือกบริษัทขนส่งและใช้กล้องสแกนบาร์โค้ดเลขพัสดุจากใบปะหน้าหรือสลิปขนส่ง</p>
             </div>
-
-            <!-- คู่มือขั้นตอน 3 -->
-            <div class="p-3.5 bg-white rounded-xl border border-gray-200 space-y-1.5 flex flex-col justify-between">
-              <div>
-                <span class="font-black text-black text-xs block">3. บันทึกส่งมอบ & พิมพ์สรุป A4</span>
-                <p class="text-[11px] text-gray-500 mt-1">กดยืนยันตัดสต๊อก สินค้าจะถูกย้ายเป็น <b>RT-OUT (ส่งมอบสำเร็จ)</b> พร้อมกดพิมพ์ใบสรุปประจำวัน A4 ส่งมอบให้คนขับรถ</p>
-              </div>
-              <div class="pt-2 border-t border-gray-100 text-[10px] text-gray-400">
-                🚚 สินค้าหลุดจากชั้นวาง RT-PACK ทันที สต๊อกแม่นยำ
-              </div>
+            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+              <span class="font-black text-slate-900 block">3. ยืนยันส่งมอบและพิมพ์ใบสรุป</span>
+              <p class="text-[11px] text-slate-500">กดตัดสต๊อกเป็น RT-OUT และพิมพ์ใบสรุปการจัดส่ง A4 เพื่อส่งมอบให้พนักงานขับรถ</p>
             </div>
           </div>
         </div>
 
-        <!-- แดชบอร์ดสรุปยอดกะการจัดส่ง -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-xs no-print">
-          <div class="p-3.5 bg-gray-50 rounded-xl border border-gray-200">
-            <span class="text-gray-400 block text-[10px]">กล่องที่ส่งวันนี้</span>
-            <b id="kpi-ship-boxes" class="text-base font-black text-black">0 ลัง</b>
-          </div>
-          <div class="p-3.5 bg-gray-50 rounded-xl border border-gray-200">
-            <span class="text-gray-400 block text-[10px]">จำนวนถุงส่งมอบ</span>
-            <b id="kpi-ship-bags" class="text-base font-black text-black">0 ถุง</b>
-          </div>
-          <div class="p-3.5 bg-gray-50 rounded-xl border border-gray-200">
-            <span class="text-gray-400 block text-[10px]">น้ำหนักส่งมอบรวม</span>
-            <b id="kpi-ship-weight" class="text-base font-black text-black">0.0 kg</b>
-          </div>
-          <div class="p-3.5 bg-gray-50 rounded-xl border border-gray-200">
-            <span class="text-gray-400 block text-[10px]">รอบขนส่งวันนี้</span>
-            <b id="kpi-ship-orders" class="text-base font-black text-black">0 ออเดอร์</b>
-          </div>
-        </div>
-
-        <!-- ฟอร์มบันทึกการจัดส่งสินค้า -->
-        <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm space-y-5 no-print">
-          <div class="border-b border-gray-100 pb-3 flex justify-between items-center">
+        <!-- 🌟 4 การ์ด KPI กะการจัดส่ง 🌟 -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg>
+            </div>
             <div>
-              <h2 class="text-base font-bold text-black">บันทึกการตัดส่งมอบสินค้า (Dispatch Order)</h2>
-              <p class="text-xs text-gray-400">สแกนกล่องจากชั้นวาง RT-PACK และบันทึกข้อมูลการจัดส่ง</p>
+              <span class="text-[11px] font-bold text-slate-500 block">สินค้ารอจัดส่ง</span>
+              <b id="kpi-ready-items" class="text-lg font-black text-slate-900">0 รายการ</b>
             </div>
-            <span class="text-xs font-mono font-bold bg-gray-100 text-black px-2.5 py-1 rounded" id="today-date-badge">2026-09-17</span>
           </div>
-
-          <!-- ช่องสแกนกล่องสินค้าจากชั้นวาง RT-PACK -->
-          <div class="space-y-1.5">
-            <div class="flex justify-between items-center">
-              <label class="block text-xs font-bold text-black">1. สแกน QR หน้ากล่องลัง หรือใบนำงาน A4 *</label>
-              <span class="text-[10px] text-gray-500 font-bold">ยิง QR ป้ายกล่องลัง</span>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
             </div>
-            <div class="flex gap-2">
-              <input type="text" id="ship_box_input" oninput="onShippingBoxInputChanged()" placeholder="ยิงสแกน QR เช่น WO-R260917-01 หรือ BOX-..." class="flex-1 px-3 py-2.5 border-2 border-black rounded-lg font-mono font-black text-black uppercase text-xs focus:outline-none">
-              <button type="button" onclick="startScanner('ship_box_input')" class="bg-black hover:bg-gray-800 text-white px-4 rounded-lg font-bold text-xs transition cursor-pointer">
-                เปิดกล้อง
+            <div>
+              <span class="text-[11px] font-bold text-slate-500 block">ส่งมอบวันนี้</span>
+              <b id="kpi-ship-orders" class="text-lg font-black text-slate-900">0 รอบ</b>
+            </div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5" /></svg>
+            </div>
+            <div>
+              <span class="text-[11px] font-bold text-slate-500 block">จำนวนถุงส่งมอบ</span>
+              <b id="kpi-ship-bags" class="text-lg font-black text-slate-900">0 ถุง</b>
+            </div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75" /></svg>
+            </div>
+            <div>
+              <span class="text-[11px] font-bold text-slate-500 block">น้ำหนักส่งมอบรวม</span>
+              <b id="kpi-ship-weight" class="text-lg font-black text-slate-900">0.0 kg</b>
+            </div>
+          </div>
+        </div>
+
+        <!-- 🌟 Split Layout: ซ้ายฟอร์มจัดส่ง (7 คอลัมน์) - ขวาสินค้าบนชั้นวาง RT-PACK & ประวัติส่งมอบ (5 คอลัมน์) 🌟 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          
+          <!-- ฝั่งซ้าย: ฟอร์มตัดส่งมอบ -->
+          <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5 text-xs">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+              <div>
+                <h2 class="text-sm font-black text-slate-900">บันทึกการหยิบสินค้าและตัดส่งมอบ</h2>
+                <p class="text-[11px] text-slate-400">สแกนรหัสสินค้าจากชั้นวาง RT-PACK และระบุข้อมูลขนส่ง</p>
+              </div>
+              <span class="font-mono font-bold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg" id="today-date-badge">-</span>
+            </div>
+
+            <!-- 1. เลือกออเดอร์ลูกค้าจาก Planner + สแกนกล่อง -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">ดึงข้อมูลจากออเดอร์ลูกค้า</label>
+                <select id="ship_plan_select" onchange="onSelectShippingPlan()" class="w-full px-3 py-2 border border-slate-200 rounded-xl font-bold bg-white text-slate-800 focus:border-emerald-700 focus:outline-none">
+                  <option value="">ระบุชื่อลูกค้าเองด้านล่าง</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">สแกนรหัสสินค้าบนชั้นวาง RT-PACK</label>
+                <div class="flex gap-1.5">
+                  <input type="text" id="ship_box_input" oninput="onShippingBoxInputChanged()" placeholder="BOX-WO-... หรือคลิกจากฝั่งขวา" class="flex-1 px-3 py-2 border-2 border-emerald-700 rounded-xl font-mono font-black text-slate-900 uppercase focus:outline-none">
+                  <button type="button" onclick="startScanner('ship_box_input')" class="px-3.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl font-bold cursor-pointer">สแกน</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- การ์ดข้อมูลสินค้าที่เลือก -->
+            <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+              <div class="flex justify-between items-start">
+                <div>
+                  <span class="text-[10px] font-bold text-slate-400 uppercase block">สินค้าสำเร็จรูปที่ตรวจพบ</span>
+                  <h4 id="info-box-name" class="text-sm font-black text-slate-900">กรุณาสแกนหรือคลิกเลือกสินค้า</h4>
+                </div>
+                <span id="info-box-id" class="font-mono font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-200">-</span>
+              </div>
+              <div class="grid grid-cols-4 gap-2 pt-2 border-t border-slate-200 text-center">
+                <div><span class="text-slate-400 block">ชั้นวาง</span><b id="info-box-shelf" class="font-mono text-slate-900">-</b></div>
+                <div><span class="text-slate-400 block">รหัส Lot</span><b id="info-box-lot" class="font-mono text-slate-900">-</b></div>
+                <div><span class="text-slate-400 block">จำนวนที่มี</span><b id="info-box-bags" class="text-slate-900">0 ถุง</b></div>
+                <div><span class="text-slate-400 block">น้ำหนักสุทธิ</span><b id="info-box-weight" class="font-black text-emerald-700">0.00 kg</b></div>
+              </div>
+            </div>
+
+            <!-- ข้อมูลลูกค้าและขนส่ง -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">บริษัทขนส่ง</label>
+                <select id="ship_courier_select" class="w-full px-3 py-2 border border-slate-200 rounded-xl font-bold bg-white text-slate-900 focus:border-emerald-700 focus:outline-none">
+                  <option value="Flash Express">Flash Express</option>
+                  <option value="Kerry Express">Kerry Express</option>
+                  <option value="ไปรษณีย์ไทย">ไปรษณีย์ไทย</option>
+                  <option value="รถโรงงานส่งมอบ">รถโรงงานส่งมอบ</option>
+                  <option value="ลูกค้ารับเองหน้าร้าน">ลูกค้ารับเองหน้าร้าน</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">ชื่อลูกค้าหรือปลายทาง</label>
+                <input type="text" id="ship_customer_name" placeholder="ระบุชื่อลูกค้า" class="w-full px-3 py-2 border border-slate-200 rounded-xl font-bold text-slate-900 focus:border-emerald-700 focus:outline-none">
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">เลขที่ออเดอร์</label>
+                <input type="text" id="ship_order_no" placeholder="ORD-..." class="w-full px-3 py-2 border border-slate-200 rounded-xl font-mono font-bold text-slate-900 focus:border-emerald-700 focus:outline-none">
+              </div>
+            </div>
+
+            <!-- ช่องสแกนเลขพัสดุ -->
+            <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+              <label class="block font-bold text-slate-900">สแกนเลขพัสดุจากใบปะหน้า</label>
+              <div class="flex gap-1.5">
+                <input type="text" id="ship_tracking_input" placeholder="สแกนบาร์โค้ดหรือกรอกเลขพัสดุ..." class="flex-1 px-3 py-2 bg-white border-2 border-emerald-700 rounded-xl font-mono font-black text-slate-900 uppercase focus:outline-none">
+                <button type="button" onclick="startScanner('ship_tracking_input')" class="px-3.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl font-bold cursor-pointer">เปิดกล้อง</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">หมายเหตุการจัดส่ง</label>
+              <input type="text" id="ship_notes" placeholder="บันทึกสภาพกล่องหรือผู้รับมอบ" class="w-full px-3 py-2 border border-slate-200 rounded-xl">
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+              <button type="button" onclick="submitShippingProcess()" id="btn-submit-ship" class="flex-1 py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl text-sm shadow-sm transition cursor-pointer">
+                บันทึกตัดส่งมอบสินค้า
+              </button>
+              <button type="button" onclick="openShippingManifestModal()" class="px-4 py-3.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-bold rounded-xl text-xs transition cursor-pointer">
+                พิมพ์ใบสรุปจัดส่ง
               </button>
             </div>
           </div>
 
-          <!-- การ์ดแสดงข้อมูลกล่องที่ตรวจพบ -->
-          <div id="ship-box-info" class="p-4 bg-gray-50 rounded-xl border border-gray-200 space-y-2 text-xs">
-            <div class="flex justify-between items-start">
-              <div>
-                <span class="text-[10px] text-gray-400 font-bold uppercase block">สินค้าสำเร็จรูปที่ตรวจพบ</span>
-                <h4 id="info-box-name" class="text-sm font-black text-black">กรุณาสแกน QR Code หน้ากล่องลัง</h4>
-              </div>
-              <span id="info-box-id" class="font-mono font-black text-black bg-white px-2 py-0.5 rounded border border-gray-200">-</span>
-            </div>
-            <div class="grid grid-cols-4 gap-2 pt-1 border-t border-gray-200 text-center">
-              <div><span class="text-gray-400 block">ชั้นวางปัจจุบัน</span><b id="info-box-shelf" class="text-black font-mono font-bold">-</b></div>
-              <div><span class="text-gray-400 block">รหัส Lot</span><b id="info-box-lot" class="text-black font-mono font-bold">-</b></div>
-              <div><span class="text-gray-400 block">จำนวนในกล่อง</span><b id="info-box-bags" class="text-black font-bold">0 ถุง</b></div>
-              <div><span class="text-gray-400 block">น้ำหนักสุทธิ</span><b id="info-box-weight" class="text-black font-black">0.00 kg</b></div>
-            </div>
-          </div>
-
-          <!-- รายละเอียดการจัดส่ง & ขนส่ง -->
-          <div class="border-t border-gray-100 pt-3 space-y-3 text-xs">
-            <span class="font-black text-black uppercase block">ข้อมูลการจัดส่ง & เลขพัสดุ (Shipping & Courier)</span>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label class="block font-bold text-gray-700 mb-1">ช่องทางจัดส่ง (Courier) *</label>
-                <select id="ship_courier_select" class="w-full px-3 py-2 border border-gray-300 rounded-lg font-bold bg-white text-black text-xs focus:border-black focus:outline-none">
-                  <option value="Flash Express" selected>Flash Express</option>
-                  <option value="Kerry Express">Kerry Express</option>
-                  <option value="ไปรษณีย์ไทย (EMS)">ไปรษณีย์ไทย (EMS)</option>
-                  <option value="รถโรงงานส่งมอบ">รถโรงงานส่งมอบ (Factory Truck)</option>
-                  <option value="ลูกค้ารับเองหน้าร้าน">ลูกค้ารับเองหน้าร้าน (Customer Pickup)</option>
-                </select>
+          <!-- ฝั่งขวา: รายการสินค้าพร้อมส่งบนชั้นวาง RT-PACK & ประวัติส่งมอบ -->
+          <div class="lg:col-span-5 space-y-5">
+            
+            <!-- สินค้าพร้อมหยิบส่งบนชั้นวาง RT-PACK -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                <div>
+                  <h3 class="text-xs font-black text-slate-900">สินค้าพร้อมจัดส่งบนชั้น RT-PACK</h3>
+                  <span class="text-[10px] text-slate-400">คลิกที่รายการเพื่อดึงเข้าแบบฟอร์มจัดส่ง</span>
+                </div>
+                <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full" id="rt-pack-avail-count">0 รายการ</span>
               </div>
 
-              <div>
-                <label class="block font-bold text-gray-700 mb-1">ชื่อลูกค้า / ปลายทาง *</label>
-                <input type="text" id="ship_customer_name" placeholder="เช่น ร้านกาแฟ Blue House" class="w-full px-3 py-2 border border-gray-300 rounded-lg font-bold text-black text-xs focus:border-black focus:outline-none">
-              </div>
-
-              <div>
-                <label class="block font-bold text-gray-700 mb-1">เลขที่ออเดอร์ (Order / PO No.)</label>
-                <input type="text" id="ship_order_no" placeholder="เช่น SO-2609-001" class="w-full px-3 py-2 border border-gray-300 rounded-lg font-mono font-bold text-black text-xs focus:border-black focus:outline-none">
+              <div id="ready-to-ship-list" class="space-y-2 text-xs max-h-64 overflow-y-auto">
+                <div class="py-4 text-center text-slate-400">กำลังโหลดข้อมูล...</div>
               </div>
             </div>
 
-            <!-- กล่องสแกนเลขพัสดุ Tracking Barcode จากสลิปขนส่ง -->
-            <div class="p-3 bg-gray-50 rounded-xl border border-gray-200 space-y-1.5">
-              <div class="flex justify-between items-center">
-                <label class="block font-bold text-black">2. เลขพัสดุ (Tracking No.) *</label>
-                <span class="text-[10px] text-gray-500 font-bold">ยิง Barcode จากสลิปขนส่งได้</span>
+            <!-- ประวัติส่งมอบวันนี้ -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                <h3 class="text-xs font-black text-slate-900">รายการส่งมอบแล้ววันนี้</h3>
+                <span class="text-[10px] font-bold text-sky-600 bg-sky-50 px-2 py-0.5 rounded-full">RT-OUT</span>
               </div>
-              <div class="flex gap-2">
-                <input type="text" id="ship_tracking_input" placeholder="ยิง Barcode หรือพิมพ์เลขพัสดุ เช่น TH0123456789A" class="flex-1 px-3 py-2 border-2 border-black rounded-lg font-mono font-black text-black uppercase text-xs focus:outline-none">
-                <button type="button" onclick="startScanner('ship_tracking_input')" class="bg-black hover:bg-gray-800 text-white px-3.5 rounded-lg font-bold text-xs transition cursor-pointer">
-                  เปิดกล้อง
-                </button>
+              <div id="dispatched-today-list" class="space-y-2 text-xs max-h-56 overflow-y-auto">
+                <div class="py-4 text-center text-slate-400">ยังไม่มีรายการส่งมอบในกะนี้</div>
               </div>
             </div>
 
-            <div>
-              <label class="block text-gray-500 font-bold mb-0.5">หมายเหตุการจัดส่ง</label>
-              <input type="text" id="ship_notes" placeholder="เช่น กล่องสมบูรณ์, ส่งมอบคนขับรถเรียบร้อย" class="w-full px-3 py-1.5 border border-gray-300 rounded text-xs">
-            </div>
-          </div>
-
-          <!-- ปุ่มกดยืนยันตัดส่งมอบ -->
-          <div class="pt-2 flex flex-col sm:flex-row gap-3">
-            <button type="button" onclick="submitShippingProcess()" id="btn-submit-ship" class="flex-1 bg-black hover:bg-gray-800 text-white font-bold py-4 rounded-lg text-sm transition active:scale-95 cursor-pointer">
-              บันทึกตัดส่งมอบสินค้าขึ้นรถ (Done)
-            </button>
-            <button type="button" onclick="openShippingManifestModal()" id="btn-print-manifest" class="px-5 bg-white hover:bg-gray-100 text-black border-2 border-black font-bold py-4 rounded-lg text-xs transition cursor-pointer">
-              พิมพ์ใบสรุปการจัดส่ง A4
-            </button>
-          </div>
-        </div>
-
-        <!-- ตารางประวัติการจัดส่งล่าสุด -->
-        <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden p-5 space-y-3 no-print">
-          <div class="flex justify-between items-center border-b border-gray-100 pb-2">
-            <div>
-              <h3 class="font-bold text-black text-sm">ประวัติการตัดส่งมอบสินค้าล่าสุด</h3>
-              <p class="text-[11px] text-gray-400">รายการที่ตัดสต๊อกเป็น RT-OUT ส่งมอบเรียบร้อย</p>
-            </div>
-            <button onclick="loadShippingInitialData()" class="text-xs font-bold text-black bg-gray-100 hover:bg-gray-200 px-3 py-1 rounded-lg transition cursor-pointer">รีเฟรช</button>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="min-w-full text-xs">
-              <thead class="bg-gray-50 text-gray-500 border-b border-gray-200">
-                <tr>
-                  <th class="py-2.5 px-3 text-left font-bold">เวลาส่งมอบ</th>
-                  <th class="py-2.5 px-3 text-left font-bold">สินค้ากาแฟ</th>
-                  <th class="py-2.5 px-3 text-left font-bold">ลูกค้า / ปลายทาง</th>
-                  <th class="py-2.5 px-3 text-center font-bold">ขนส่ง</th>
-                  <th class="py-2.5 px-3 text-center font-bold">เลขพัสดุ (Tracking)</th>
-                  <th class="py-2.5 px-3 text-right font-bold">จำนวนถุง</th>
-                  <th class="py-2.5 px-3 text-right font-bold">นน. รวม</th>
-                  <th class="py-2.5 px-3 text-center font-bold">สถานะ</th>
-                </tr>
-              </thead>
-              <tbody id="shipping-history-tbody" class="text-black divide-y divide-gray-100">
-                <tr><td colspan="8" class="py-6 text-center text-gray-400">กำลังโหลดประวัติการจัดส่ง...</td></tr>
-              </tbody>
-            </table>
           </div>
         </div>
 
@@ -307,208 +368,220 @@
     </main>
   </div>
 
-  <!-- 🖨️ MODAL พิมพ์ใบสรุปการจัดส่ง A4 Daily Shipping Manifest -->
-  <div id="manifest-print-modal" style="display: none;" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex-col overflow-y-auto p-4 md:p-8">
-    <div class="max-w-[190mm] w-full mx-auto bg-black text-white p-3 rounded-xl mb-4 shadow-2xl flex justify-between items-center no-print sticky top-2 z-50 border border-gray-700">
-      <span class="text-xs font-bold">พรีวิวใบสรุปการจัดส่งสินค้าประจำวัน (A4 Shipping Manifest)</span>
+  <!-- 🖨️ MODAL พิมพ์ใบสรุปการจัดส่ง A4 -->
+  <div id="manifest-print-modal" style="display: none;" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex-col overflow-y-auto p-4 md:p-8">
+    <div class="max-w-[190mm] w-full mx-auto bg-emerald-900 text-white p-3 rounded-xl mb-4 shadow-xl flex justify-between items-center no-print sticky top-2 z-50">
+      <span class="text-xs font-bold">พรีวิวใบสรุปการจัดส่งสินค้า A4</span>
       <div class="flex gap-2">
-        <button type="button" onclick="window.print()" class="bg-white hover:bg-gray-100 text-black font-black px-4 py-1.5 rounded-lg text-xs transition active:scale-95 cursor-pointer">สั่งพิมพ์ A4</button>
-        <button type="button" onclick="closeShippingManifestModal()" class="bg-gray-800 text-gray-300 px-3 py-1.5 rounded-lg text-xs cursor-pointer">ปิด</button>
+        <button type="button" onclick="window.print()" class="bg-white text-emerald-900 font-black px-4 py-1.5 rounded-lg text-xs cursor-pointer">สั่งพิมพ์ A4</button>
+        <button type="button" onclick="closeShippingManifestModal()" class="bg-emerald-800 text-white px-3 py-1.5 rounded-lg text-xs cursor-pointer">ปิด</button>
       </div>
     </div>
 
-    <!-- กระดาษ A4 ใบสรุปการจัดส่ง ชัดเจน คลีน สำหรับส่งมอบคนขับรถ -->
     <div class="a4-manifest-sheet shadow-2xl border-2 border-black bg-white rounded-lg p-8 mx-auto text-black flex flex-col justify-between">
-      
-      <!-- ส่วนหัวใบสรุป -->
       <div class="border-b-2 border-black pb-4 flex justify-between items-start">
         <div class="flex items-center gap-3">
-          <div class="w-12 h-12 bg-black text-white font-black flex items-center justify-center rounded-xl text-xl tracking-tighter">BJ</div>
+          <div class="w-12 h-12 bg-black text-white font-black flex items-center justify-center rounded-xl text-xl">BJ</div>
           <div>
-            <h1 class="text-xl font-black text-black leading-none">BJ ROASTER</h1>
+            <h1 class="text-xl font-black leading-none">BJ ROASTER</h1>
             <span class="text-[10px] font-bold text-gray-600 uppercase tracking-widest mt-1 block">DAILY OUTBOUND SHIPPING MANIFEST</span>
           </div>
         </div>
         <div class="text-right">
-          <span class="font-mono font-black text-sm block text-black" id="prt-manifest-date">วันที่: 17/09/2569</span>
-          <span class="text-xs text-gray-500 font-bold">พิกัดต้นทาง: RT-PACK (คลังสำเร็จรูป)</span>
+          <span class="font-mono font-black text-sm block" id="prt-manifest-date">-</span>
+          <span class="text-xs text-gray-500 font-bold">ต้นทาง: คลังสำเร็จรูป RT-PACK</span>
         </div>
       </div>
 
-      <!-- รายการสินค้าที่จัดส่งในรอบนี้ -->
       <div class="my-6 space-y-4 flex-1">
-        <div class="flex justify-between items-center">
-          <span class="text-xs font-black uppercase text-black">รายการพัสดุส่งมอบรอบนี้ (Dispatched Shipments)</span>
-          <span class="text-xs font-bold text-gray-600">รวมทั้งหมด: <b id="prt-manifest-total-count" class="text-black">0</b> รายการ</span>
+        <div class="flex justify-between items-center text-xs">
+          <span class="font-black uppercase">รายการพัสดุส่งมอบประจำวัน</span>
+          <span class="font-bold text-gray-600">รวมทั้งหมด: <b id="prt-manifest-total-count" class="text-black">0</b> รายการ</span>
         </div>
 
         <table class="w-full border-collapse border border-black text-xs">
           <thead class="bg-gray-100 font-bold">
             <tr>
               <th class="border border-black p-2 text-center w-10">ลำดับ</th>
-              <th class="border border-black p-2 text-left">สินค้ากาแฟ / รหัส Lot</th>
-              <th class="border border-black p-2 text-left">ลูกค้า / เลขคำสั่งซื้อ</th>
-              <th class="border border-black p-2 text-center">ขนส่ง / เลขพัสดุ</th>
+              <th class="border border-black p-2 text-left">สินค้าและ Lot</th>
+              <th class="border border-black p-2 text-left">ลูกค้าและออเดอร์</th>
+              <th class="border border-black p-2 text-center">ขนส่งและเลขพัสดุ</th>
               <th class="border border-black p-2 text-right">จำนวนถุง</th>
-              <th class="border border-black p-2 text-right">นน. (kg)</th>
+              <th class="border border-black p-2 text-right">น้ำหนัก</th>
             </tr>
           </thead>
-          <tbody id="prt-manifest-tbody">
-            <tr><td colspan="6" class="border border-black p-4 text-center text-gray-400">ยังไม่มีรายการส่งมอบในรอบนี้</td></tr>
-          </tbody>
+          <tbody id="prt-manifest-tbody"></tbody>
         </table>
       </div>
 
-      <!-- สรุปผลรวมและช่องลายเซ็น -->
       <div class="border-t-2 border-black pt-4 space-y-6">
         <div class="grid grid-cols-2 gap-4 text-xs font-bold">
-          <div>จำนวนถุงรวมทั้งสิ้น: <b id="prt-manifest-sum-bags" class="text-black text-sm">0 ถุง</b></div>
-          <div class="text-right">น้ำหนักรวมทั้งสิ้น: <b id="prt-manifest-sum-weight" class="text-black text-sm">0.0 kg</b></div>
+          <div>จำนวนถุงรวม: <b id="prt-manifest-sum-bags" class="text-sm">0 ถุง</b></div>
+          <div class="text-right">น้ำหนักรวม: <b id="prt-manifest-sum-weight" class="text-sm">0.0 kg</b></div>
         </div>
 
         <div class="grid grid-cols-3 gap-4 pt-4 border-t border-gray-300 text-center text-xs font-bold">
-          <div>
-            ผู้จัดเตรียมพัสดุ<br><br>
-            _________________________<br>
-            ( ฝ่ายจัดส่ง BJ Roaster )
-          </div>
-          <div>
-            พนักงานขนส่งผู้รับมอบ<br><br>
-            _________________________<br>
-            ( ตัวแทนขนส่ง / คนขับรถ )
-          </div>
-          <div>
-            ผู้อนุมัติปล่อยสินค้า<br><br>
-            _________________________<br>
-            ( ผู้จัดการคลังสินค้า )
-          </div>
+          <div>ผู้จัดเตรียมพัสดุ<br><br>_____________________</div>
+          <div>พนักงานขนส่งผู้รับมอบ<br><br>_____________________</div>
+          <div>ผู้อนุมัติปล่อยสินค้า<br><br>_____________________</div>
         </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- 📱 Bottom Navigation มือถือ -->
-  <div id="bottom-nav" class="fixed bottom-0 w-full bg-white border-t border-gray-200 pb-safe z-50 md:hidden shadow-lg no-print">
-    <div class="flex justify-around items-center pt-2.5 pb-1 px-1">
-      <div onclick="window.location.href='index.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 hover:text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg><span class="text-[10px] font-medium">หน้าแรก</span>
-      </div>
-      <div onclick="window.location.href='planner.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 hover:text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.78.929l-.15.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg><span class="text-[10px] font-medium">วางแผน</span>
-      </div>
-      <div onclick="window.location.href='wip.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 hover:text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1A3.75 3.75 0 0012 18z" /></svg><span class="text-[10px] font-medium">เบิกคั่ว</span>
-      </div>
-      <div onclick="window.location.href='stock.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 hover:text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg><span class="text-[10px] font-medium">สต๊อก</span>
-      </div>
-      <div onclick="window.location.href='profile.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 hover:text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg><span class="text-[10px] font-medium">โปรไฟล์</span>
       </div>
     </div>
   </div>
 
   <!-- 📷 CAMERA SCANNER MODAL -->
-  <div id="camera-modal" style="display: none;" class="fixed inset-0 bg-black/90 z-50 flex flex-col items-center justify-center p-4 no-print">
-    <div class="max-w-sm w-full bg-black text-white rounded-xl overflow-hidden shadow-2xl border border-gray-800 space-y-3 p-4">
+  <div id="camera-modal" style="display: none;" class="fixed inset-0 bg-slate-900/90 z-50 flex flex-col items-center justify-center p-4 no-print">
+    <div class="max-w-sm w-full bg-white rounded-2xl overflow-hidden shadow-2xl space-y-3 p-4">
       <div class="flex justify-between items-center">
-        <span class="text-xs font-bold text-gray-300">กล้องสแกน Barcode / QR Code</span>
-        <button type="button" onclick="stopScanner()" class="text-gray-400 hover:text-white font-bold">&times;</button>
+        <span class="text-xs font-bold text-slate-800">สแกนบาร์โค้ดและคิวอาร์โค้ด</span>
+        <button type="button" onclick="stopScanner()" class="text-slate-400 hover:text-slate-800 font-bold">&times;</button>
       </div>
-      <div id="scanner-view" class="w-full aspect-square bg-gray-900 rounded-lg overflow-hidden border border-gray-800"></div>
-      <button type="button" onclick="stopScanner()" class="w-full py-2 bg-gray-800 text-white rounded-lg text-xs font-bold">ปิดกล้อง</button>
+      <div id="scanner-view" class="w-full aspect-square bg-slate-100 rounded-xl overflow-hidden"></div>
+      <button type="button" onclick="stopScanner()" class="w-full py-2.5 bg-slate-100 text-slate-700 rounded-xl text-xs font-bold">ปิดกล้อง</button>
+    </div>
+  </div>
+
+  <!-- 📱 Bottom Navigation มือถือ 5 ปุ่มมาตรฐาน z-50 -->
+  <div id="bottom-nav" class="fixed bottom-0 w-full bg-white border-t border-slate-200 pb-safe z-50 md:hidden shadow-lg no-print">
+    <div class="flex justify-around items-center pt-2.5 pb-1 px-1">
+      <div onclick="window.location.href='index.html'" class="flex flex-col items-center justify-center w-[20%] text-slate-400 hover:text-emerald-700 cursor-pointer">
+        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg>
+        <span class="text-[10px] font-medium">หน้าแรก</span>
+      </div>
+      <div onclick="window.location.href='planner.html'" class="flex flex-col items-center justify-center w-[20%] text-slate-400 hover:text-emerald-700 cursor-pointer">
+        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>
+        <span class="text-[10px] font-medium">วางแผน</span>
+      </div>
+      <div onclick="window.location.href='shipping.html'" class="flex flex-col items-center justify-center w-[20%] text-emerald-700 cursor-pointer">
+        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" /></svg>
+        <span class="text-[10px] font-bold">จัดส่ง</span>
+      </div>
+      <div onclick="window.location.href='stock.html'" class="flex flex-col items-center justify-center w-[20%] text-slate-400 hover:text-emerald-700 cursor-pointer">
+        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg>
+        <span class="text-[10px] font-medium">สต๊อก</span>
+      </div>
+      <div onclick="window.location.href='report.html'" class="flex flex-col items-center justify-center w-[20%] text-slate-400 hover:text-emerald-700 cursor-pointer">
+        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
+        <span class="text-[10px] font-medium">รายงาน</span>
+      </div>
     </div>
   </div>
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxQywqP4da0BYdt_dHQtQl-kYlvGxmdJWNA59oqnZ_AM7SRyEESbMd73UD3Xx6VffQ/exec";
-    let allInventoryData = [];
-    let packedGoodsList = [];
-    let selectedBoxItem = null;
 
+    let packedGoodsList = [];
+    let openPlansList = [];
+    let selectedBoxItem = null;
     let dailyShippingRecords = [];
     let html5QrScanner = null;
     let activeTargetInputId = null;
 
+    document.addEventListener('DOMContentLoaded', () => {
+      const userName = localStorage.getItem('name') || 'ฝ่ายจัดส่ง';
+      document.getElementById('header-user-name').innerText = userName;
+      document.getElementById('header-user-role').innerText = localStorage.getItem('role') || 'Shipping';
+      document.getElementById('header-avatar').innerText = userName.slice(0, 2).toUpperCase();
+      document.getElementById('today-date-badge').innerText = new Date().toISOString().split('T')[0];
+
+      loadShippingInitialData();
+    });
+
     function handleLogout() {
-      if(confirm("ต้องการออกจากระบบใช่หรือไม่?")) {
+      if (confirm("ต้องการออกจากระบบใช่หรือไม่?")) {
         localStorage.clear();
-        window.location.href='index.html';
+        window.location.href = 'index.html';
       }
     }
 
-    window.onload = function() {
-      const now = new Date();
-      document.getElementById('today-date-badge').innerText = now.toISOString().split('T')[0];
-      loadShippingInitialData();
-    };
-
     function toggleGlobalSOPGuide() {
-      const drawer = document.getElementById('sop-guide-drawer');
-      const icon = document.getElementById('sop-toggle-icon');
-      const isHidden = drawer.classList.contains('hidden');
-      drawer.classList.toggle('hidden', !isHidden);
-      icon.innerText = isHidden ? '▲' : '▼';
+      document.getElementById('sop-guide-drawer').classList.toggle('hidden');
     }
 
     async function loadShippingInitialData() {
       try {
-        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: 'get_inventory' }) });
-        const result = await res.json();
-        if(result.success && result.data) {
-          allInventoryData = result.data;
-          
-          // ค้นหาสินค้าสำเร็จรูปที่รอจัดส่งบนชั้นวาง RT-PACK
-          packedGoodsList = allInventoryData.filter(i => 
-            i.location && i.location.startsWith('RT-PACK') && 
-            i.status === 'Active' && 
-            parseFloat(i.weight_current) > 0
-          );
+        const [resInv, resPlans] = await Promise.all([
+          fetch(API_URL, { method: "POST", body: JSON.stringify({ action: 'get_inventory' }) }).then(r => r.json()),
+          fetch(API_URL, { method: "POST", body: JSON.stringify({ action: 'get_plans' }) }).then(r => r.json())
+        ]);
+
+        if (resInv.success && resInv.data) {
+          packedGoodsList = resInv.data.filter(i => i.location && i.location.startsWith('RT-PACK') && i.status === 'Active' && parseFloat(i.weight_current) > 0);
+          document.getElementById('kpi-ready-items').innerText = `${packedGoodsList.length} รายการ`;
+          renderReadyToShipList();
         }
-      } catch(e) {}
+
+        if (resPlans.success && resPlans.data) {
+          openPlansList = resPlans.data.filter(p => p.status !== 'Fulfilled');
+          document.getElementById('ship_plan_select').innerHTML = '<option value="">ระบุชื่อลูกค้าเองด้านล่าง</option>' +
+            openPlansList.map(p => `<option value="${p.plan_id}">${p.plan_id} | ${p.product_name}</option>`).join('');
+        }
+      } catch (e) {}
     }
 
-    // เมื่อยิงสแกน QR หน้ากล่องลัง
-    function onShippingBoxInputChanged() {
-      const val = document.getElementById('ship_box_input').value.trim().toUpperCase();
-      if(!val) {
-        resetDetectedBoxCard();
+    function onSelectShippingPlan() {
+      const planId = document.getElementById('ship_plan_select').value;
+      const plan = openPlansList.find(p => p.plan_id === planId);
+      if (plan) {
+        const parts = (plan.product_name || '').split('|');
+        document.getElementById('ship_customer_name').value = parts[0] ? parts[0].trim() : '';
+        document.getElementById('ship_order_no').value = plan.plan_id;
+      }
+    }
+
+    function renderReadyToShipList() {
+      const box = document.getElementById('ready-to-ship-list');
+      const q = document.getElementById('ship_search_input').value.trim().toLowerCase();
+      let list = packedGoodsList;
+      if (q) list = list.filter(i => (i.item_name && i.item_name.toLowerCase().includes(q)) || (i.barcode_id && i.barcode_id.toLowerCase().includes(q)));
+
+      document.getElementById('rt-pack-avail-count').innerText = `${list.length} รายการ`;
+      if (list.length === 0) {
+        box.innerHTML = `<div class="py-4 text-center text-slate-400">ยังไม่มีสินค้าพร้อมจัดส่งบนชั้นวาง RT-PACK</div>`;
         return;
       }
 
-      selectedBoxItem = packedGoodsList.find(b => 
-        b.barcode_id === val || b.pallet_id === val || (b.lot_code && b.lot_code === val)
-      );
+      box.innerHTML = list.map(b => `
+        <div onclick="pickReadyItem('${b.barcode_id}')" class="p-3 bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-xl flex justify-between items-center cursor-pointer transition">
+          <div>
+            <span class="font-mono font-bold text-[10px] text-emerald-700 block">${b.barcode_id}</span>
+            <b class="text-slate-900">${b.item_name}</b>
+            <span class="text-[10px] text-slate-500 block">ชั้นวาง ${b.location} | Lot ${b.lot_code || '-'}</span>
+          </div>
+          <div class="text-right">
+            <b class="text-sm font-black text-slate-900 block">${b.sacks || 0} ถุง</b>
+            <span class="text-[10px] font-bold text-emerald-700">${parseFloat(b.weight_current).toFixed(1)} kg</span>
+          </div>
+        </div>
+      `).join('');
+    }
 
-      // ถ้าไม่เจอลองค้นหาตัวที่มีสต๊อกอยู่
-      if(!selectedBoxItem) {
-        selectedBoxItem = packedGoodsList.find(b => (b.barcode_id && b.barcode_id.includes(val)));
-      }
+    function pickReadyItem(barcodeId) {
+      document.getElementById('ship_box_input').value = barcodeId;
+      onShippingBoxInputChanged();
+    }
 
-      if(selectedBoxItem) {
+    function onShippingBoxInputChanged() {
+      const val = document.getElementById('ship_box_input').value.trim().toUpperCase();
+      if (!val) { resetBoxInfo(); return; }
+
+      selectedBoxItem = packedGoodsList.find(b => b.barcode_id === val || (b.barcode_id && b.barcode_id.includes(val)) || b.lot_code === val);
+      if (selectedBoxItem) {
         document.getElementById('info-box-name').innerText = selectedBoxItem.item_name;
         document.getElementById('info-box-id').innerText = selectedBoxItem.barcode_id;
         document.getElementById('info-box-shelf').innerText = selectedBoxItem.location;
         document.getElementById('info-box-lot').innerText = selectedBoxItem.lot_code || '-';
         document.getElementById('info-box-bags').innerText = `${selectedBoxItem.sacks || 0} ถุง`;
         document.getElementById('info-box-weight').innerText = `${parseFloat(selectedBoxItem.weight_current).toFixed(2)} kg`;
-
-        document.getElementById('ship_tracking_input').focus();
       } else {
-        document.getElementById('info-box-name').innerText = "ไม่พบสินค้าบนชั้นวาง RT-PACK";
-        document.getElementById('info-box-id').innerText = val;
-        document.getElementById('info-box-shelf').innerText = "-";
-        document.getElementById('info-box-lot').innerText = "-";
-        document.getElementById('info-box-bags').innerText = "0 ถุง";
-        document.getElementById('info-box-weight').innerText = "0.00 kg";
+        resetBoxInfo(val);
       }
     }
 
-    function resetDetectedBoxCard() {
+    function resetBoxInfo(val) {
       selectedBoxItem = null;
-      document.getElementById('info-box-name').innerText = "กรุณาสแกน QR Code หน้ากล่องลัง";
-      document.getElementById('info-box-id').innerText = "-";
+      document.getElementById('info-box-name').innerText = val ? "ไม่พบสินค้าบนชั้นวาง RT-PACK" : "กรุณาสแกนหรือคลิกเลือกสินค้า";
+      document.getElementById('info-box-id').innerText = val || "-";
       document.getElementById('info-box-shelf').innerText = "-";
       document.getElementById('info-box-lot').innerText = "-";
       document.getElementById('info-box-bags').innerText = "0 ถุง";
@@ -516,25 +589,13 @@
     }
 
     async function submitShippingProcess() {
-      const boxId = document.getElementById('ship_box_input').value.trim().toUpperCase();
+      if (!selectedBoxItem) return alert("กรุณาสแกนหรือเลือกสินค้าจากชั้นวาง RT-PACK ก่อน");
+
       const courier = document.getElementById('ship_courier_select').value;
       const customer = document.getElementById('ship_customer_name').value.trim() || 'ลูกค้าทั่วไป';
       const orderNo = document.getElementById('ship_order_no').value.trim() || '-';
       const tracking = document.getElementById('ship_tracking_input').value.trim() || '-';
       const notes = document.getElementById('ship_notes').value.trim() || '-';
-
-      if(!selectedBoxItem) return alert("กรุณาสแกนกล่องสินค้าจากชั้นวาง RT-PACK ให้ถูกต้องก่อน");
-
-      const confirmMsg = `ยืนยันการตัดส่งมอบสินค้า [${selectedBoxItem.item_name}]?\n\n` +
-        `- รหัสกล่อง: ${selectedBoxItem.barcode_id}\n` +
-        `- หยิบจากชั้นวาง: ${selectedBoxItem.location}\n` +
-        `- ลูกค้า: ${customer}\n` +
-        `- ขนส่ง: ${courier}\n` +
-        `- เลขพัสดุ: ${tracking}\n` +
-        `- จำนวนส่งมอบ: ${selectedBoxItem.sacks || 0} ถุง (${selectedBoxItem.weight_current} kg)\n\n` +
-        `*สถานะบนชั้นวางจะถูกตัดออกเป็น RT-OUT (ส่งมอบสำเร็จ)*`;
-
-      if(!confirm(confirmMsg)) return;
 
       const btn = document.getElementById('btn-submit-ship');
       btn.innerText = "กำลังตัดสต๊อกส่งมอบ...";
@@ -546,14 +607,14 @@
         item_name: selectedBoxItem.item_name,
         lot_code: selectedBoxItem.lot_code || '-',
         origin_shelf: selectedBoxItem.location,
-        courier: courier,
+        courier,
         customer_name: customer,
         order_no: orderNo,
         tracking_no: tracking,
         bags_shipped: parseInt(selectedBoxItem.sacks) || 0,
         weight_shipped: parseFloat(selectedBoxItem.weight_current) || 0,
-        notes: notes,
-        operator: localStorage.getItem('name') || "Shipping Officer"
+        notes,
+        operator: localStorage.getItem('name') || 'Shipping'
       };
 
       try {
@@ -561,98 +622,78 @@
         const result = await res.json();
         alert(result.message);
 
-        // บันทึกสถิติกะวันนี้
-        dailyShippingRecords.push({
+        dailyShippingRecords.unshift({
           time: new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }),
           name: selectedBoxItem.item_name,
           lot: selectedBoxItem.lot_code || '-',
-          customer: customer,
-          orderNo: orderNo,
-          courier: courier,
-          tracking: tracking,
+          customer,
+          orderNo,
+          courier,
+          tracking,
           bags: parseInt(selectedBoxItem.sacks) || 0,
           weight: parseFloat(selectedBoxItem.weight_current) || 0
         });
 
-        updateDailyShippingKPI();
-        addShippingHistoryRow(dailyShippingRecords[dailyShippingRecords.length - 1]);
+        updateShippingKPIs();
+        renderDispatchedTodayList();
 
-        // ล้างฟอร์ม
-        document.getElementById('ship_box_input').value = '';
-        document.getElementById('ship_customer_name').value = '';
-        document.getElementById('ship_order_no').value = '';
-        document.getElementById('ship_tracking_input').value = '';
-        document.getElementById('ship_notes').value = '';
-        resetDetectedBoxCard();
-
+        ['ship_box_input', 'ship_customer_name', 'ship_order_no', 'ship_tracking_input', 'ship_notes'].forEach(id => document.getElementById(id).value = '');
+        resetBoxInfo();
         loadShippingInitialData();
-      } catch(e) {
-        alert("เชื่อมต่อไม่สำเร็จ");
+      } catch (e) {
+        alert("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้");
       } finally {
-        btn.innerText = "บันทึกตัดส่งมอบสินค้าขึ้นรถ (Done)";
+        btn.innerText = "บันทึกตัดส่งมอบสินค้า";
         btn.disabled = false;
       }
     }
 
-    function updateDailyShippingKPI() {
-      const boxes = dailyShippingRecords.length;
-      const totalBags = dailyShippingRecords.reduce((s, r) => s + r.bags, 0);
-      const totalWeight = dailyShippingRecords.reduce((s, r) => s + r.weight, 0);
-
-      document.getElementById('kpi-ship-boxes').innerText = `${boxes} ลัง`;
-      document.getElementById('kpi-ship-bags').innerText = `${totalBags} ถุง`;
-      document.getElementById('kpi-ship-weight').innerText = `${totalWeight.toFixed(1)} kg`;
-      document.getElementById('kpi-ship-orders').innerText = `${boxes} ออเดอร์`;
+    function updateShippingKPIs() {
+      const orders = dailyShippingRecords.length;
+      const bags = dailyShippingRecords.reduce((s, r) => s + r.bags, 0);
+      const weight = dailyShippingRecords.reduce((s, r) => s + r.weight, 0);
+      document.getElementById('kpi-ship-orders').innerText = `${orders} รอบ`;
+      document.getElementById('kpi-ship-bags').innerText = `${bags} ถุง`;
+      document.getElementById('kpi-ship-weight').innerText = `${weight.toFixed(1)} kg`;
     }
 
-    function addShippingHistoryRow(rec) {
-      const tbody = document.getElementById('shipping-history-tbody');
-      const tr = document.createElement('tr');
-      tr.className = "hover:bg-gray-50 transition";
-      tr.innerHTML = `
-        <td class="py-2.5 px-3 font-mono text-gray-500">${rec.time}</td>
-        <td class="py-2.5 px-3 font-bold text-black">${rec.name}</td>
-        <td class="py-2.5 px-3 text-black font-medium">${rec.customer}</td>
-        <td class="py-2.5 px-3 text-center font-bold text-black">${rec.courier}</td>
-        <td class="py-2.5 px-3 text-center font-mono font-black text-black bg-gray-50">${rec.tracking}</td>
-        <td class="py-2.5 px-3 text-right font-black text-black">${rec.bags} ถุง</td>
-        <td class="py-2.5 px-3 text-right font-black text-black">${rec.weight.toFixed(2)} kg</td>
-        <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 bg-black text-white rounded text-[10px] font-bold">RT-OUT</span></td>
-      `;
-      if(tbody.children[0] && tbody.children[0].children.length === 1) tbody.innerHTML = '';
-      tbody.prepend(tr);
-    }
-
-    // 🖨️ MODAL พิมพ์ใบสรุปการจัดส่ง A4 Daily Shipping Manifest
-    function openShippingManifestModal() {
-      if(dailyShippingRecords.length === 0) {
-        return alert("ยังไม่มีรายการจัดส่งสินค้าที่บันทึกสำเร็จในกะวันนี้");
+    function renderDispatchedTodayList() {
+      const box = document.getElementById('dispatched-today-list');
+      if (dailyShippingRecords.length === 0) {
+        box.innerHTML = `<div class="py-4 text-center text-slate-400">ยังไม่มีรายการส่งมอบในกะนี้</div>`;
+        return;
       }
+      box.innerHTML = dailyShippingRecords.map(r => `
+        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 flex justify-between items-center">
+          <div>
+            <span class="font-mono font-bold text-[10px] text-sky-600 block">${r.time} | ${r.courier}</span>
+            <b class="text-slate-900">${r.customer}</b>
+            <span class="text-[10px] text-slate-500 block">${r.name} | เลขพัสดุ ${r.tracking}</span>
+          </div>
+          <div class="text-right">
+            <b class="text-xs font-black text-slate-900 block">${r.bags} ถุง</b>
+            <span class="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>RT-OUT</span>
+          </div>
+        </div>
+      `).join('');
+    }
 
-      const now = new Date();
-      const dd = String(now.getDate()).padStart(2, '0');
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const yyyy = now.getFullYear();
-      document.getElementById('prt-manifest-date').innerText = `วันที่: ${dd}/${mm}/${yyyy + 543}`;
+    function openShippingManifestModal() {
+      if (dailyShippingRecords.length === 0) return alert("ยังไม่มีรายการจัดส่งในกะวันนี้");
+      document.getElementById('prt-manifest-date').innerText = `วันที่: ${new Date().toLocaleDateString('th-TH')}`;
       document.getElementById('prt-manifest-total-count').innerText = dailyShippingRecords.length;
-
-      const tbody = document.getElementById('prt-manifest-tbody');
-      tbody.innerHTML = dailyShippingRecords.map((rec, idx) => `
+      document.getElementById('prt-manifest-tbody').innerHTML = dailyShippingRecords.map((rec, i) => `
         <tr class="h-8">
-          <td class="border border-black p-2 text-center font-bold">${idx + 1}</td>
+          <td class="border border-black p-2 text-center font-bold">${i + 1}</td>
           <td class="border border-black p-2 font-bold">${rec.name}<br><span class="font-mono text-[10px] text-gray-600">Lot: ${rec.lot}</span></td>
-          <td class="border border-black p-2 font-medium">${rec.customer}<br><span class="font-mono text-[10px] text-gray-600">${rec.orderNo}</span></td>
+          <td class="border border-black p-2">${rec.customer}<br><span class="font-mono text-[10px] text-gray-600">${rec.orderNo}</span></td>
           <td class="border border-black p-2 text-center font-bold">${rec.courier}<br><span class="font-mono text-[10px]">${rec.tracking}</span></td>
           <td class="border border-black p-2 text-right font-black">${rec.bags} ถุง</td>
           <td class="border border-black p-2 text-right font-black">${rec.weight.toFixed(1)} kg</td>
         </tr>
       `).join('');
-
-      const totalBags = dailyShippingRecords.reduce((s, r) => s + r.bags, 0);
-      const totalWeight = dailyShippingRecords.reduce((s, r) => s + r.weight, 0);
-      document.getElementById('prt-manifest-sum-bags').innerText = `${totalBags} ถุง`;
-      document.getElementById('prt-manifest-sum-weight').innerText = `${totalWeight.toFixed(1)} kg`;
-
+      document.getElementById('prt-manifest-sum-bags').innerText = `${dailyShippingRecords.reduce((s, r) => s + r.bags, 0)} ถุง`;
+      document.getElementById('prt-manifest-sum-weight').innerText = `${dailyShippingRecords.reduce((s, r) => s + r.weight, 0).toFixed(1)} kg`;
       document.getElementById('manifest-print-modal').style.display = 'flex';
     }
 
@@ -660,42 +701,27 @@
       document.getElementById('manifest-print-modal').style.display = 'none';
     }
 
-    // 📷 CAMERA SCANNER
     function startScanner(targetInputId) {
       activeTargetInputId = targetInputId;
       document.getElementById('camera-modal').style.display = 'flex';
-
-      if (!html5QrScanner) {
-        html5QrScanner = new Html5Qrcode("scanner-view");
-      }
-
+      if (!html5QrScanner) html5QrScanner = new Html5Qrcode("scanner-view");
       html5QrScanner.start(
         { facingMode: "environment" },
         { fps: 10, qrbox: { width: 240, height: 240 } },
         (decodedText) => {
           if (activeTargetInputId) {
-            const val = decodedText.trim();
-            document.getElementById(activeTargetInputId).value = val;
-            if(activeTargetInputId === 'ship_box_input') {
-              onShippingBoxInputChanged();
-            }
+            document.getElementById(activeTargetInputId).value = decodedText.trim();
+            if (activeTargetInputId === 'ship_box_input') onShippingBoxInputChanged();
           }
           stopScanner();
         },
-        (error) => {}
-      ).catch(err => {
-        alert("กรุณาอนุญาตสิทธิ์การเข้าถึงกล้องครับ");
-        stopScanner();
-      });
+        () => {}
+      ).catch(() => { alert("กรุณาอนุญาตสิทธิ์การเข้าถึงกล้อง"); stopScanner(); });
     }
 
     function stopScanner() {
       if (html5QrScanner && html5QrScanner.isScanning) {
-        html5QrScanner.stop().then(() => {
-          document.getElementById('camera-modal').style.display = 'none';
-        }).catch(() => {
-          document.getElementById('camera-modal').style.display = 'none';
-        });
+        html5QrScanner.stop().then(() => { document.getElementById('camera-modal').style.display = 'none'; });
       } else {
         document.getElementById('camera-modal').style.display = 'none';
       }
