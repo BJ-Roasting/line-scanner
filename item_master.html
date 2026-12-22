@@ -3,737 +3,165 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>BJ Roaster - ฐานข้อมูล & QR Code</title>
+  <title>BJ Roaster ERP - ฐานข้อมูลสารกาแฟ</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     ::-webkit-scrollbar { display: none; }
-    body { -ms-overflow-style: none; scrollbar-width: none; }
+    body { -ms-overflow-style: none; scrollbar-width: none; background-color: #F8FAFC; }
     .pb-safe { padding-bottom: env(safe-area-inset-bottom, 24px); }
-
-    @media print {
-      aside, #bottom-nav, .no-print, .sticky, #edit-bean-modal, #edit-cust-modal, nav, button { display: none !important; }
-      html, body, main, #sec-qr, #qr-print-area { overflow: visible !important; height: auto !important; position: static !important; margin: 0 !important; padding: 0 !important; background: white !important; }
-      #qr-print-area { border: none !important; box-shadow: none !important; width: 100% !important; }
-      #qr-print-area h3 { display: none !important; }
-      #qr-gallery { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 16px !important; }
-      .qr-card-item { page-break-inside: avoid !important; break-inside: avoid !important; border: 1px dashed #000 !important; border-radius: 8px !important; padding: 14px !important; box-shadow: none !important; }
-    }
   </style>
 </head>
-<body class="bg-white text-black font-sans antialiased selection:bg-gray-200">
-
+<body class="text-slate-800 font-sans antialiased selection:bg-emerald-100">
   <div id="app-layout" class="flex min-h-screen">
-    
-    <!-- 💻 Sidebar Desktop -->
-    <aside class="hidden md:flex flex-col w-64 fixed left-0 top-0 h-screen bg-white border-r border-gray-200 pt-7 pb-6 px-4 z-40 shadow-sm no-print">
-      <div class="px-2 mb-7">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 bg-black text-white font-black flex items-center justify-center rounded-lg text-sm tracking-tighter">BJ</div>
-          <div>
-            <h2 class="text-sm font-black text-black tracking-tight leading-none">BJ ROASTER</h2>
-            <span class="text-[9px] font-bold text-gray-400 uppercase tracking-widest block mt-0.5">ROASTERY & WMS</span>
-          </div>
-        </div>
+    <aside class="hidden md:flex flex-col w-64 fixed left-0 top-0 h-screen bg-white border-r border-slate-200 pt-5 pb-4 px-3.5 z-40">
+      <div class="px-2 mb-6 flex items-center gap-2.5">
+        <div class="w-9 h-9 bg-emerald-700 text-white rounded-xl flex items-center justify-center shadow-sm"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" /></svg></div>
+        <div><span class="text-sm font-black text-slate-900 block leading-none">BJ ROASTER</span><span class="text-[10px] font-bold text-emerald-700 uppercase tracking-widest mt-0.5 block">ERP & WMS</span></div>
       </div>
-
-      <div class="flex-1 space-y-6 overflow-y-auto">
+      <div class="flex-1 space-y-5 overflow-y-auto pr-1 text-xs font-semibold text-slate-600">
+        <div><a href="index.html" class="flex items-center gap-3 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2.5 rounded-xl transition">แดชบอร์ดภาพรวม</a></div>
         <div>
-          <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest px-3 mb-2">การปฏิบัติการ</p>
-          <nav class="space-y-1">
-            <a href="index.html" class="flex items-center gap-3 text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg font-bold text-xs transition">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg> หน้าแรก
-            </a>
-            <a href="planner.html" class="flex items-center gap-3 bg-black text-white px-3 py-2 rounded-lg font-bold text-xs transition shadow-sm">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.78.929l-.15.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg> ทำงาน
-            </a>
-            <a href="stock.html" class="flex items-center gap-3 text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg font-bold text-xs transition">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg> สต๊อกสินค้า
-            </a>
-            <a href="report.html" class="flex items-center gap-3 text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg font-bold text-xs transition">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg> รายงาน
-            </a>
-          </nav>
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-1.5">สายการผลิต</p>
+          <a href="planner.html" class="block hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl">วางแผนและออเดอร์</a>
+          <a href="wip.html" class="block hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl">เบิกคั่วและร่อนสาร</a>
+          <a href="packing.html" class="block hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl">บรรจุสินค้า</a>
+          <a href="shipping.html" class="block hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl">จัดส่งสินค้า</a>
         </div>
-
         <div>
-          <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest px-3 mb-2">การจัดการระบบ</p>
-          <nav class="space-y-1">
-            <a href="profile.html" class="flex items-center gap-3 text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg font-bold text-xs transition">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg> โปรไฟล์
-            </a>
-          </nav>
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-1.5">คลังสินค้าและวัตถุดิบ</p>
+          <a href="inbound.html" class="block hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl">รับสินค้าเข้า</a>
+          <a href="stock.html" class="block hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl">สต๊อกและผังแร็ค</a>
+          <a href="location.html" class="block hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl">พิกัดจัดเก็บ</a>
+          <a href="item_master.html" class="block bg-emerald-50 text-emerald-800 border-l-4 border-emerald-700 px-3 py-2.5 rounded-r-xl font-bold">ฐานข้อมูลสารกาแฟ</a>
         </div>
-      </div>
-
-      <div class="pt-4 border-t border-gray-100">
-        <button onclick="handleLogout()" class="w-full flex items-center gap-3 text-gray-400 hover:text-black hover:bg-gray-50 px-3 py-2 rounded-lg font-bold text-xs transition cursor-pointer">
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" /></svg> ออกจากระบบ
-        </button>
+        <div>
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-1.5">รายงานและระบบ</p>
+          <a href="report.html" class="block hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl">รายงานสรุปผลผลิต</a>
+          <a href="profile.html" class="block hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl">บัญชีและระบบ</a>
+        </div>
       </div>
     </aside>
 
-    <main class="w-full md:ml-64 relative flex flex-col min-h-screen">
-      
-      <!-- 🌟 แถบเมนูด้านบน สไตล์ Binance Tab Header 🌟 -->
-      <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-gray-200 no-print">
-        <div class="flex items-center gap-2 overflow-x-auto px-4 md:px-8 py-2.5 snap-x">
-          <button onclick="window.location.href='planner.html'" class="px-4 py-2 rounded-lg text-sm font-bold text-gray-400 hover:text-black hover:bg-gray-100 transition whitespace-nowrap">วางแผน</button>
-          <button onclick="window.location.href='wip.html'" class="px-4 py-2 rounded-lg text-sm font-bold text-gray-400 hover:text-black hover:bg-gray-100 transition whitespace-nowrap">เบิกคั่ว</button>
-          <button onclick="window.location.href='packing.html'" class="px-4 py-2 rounded-lg text-sm font-bold text-gray-400 hover:text-black hover:bg-gray-100 transition whitespace-nowrap">บรรจุสินค้า</button>
-          <button onclick="window.location.href='shipping.html'" class="px-4 py-2 rounded-lg text-sm font-bold text-gray-400 hover:text-black hover:bg-gray-100 transition whitespace-nowrap">จัดส่ง</button>
-          <!-- Active Tab: เพิ่มข้อมูลใหม่ -->
-          <button class="px-4 py-2 rounded-lg text-sm font-bold bg-black text-white whitespace-nowrap shadow-sm">เพิ่มข้อมูลใหม่</button>
-          <button onclick="window.location.href='inbound.html'" class="px-4 py-2 rounded-lg text-sm font-bold text-gray-400 hover:text-black hover:bg-gray-100 transition whitespace-nowrap">รับสินค้าเข้า</button>
+    <main class="w-full md:ml-64 flex flex-col min-h-screen">
+      <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 md:px-8 py-3 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-1 max-w-md">
+          <div class="w-8 h-8 bg-emerald-700 text-white rounded-lg flex md:hidden items-center justify-center font-black text-xs">BJ</div>
+          <input type="text" id="item_search" oninput="renderItemsTable()" placeholder="ค้นหารหัสสาร ชื่อสาร หรือแหล่งปลูก..." class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:border-emerald-700 focus:outline-none">
         </div>
-      </div>
+        <button onclick="loadItems()" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold cursor-pointer">รีเฟรช</button>
+      </header>
 
-      <!-- 👇 เนื้อหาหลัก 👇 -->
-      <div class="p-4 md:p-8 pb-32 max-w-5xl space-y-6">
-        
-        <!-- 3 แท็บย่อย -->
-        <div class="flex gap-2 overflow-x-auto border-b border-gray-200 pb-2 no-print">
-          <button type="button" id="btn-tab-qr" onclick="switchSection('qr')" class="px-4 py-2 font-bold rounded-lg bg-black text-white text-xs md:text-sm whitespace-nowrap shadow-sm transition cursor-pointer">
-            1. สร้าง QR Code
-          </button>
-          <button type="button" id="btn-tab-cust" onclick="switchSection('cust')" class="px-4 py-2 font-bold rounded-lg text-gray-500 hover:text-black hover:bg-gray-100 text-xs md:text-sm whitespace-nowrap transition cursor-pointer">
-            2. ข้อมูลลูกค้า
-          </button>
-          <button type="button" id="btn-tab-bean" onclick="switchSection('bean')" class="px-4 py-2 font-bold rounded-lg text-gray-500 hover:text-black hover:bg-gray-100 text-xs md:text-sm whitespace-nowrap transition cursor-pointer">
-            3. ข้อมูลสารกาแฟ
-          </button>
+      <div class="p-4 md:p-8 pb-32 max-w-7xl w-full space-y-6">
+        <div>
+          <h1 class="text-xl font-black text-slate-900">ฐานข้อมูลมาสเตอร์สารกาแฟ</h1>
+          <p class="text-xs text-slate-500">ลงทะเบียนรหัสสารกาแฟดิบ แหล่งปลูก และกระบวนการแปรรูปเพื่อเชื่อมโยงทุกหน้างาน</p>
         </div>
 
-        <!-- 1. ส่วนสร้าง QR Code -->
-        <div id="sec-qr" class="space-y-6">
-          <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm space-y-4 no-print">
-            <div class="flex justify-between items-center border-b border-gray-100 pb-3">
-              <div>
-                <h2 class="text-base font-bold text-black">สร้าง QR Code</h2>
-                <p class="text-xs text-gray-400">เลือกพิมพ์เฉพาะช่อง Rack ที่ชำรุด หรือพิมพ์เป็นชุดได้ตามต้องการ</p>
-              </div>
-              <button type="button" onclick="window.print()" class="bg-black hover:bg-gray-800 text-white text-xs font-bold px-4 py-2 rounded-lg transition cursor-pointer">
-                สั่งพิมพ์ออกเครื่องพิมพ์
-              </button>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">ประเภท QR Code *</label>
-              <select id="qr_type" onchange="onQRTypeChanged()" class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white font-bold text-sm text-black focus:border-black focus:outline-none">
-                <option value="RACK">QR จุดจัดเก็บแร็ค (BJI01A - BJI05M)</option>
-                <option value="PALLET">QR แปะพาเลท (PAL-)</option>
-                <option value="LOT">QR ข้อมูลสาร (LOT-)</option>
-                <option value="CUSTOM">QR กำหนดรหัสเอง</option>
-              </select>
-            </div>
-
-            <div id="box-rack-controls" class="p-4 bg-gray-50 border border-gray-200 rounded-xl space-y-3">
-              <div class="flex justify-between items-center">
-                <span class="text-xs font-bold text-black uppercase">กำหนดพิกัด Rack I ที่ต้องการพิมพ์</span>
-                <span id="rack-summary-label" class="text-xs text-black font-bold bg-white px-2.5 py-0.5 rounded border border-gray-300">ทั้งหมด 65 ช่อง</span>
-              </div>
-
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-bold text-gray-700 mb-1">เลือก ชั้น (01 - 05)</label>
-                  <select id="rack_level_select" onchange="updateRackSummary()" class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white font-bold text-sm focus:border-black focus:outline-none">
-                    <option value="ALL">ทุกชั้น (01 - 05)</option>
-                    <option value="01">ชั้น 01</option>
-                    <option value="02">ชั้น 02</option>
-                    <option value="03">ชั้น 03</option>
-                    <option value="04">ชั้น 04</option>
-                    <option value="05">ชั้น 05</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-gray-700 mb-1">เลือก ช่อง/แถว (A - M)</label>
-                  <select id="rack_bay_select" onchange="updateRackSummary()" class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white font-bold text-sm focus:border-black focus:outline-none">
-                    <option value="ALL">ทุกช่อง (A - M)</option>
-                    <option value="A">ช่อง A</option><option value="B">ช่อง B</option><option value="C">ช่อง C</option>
-                    <option value="D">ช่อง D</option><option value="E">ช่อง E</option><option value="F">ช่อง F</option>
-                    <option value="G">ช่อง G</option><option value="H">ช่อง H</option><option value="I">ช่อง I</option>
-                    <option value="J">ช่อง J</option><option value="K">ช่อง K</option><option value="L">ช่อง L</option><option value="M">ช่อง M</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-
-            <div id="box-general-controls" class="hidden grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div>
-                <label class="block text-xs font-bold text-gray-500 mb-1">คำนำหน้า (Prefix)</label>
-                <input type="text" id="qr_prefix" value="PAL-" class="w-full px-3 py-2 border border-gray-300 rounded-lg font-bold text-black text-sm">
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-gray-500 mb-1">จำนวนที่สร้าง</label>
-                <input type="number" id="qr_count" value="10" min="1" max="100" class="w-full px-3 py-2 border border-gray-300 rounded-lg font-bold text-sm">
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-gray-500 mb-1">ข้อความใต้ QR</label>
-                <input type="text" id="qr_subtext" value="พาเลทจัดเก็บสารกาแฟ" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
-              </div>
-            </div>
-
-            <button type="button" onclick="generateSelectedQR()" id="btn-gen-qr" class="w-full bg-black hover:bg-gray-800 text-white font-bold py-3.5 rounded-lg text-sm transition active:scale-95 cursor-pointer">
-              สร้าง QR Code
-            </button>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- ฟอร์มเพิ่มสาร -->
+          <div class="lg:col-span-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3.5 text-xs">
+            <h2 class="text-sm font-black text-slate-900 border-b border-slate-100 pb-2">ลงทะเบียนสารกาแฟใหม่</h2>
+            <div><label class="block font-bold text-slate-700 mb-1">รหัสสาร</label><input type="text" id="m_bean_code" placeholder="เช่น AD05, PY, BS" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono font-bold uppercase focus:border-emerald-700 focus:outline-none"></div>
+            <div><label class="block font-bold text-slate-700 mb-1">ชื่อสารกาแฟ</label><input type="text" id="m_bean_name" placeholder="เช่น AD05 ปางขอน" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold focus:border-emerald-700 focus:outline-none"></div>
+            <div><label class="block font-bold text-slate-700 mb-1">ซัพพลายเออร์หรือแหล่งปลูก</label><input type="text" id="m_supplier" placeholder="เช่น ดอยช้าง เชียงราย" class="w-full px-3 py-2 border border-slate-300 rounded-xl"></div>
+            <div><label class="block font-bold text-slate-700 mb-1">กระบวนการแปรรูป</label><select id="m_process" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold bg-white"><option value="Washed">Washed Process</option><option value="Natural">Natural Process</option><option value="Honey">Honey Process</option><option value="Full Process">Full Process</option></select></div>
+            <button onclick="saveNewItem()" id="btn-save-item" class="w-full py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl shadow-sm cursor-pointer">บันทึกสารกาแฟ</button>
           </div>
 
-          <div id="qr-print-area" class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-            <h3 class="text-xs font-bold text-gray-400 mb-4 uppercase tracking-wider no-print">ตัวอย่างสติ๊กเกอร์ QR Code</h3>
-            <div id="qr-gallery" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 text-center">
-              <p class="col-span-full py-8 text-gray-400 text-xs">กดปุ่มสร้างเพื่อดูตัวอย่าง</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2. ส่วนข้อมูลลูกค้า -->
-        <div id="sec-cust" class="hidden space-y-6 no-print">
-          <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm space-y-4">
-            <h2 class="text-base font-bold text-black border-b border-gray-100 pb-3">บันทึกข้อมูลลูกค้า</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-bold text-gray-500 mb-1">รหัสลูกค้า *</label>
-                <input type="text" id="cust_code" placeholder="CUST-001" class="w-full px-3 py-2 border border-gray-300 rounded-lg font-bold text-black uppercase text-sm">
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-gray-500 mb-1">ชื่อลูกค้า / ร้านกาแฟ *</label>
-                <input type="text" id="cust_name" placeholder="ชื่อร้านค้า" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-gray-500 mb-1">เบอร์โทรศัพท์</label>
-                <input type="text" id="cust_phone" placeholder="08x-xxx-xxxx" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-gray-500 mb-1">ที่อยู่จัดส่ง</label>
-                <input type="text" id="cust_address" placeholder="ที่อยู่สาขา" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
-              </div>
-            </div>
-            <button type="button" onclick="saveCustomer()" id="save-cust-btn" class="w-full bg-black hover:bg-gray-800 text-white font-bold py-3.5 rounded-lg text-sm transition cursor-pointer">บันทึกข้อมูลลูกค้า</button>
-          </div>
-
-          <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-            <div class="p-4 border-b border-gray-100 flex justify-between items-center">
-              <h3 class="font-bold text-black text-sm">รายชื่อลูกค้า</h3>
-              <div class="flex items-center gap-2">
-                <button type="button" id="btn-manage-cust" onclick="toggleManageMode('cust')" class="text-xs bg-white hover:bg-gray-100 text-black border border-gray-300 font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">จัดการ</button>
-                <button type="button" onclick="loadCustomers()" class="text-xs bg-gray-100 hover:bg-gray-200 text-black font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">รีเฟรช</button>
-              </div>
+          <!-- ตาราง Master -->
+          <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-4 border-b border-slate-100 flex justify-between items-center text-xs">
+              <span class="font-black text-slate-900">รายการสารกาแฟในระบบ <b id="item-count" class="text-emerald-700">0</b> รายการ</span>
             </div>
             <div class="overflow-x-auto">
               <table class="min-w-full text-xs">
-                <thead class="bg-gray-50 text-gray-500 border-b border-gray-200">
+                <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
                   <tr>
-                    <th class="py-2.5 px-3 text-left font-bold">รหัส</th>
-                    <th class="py-2.5 px-3 text-left font-bold">ชื่อลูกค้า</th>
-                    <th class="py-2.5 px-3 text-center font-bold">เบอร์โทร</th>
-                    <th class="py-2.5 px-3 text-left font-bold">ที่อยู่</th>
-                    <th id="th-action-cust" class="py-2.5 px-3 text-center font-bold hidden">จัดการ</th>
-                  </tr>
-                </thead>
-                <tbody id="cust-table-body" class="text-black divide-y divide-gray-100">
-                  <tr><td colspan="4" class="py-6 text-center text-gray-400">กำลังโหลด...</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. ส่วนข้อมูลสารกาแฟ (Item Master) -->
-        <div id="sec-bean" class="hidden space-y-6 no-print">
-          <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm space-y-4">
-            <h2 class="text-base font-bold text-black border-b border-gray-100 pb-3">บันทึกสารกาแฟใหม่</h2>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div class="p-3.5 bg-gray-50 border border-gray-200 rounded-lg space-y-2">
-                <span class="text-xs font-bold text-gray-500 uppercase block">ข้อมูลในระบบ ERP</span>
-                <div>
-                  <label class="block text-[11px] font-bold text-gray-600 mb-0.5">Product_Code *</label>
-                  <input type="text" id="prod_code" placeholder="เช่น AD05" class="w-full px-2.5 py-1.5 bg-white border border-gray-300 rounded font-bold text-black uppercase text-xs">
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-gray-600 mb-0.5">Product_Name *</label>
-                  <input type="text" id="prod_name" placeholder="ชื่อสินค้าใน ERP" class="w-full px-2.5 py-1.5 bg-white border border-gray-300 rounded text-xs">
-                </div>
-              </div>
-
-              <div class="p-3.5 bg-gray-50 border border-gray-200 rounded-lg space-y-2">
-                <span class="text-xs font-bold text-black uppercase block">ข้อมูลสารหน้างาน</span>
-                <div>
-                  <label class="block text-[11px] font-bold text-black mb-0.5">Bean_Code *</label>
-                  <input type="text" id="bean_code" placeholder="เช่น PK-01" class="w-full px-2.5 py-1.5 bg-white border border-gray-300 rounded font-bold text-black uppercase text-xs">
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-black mb-0.5">Bean_Name *</label>
-                  <input type="text" id="bean_name" placeholder="เช่น ปางขอน" class="w-full px-2.5 py-1.5 bg-white border border-gray-300 rounded font-bold text-black text-xs">
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-gray-500 mb-1">Supplier Code</label>
-                <input type="text" id="sup_code" placeholder="SUP-001" class="w-full px-3 py-2 border border-gray-300 rounded-lg uppercase text-xs">
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-gray-500 mb-1">Supplier Name</label>
-                <input type="text" id="sup_name" placeholder="ชื่อผู้ขาย" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs">
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-gray-500 mb-1">Unit</label>
-                <input type="text" id="prod_unit" value="kg" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs">
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-gray-500 mb-1">Process</label>
-                <input type="text" id="prod_process" placeholder="Washed, Natural" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs">
-              </div>
-            </div>
-
-            <button type="button" onclick="saveBeanMaster()" id="save-bean-btn" class="w-full bg-black hover:bg-gray-800 text-white font-bold py-3.5 rounded-lg text-sm transition cursor-pointer">บันทึกข้อมูลสารกาแฟ</button>
-          </div>
-
-          <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-            <div class="p-4 border-b border-gray-100 flex justify-between items-center">
-              <h3 class="font-bold text-black text-sm">รายการสารกาแฟ</h3>
-              <div class="flex items-center gap-2">
-                <button type="button" id="btn-manage-bean" onclick="toggleManageMode('bean')" class="text-xs bg-white hover:bg-gray-100 text-black border border-gray-300 font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">จัดการ</button>
-                <button type="button" onclick="loadBeans()" class="text-xs bg-gray-100 hover:bg-gray-200 text-black font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">รีเฟรช</button>
-              </div>
-            </div>
-            <div class="overflow-x-auto">
-              <table class="min-w-full text-xs">
-                <thead class="bg-gray-50 text-gray-500 border-b border-gray-200">
-                  <tr>
-                    <th class="py-2.5 px-3 text-left font-bold">Product_Code</th>
-                    <th class="py-2.5 px-3 text-left font-bold">Product_Name</th>
-                    <th class="py-2.5 px-3 text-left font-bold text-black">Bean_Code</th>
-                    <th class="py-2.5 px-3 text-left font-bold text-black">Bean_Name</th>
-                    <th class="py-2.5 px-3 text-left font-bold">Supplier</th>
-                    <th class="py-2.5 px-3 text-center font-bold">Unit</th>
+                    <th class="py-2.5 px-3 text-left font-bold">รหัสสาร</th>
+                    <th class="py-2.5 px-3 text-left font-bold">ชื่อสารกาแฟ</th>
+                    <th class="py-2.5 px-3 text-left font-bold">ซัพพลายเออร์</th>
                     <th class="py-2.5 px-3 text-center font-bold">Process</th>
-                    <th id="th-action-bean" class="py-2.5 px-3 text-center font-bold hidden">จัดการ</th>
+                    <th class="py-2.5 px-3 text-center font-bold">จัดการ</th>
                   </tr>
                 </thead>
-                <tbody id="bean-table-body" class="text-black divide-y divide-gray-100">
-                  <tr><td colspan="7" class="py-6 text-center text-gray-400">กำลังโหลด...</td></tr>
-                </tbody>
+                <tbody id="items-tbody" class="divide-y divide-slate-100"></tbody>
               </table>
             </div>
           </div>
         </div>
-
       </div>
     </main>
   </div>
 
-  <!-- 🛑 MODAL 1: แก้ไขสารกาแฟ -->
-  <div id="edit-bean-modal" style="display: none;" onclick="if(event.target === this) closeEditBeanModal()" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 items-center justify-center p-4 no-print">
-    <div class="bg-white max-w-md w-full p-5 rounded-xl shadow-2xl border border-gray-200 space-y-3">
-      <div class="flex justify-between items-center border-b pb-2">
-        <h3 class="font-bold text-black text-sm">แก้ไขข้อมูลสารกาแฟ</h3>
-        <button type="button" onclick="closeEditBeanModal()" class="text-gray-400 hover:text-black font-bold">&times;</button>
-      </div>
-      <div class="grid grid-cols-2 gap-2 text-xs">
-        <div><label class="block text-gray-500 mb-0.5 font-bold">Product_Code</label><input type="text" id="edit_prod_code" class="w-full px-2 py-1 bg-gray-50 border rounded font-bold" readonly></div>
-        <div><label class="block text-gray-500 mb-0.5 font-bold">Product_Name</label><input type="text" id="edit_prod_name" class="w-full px-2 py-1 border rounded"></div>
-        <div><label class="block text-black mb-0.5 font-bold">Bean_Code</label><input type="text" id="edit_bean_code" class="w-full px-2 py-1 bg-gray-50 border rounded font-bold" readonly></div>
-        <div><label class="block text-black mb-0.5 font-bold">Bean_Name</label><input type="text" id="edit_bean_name" class="w-full px-2 py-1 border rounded font-bold"></div>
-        <div><label class="block text-gray-500 mb-0.5 font-bold">Supplier_Code</label><input type="text" id="edit_sup_code" class="w-full px-2 py-1 border rounded"></div>
-        <div><label class="block text-gray-500 mb-0.5 font-bold">Supplier_Name</label><input type="text" id="edit_sup_name" class="w-full px-2 py-1 border rounded"></div>
-        <div><label class="block text-gray-500 mb-0.5 font-bold">Unit</label><input type="text" id="edit_prod_unit" class="w-full px-2 py-1 border rounded"></div>
-        <div><label class="block text-gray-500 mb-0.5 font-bold">Process</label><input type="text" id="edit_prod_process" class="w-full px-2 py-1 border rounded"></div>
-      </div>
-      <div class="flex gap-2 pt-2">
-        <button type="button" onclick="closeEditBeanModal()" class="flex-1 bg-gray-100 text-gray-600 font-bold py-2 rounded text-xs">ยกเลิก</button>
-        <button type="button" onclick="submitEditBean()" id="save-edit-bean-btn" class="flex-1 bg-black text-white font-bold py-2 rounded text-xs">บันทึก</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 🛑 MODAL 2: แก้ไขลูกค้า -->
-  <div id="edit-cust-modal" style="display: none;" onclick="if(event.target === this) closeEditCustModal()" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 items-center justify-center p-4 no-print">
-    <div class="bg-white max-w-sm w-full p-5 rounded-xl shadow-2xl border border-gray-200 space-y-3">
-      <div class="flex justify-between items-center border-b pb-2">
-        <h3 class="font-bold text-black text-sm">แก้ไขข้อมูลลูกค้า</h3>
-        <button type="button" onclick="closeEditCustModal()" class="text-gray-400 hover:text-black font-bold">&times;</button>
-      </div>
-      <div class="space-y-2 text-xs">
-        <div><label class="block text-gray-500 mb-0.5 font-bold">รหัสลูกค้า</label><input type="text" id="edit_cust_code" class="w-full px-2.5 py-1.5 bg-gray-50 border rounded font-bold" readonly></div>
-        <div><label class="block text-gray-500 mb-0.5 font-bold">ชื่อลูกค้า</label><input type="text" id="edit_cust_name" class="w-full px-2.5 py-1.5 border rounded"></div>
-        <div><label class="block text-gray-500 mb-0.5 font-bold">เบอร์โทร</label><input type="text" id="edit_cust_phone" class="w-full px-2.5 py-1.5 border rounded"></div>
-        <div><label class="block text-gray-500 mb-0.5 font-bold">ที่อยู่</label><input type="text" id="edit_cust_address" class="w-full px-2.5 py-1.5 border rounded"></div>
-      </div>
-      <div class="flex gap-2 pt-2">
-        <button type="button" onclick="closeEditCustModal()" class="flex-1 bg-gray-100 text-gray-600 font-bold py-2 rounded text-xs">ยกเลิก</button>
-        <button type="button" onclick="submitEditCust()" id="save-edit-cust-btn" class="flex-1 bg-black text-white font-bold py-2 rounded text-xs">บันทึก</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 📱 Bottom Navigation มือถือ (แสดงผลตลอดเวลา 100%) -->
-  <div id="bottom-nav" class="fixed bottom-0 w-full bg-white border-t border-gray-200 pb-safe z-50 md:hidden shadow-lg no-print">
-    <div class="flex justify-around items-center pt-2.5 pb-1 px-1">
-      <div onclick="window.location.href='index.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 hover:text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg><span class="text-[10px] font-medium">หน้าแรก</span>
-      </div>
-      <div onclick="window.location.href='planner.html'" class="flex flex-col items-center justify-center w-[20%] text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.78.929l-.15.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg><span class="text-[10px] font-bold">ทำงาน</span>
-      </div>
-      <div onclick="window.location.href='report.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 hover:text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg><span class="text-[10px] font-medium">รายงาน</span>
-      </div>
-      <div onclick="window.location.href='stock.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 hover:text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg><span class="text-[10px] font-medium">สต๊อก</span>
-      </div>
-      <div onclick="window.location.href='profile.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 hover:text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg><span class="text-[10px] font-medium">โปรไฟล์</span>
-      </div>
+  <div id="bottom-nav" class="fixed bottom-0 w-full bg-white border-t border-slate-200 pb-safe z-50 md:hidden shadow-lg">
+    <div class="flex justify-around items-center pt-2.5 pb-1 text-[10px]">
+      <div onclick="window.location.href='index.html'" class="w-[20%] text-center text-slate-400">หน้าแรก</div>
+      <div onclick="window.location.href='planner.html'" class="w-[20%] text-center text-slate-400">วางแผน</div>
+      <div onclick="window.location.href='stock.html'" class="w-[20%] text-center text-slate-400">สต๊อก</div>
+      <div onclick="window.location.href='item_master.html'" class="w-[20%] text-center text-emerald-700 font-bold">สารกาแฟ</div>
+      <div onclick="window.location.href='report.html'" class="w-[20%] text-center text-slate-400">รายงาน</div>
     </div>
   </div>
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxQywqP4da0BYdt_dHQtQl-kYlvGxmdJWNA59oqnZ_AM7SRyEESbMd73UD3Xx6VffQ/exec";
-    const BAYS = ['A','B','C','D','E','F','G','H','I','J','K','L','M'];
-    let allBeans = [];
-    let allCustomers = [];
+    let masterItems = [];
 
-    let isManageModeBean = false;
-    let isManageModeCust = false;
+    document.addEventListener('DOMContentLoaded', loadItems);
 
-    function handleLogout() {
-      if(confirm("ต้องการออกจากระบบใช่หรือไม่?")) {
-        localStorage.clear();
-        window.location.href='index.html';
-      }
-    }
-
-    function switchSection(sec) {
-      ['qr', 'cust', 'bean'].forEach(s => {
-        const el = document.getElementById(`sec-${s}`);
-        const btn = document.getElementById(`btn-tab-${s}`);
-        if(el) el.classList.add('hidden');
-        if(btn) btn.className = "px-4 py-2 font-bold rounded-lg text-gray-500 hover:text-black hover:bg-gray-100 text-xs md:text-sm whitespace-nowrap transition cursor-pointer";
-      });
-      const activeEl = document.getElementById(`sec-${sec}`);
-      const activeBtn = document.getElementById(`btn-tab-${sec}`);
-      if(activeEl) activeEl.classList.remove('hidden');
-      if(activeBtn) activeBtn.className = "px-4 py-2 font-bold rounded-lg bg-black text-white text-xs md:text-sm whitespace-nowrap shadow-sm transition cursor-pointer";
-
-      if(sec === 'bean') loadBeans();
-      if(sec === 'cust') loadCustomers();
-    }
-
-    window.onload = function() {
-      onQRTypeChanged();
-    };
-
-    function onQRTypeChanged() {
-      const type = document.getElementById('qr_type').value;
-      const boxRack = document.getElementById('box-rack-controls');
-      const boxGen = document.getElementById('box-general-controls');
-
-      if(type === 'RACK') {
-        boxRack.classList.remove('hidden');
-        boxGen.classList.add('hidden');
-        updateRackSummary();
-      } else {
-        boxRack.classList.add('hidden');
-        boxGen.classList.remove('hidden');
-
-        const prefixInput = document.getElementById('qr_prefix');
-        const subInput = document.getElementById('qr_subtext');
-        if(type === 'PALLET') {
-          prefixInput.value = "PAL-";
-          subInput.value = "พาเลทจัดเก็บสารกาแฟ";
-        } else if(type === 'LOT') {
-          prefixInput.value = "LOT-";
-          subInput.value = "สารกาแฟนำเข้าสต๊อก";
-        } else {
-          prefixInput.value = "";
-          subInput.value = "BJ Roaster";
-        }
-      }
-    }
-
-    function updateRackSummary() {
-      const level = document.getElementById('rack_level_select').value;
-      const bay = document.getElementById('rack_bay_select').value;
-      const label = document.getElementById('rack-summary-label');
-
-      if(level === 'ALL' && bay === 'ALL') label.innerText = "ทั้งหมด 65 ช่อง (BJI01A - BJI05M)";
-      else if(level !== 'ALL' && bay === 'ALL') label.innerText = `ชั้น ${level} (13 ช่อง)`;
-      else if(level === 'ALL' && bay !== 'ALL') label.innerText = `แถว ${bay} (5 ชั้น)`;
-      else label.innerText = `ช่อง: BJI${level}${bay} (1 ใบ)`;
-    }
-
-    function generateSelectedQR() {
-      if (typeof QRCode === 'undefined') return alert("กำลังโหลด QR Code กรุณารอสักครู่");
-
-      const type = document.getElementById('qr_type').value;
-      const gallery = document.getElementById('qr-gallery');
-      gallery.innerHTML = '';
-
-      let itemsToGenerate = [];
-
-      if (type === 'RACK') {
-        const levelChoice = document.getElementById('rack_level_select').value;
-        const bayChoice = document.getElementById('rack_bay_select').value;
-        const levels = levelChoice === 'ALL' ? ['01', '02', '03', '04', '05'] : [levelChoice];
-        const bays = bayChoice === 'ALL' ? BAYS : [bayChoice];
-
-        levels.forEach(lvl => {
-          bays.forEach(b => {
-            itemsToGenerate.push({ code: `BJI${lvl}${b}`, sub: '' });
-          });
-        });
-      } else {
-        const prefix = document.getElementById('qr_prefix').value.trim();
-        const count = parseInt(document.getElementById('qr_count').value) || 1;
-        const subText = document.getElementById('qr_subtext').value.trim() || '';
-
-        for (let i = 1; i <= count; i++) {
-          itemsToGenerate.push({ code: `${prefix}${String(i).padStart(3, '0')}`, sub: subText });
-        }
-      }
-
-      itemsToGenerate.forEach((item, idx) => {
-        const card = document.createElement('div');
-        card.className = "qr-card-item p-4 bg-white border border-black rounded-xl flex flex-col items-center justify-center space-y-1.5";
-        const subHtml = item.sub ? `<span class="text-[11px] text-gray-500 font-medium">${item.sub}</span>` : '';
-
-        card.innerHTML = `
-          <div id="qrcode-gen-${idx}" class="p-1 bg-white"></div>
-          <p class="font-black text-lg text-black tracking-wider">${item.code}</p>
-          ${subHtml}
-        `;
-        gallery.appendChild(card);
-
-        new QRCode(document.getElementById(`qrcode-gen-${idx}`), {
-          text: item.code, width: 110, height: 110, correctLevel: QRCode.CorrectLevel.M
-        });
-      });
-    }
-
-    function toggleManageMode(type) {
-      if (type === 'bean') {
-        isManageModeBean = !isManageModeBean;
-        const btn = document.getElementById('btn-manage-bean');
-        const th = document.getElementById('th-action-bean');
-        btn.innerHTML = isManageModeBean ? "เสร็จสิ้น" : "จัดการ";
-        btn.className = isManageModeBean ? "text-xs bg-black text-white font-bold px-3 py-1.5 rounded-lg transition shadow-sm cursor-pointer" : "text-xs bg-white hover:bg-gray-100 text-black border border-gray-300 font-bold px-3 py-1.5 rounded-lg transition cursor-pointer";
-        if (th) th.classList.toggle('hidden', !isManageModeBean);
-        renderBeansTable(allBeans);
-      } else if (type === 'cust') {
-        isManageModeCust = !isManageModeCust;
-        const btn = document.getElementById('btn-manage-cust');
-        const th = document.getElementById('th-action-cust');
-        btn.innerHTML = isManageModeCust ? "เสร็จสิ้น" : "จัดการ";
-        btn.className = isManageModeCust ? "text-xs bg-black text-white font-bold px-3 py-1.5 rounded-lg transition shadow-sm cursor-pointer" : "text-xs bg-white hover:bg-gray-100 text-black border border-gray-300 font-bold px-3 py-1.5 rounded-lg transition cursor-pointer";
-        if (th) th.classList.toggle('hidden', !isManageModeCust);
-        renderCustTable(allCustomers);
-      }
-    }
-
-    async function loadCustomers() {
-      const tbody = document.getElementById('cust-table-body');
-      tbody.innerHTML = `<tr><td colspan="4" class="py-4 text-center text-gray-400">กำลังโหลด...</td></tr>`;
-      try {
-        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: 'get_customers' }) });
-        const result = await res.json();
-        if(result.success && result.data) {
-          allCustomers = result.data;
-          renderCustTable(allCustomers);
-        }
-      } catch (e) {}
-    }
-
-    function renderCustTable(data) {
-      const tbody = document.getElementById('cust-table-body');
-      if (data.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" class="py-4 text-center text-gray-400">ไม่มีข้อมูล</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = data.map(c => `
-        <tr class="hover:bg-gray-50">
-          <td class="py-2 px-3 font-mono font-bold text-black">${c.customer_code}</td>
-          <td class="py-2 px-3 text-black font-medium">${c.customer_name}</td>
-          <td class="py-2 px-3 text-center text-gray-500">${c.phone || '-'}</td>
-          <td class="py-2 px-3 text-gray-500">${c.address || '-'}</td>
-          ${isManageModeCust ? `
-            <td class="py-2 px-3 text-center space-x-2">
-              <button type="button" onclick="openEditCustModal('${c.customer_code}')" class="text-black hover:underline font-bold cursor-pointer">แก้ไข</button>
-              <button type="button" onclick="deleteCustomerItem('${c.customer_code}')" class="text-gray-400 hover:text-black font-bold cursor-pointer">ลบ</button>
-            </td>
-          ` : ''}
-        </tr>
-      `).join('');
-    }
-
-    async function saveCustomer() {
-      const code = document.getElementById('cust_code').value.trim();
-      const name = document.getElementById('cust_name').value.trim();
-      const phone = document.getElementById('cust_phone').value.trim();
-      const addr = document.getElementById('cust_address').value.trim();
-      if(!code || !name) return alert("กรุณากรอกรหัสและชื่อลูกค้า");
-
-      try {
-        await fetch(API_URL, {
-          method: "POST",
-          body: JSON.stringify({ action: 'add_customer', customer_code: code, customer_name: name, phone: phone, address: addr })
-        });
-        document.getElementById('cust_code').value = '';
-        document.getElementById('cust_name').value = '';
-        document.getElementById('cust_phone').value = '';
-        document.getElementById('cust_address').value = '';
-        loadCustomers();
-      } catch (e) {}
-    }
-
-    function openEditCustModal(code) {
-      const c = allCustomers.find(item => item.customer_code === code);
-      if(!c) return;
-      document.getElementById('edit_cust_code').value = c.customer_code;
-      document.getElementById('edit_cust_name').value = c.customer_name;
-      document.getElementById('edit_cust_phone').value = c.phone || '';
-      document.getElementById('edit_cust_address').value = c.address || '';
-      document.getElementById('edit-cust-modal').style.display = 'flex';
-    }
-
-    function closeEditCustModal() {
-      document.getElementById('edit-cust-modal').style.display = 'none';
-    }
-
-    async function submitEditCust() {
-      const code = document.getElementById('edit_cust_code').value;
-      const name = document.getElementById('edit_cust_name').value.trim();
-      const phone = document.getElementById('edit_cust_phone').value.trim();
-      const addr = document.getElementById('edit_cust_address').value.trim();
-
-      try {
-        await fetch(API_URL, {
-          method: "POST",
-          body: JSON.stringify({ action: 'update_customer', customer_code: code, customer_name: name, phone: phone, address: addr })
-        });
-        closeEditCustModal();
-        loadCustomers();
-      } catch (e) {}
-    }
-
-    async function deleteCustomerItem(code) {
-      if(!confirm(`ต้องการลบลูกค้า [${code}]?`)) return;
-      try {
-        await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: 'delete_customer', customer_code: code }) });
-        loadCustomers();
-      } catch (e) {}
-    }
-
-    async function loadBeans() {
-      const tbody = document.getElementById('bean-table-body');
-      tbody.innerHTML = `<tr><td colspan="7" class="py-4 text-center text-gray-400">กำลังโหลด...</td></tr>`;
+    async function loadItems() {
       try {
         const res = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: 'get_items' }) });
         const result = await res.json();
-        if(result.success && result.data) {
-          allBeans = result.data;
-          renderBeansTable(allBeans);
+        if (result.success && result.data) {
+          masterItems = result.data;
+          renderItemsTable();
         }
       } catch (e) {}
     }
 
-    function renderBeansTable(data) {
-      const tbody = document.getElementById('bean-table-body');
-      if (data.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-4 text-center text-gray-400">ไม่มีข้อมูล</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = data.map(i => `
-        <tr class="hover:bg-gray-50">
-          <td class="py-2 px-3 font-mono font-bold text-black">${i.product_code || '-'}</td>
-          <td class="py-2 px-3 text-gray-600">${i.product_name || '-'}</td>
-          <td class="py-2 px-3 font-mono font-bold text-black">${i.bean_code || '-'}</td>
-          <td class="py-2 px-3 font-bold text-black">${i.bean_name || '-'}</td>
-          <td class="py-2 px-3 text-gray-600">${i.supplier_name || '-'}</td>
-          <td class="py-2 px-3 text-center">${i.product_unit || 'kg'}</td>
-          <td class="py-2 px-3 text-center">${i.process || '-'}</td>
-          ${isManageModeBean ? `
-            <td class="py-2 px-3 text-center space-x-2">
-              <button type="button" onclick="openEditBeanModal('${i.bean_code}')" class="text-black hover:underline font-bold cursor-pointer">แก้ไข</button>
-              <button type="button" onclick="deleteBeanItem('${i.bean_code}')" class="text-gray-400 hover:text-black font-bold cursor-pointer">ลบ</button>
-            </td>
-          ` : ''}
-        </tr>
-      `).join('');
+    function renderItemsTable() {
+      const q = document.getElementById('item_search').value.trim().toLowerCase();
+      const filtered = q ? masterItems.filter(i => (i.bean_code && i.bean_code.toLowerCase().includes(q)) || (i.bean_name && i.bean_name.toLowerCase().includes(q))) : masterItems;
+      document.getElementById('item-count').innerText = filtered.length;
+      document.getElementById('items-tbody').innerHTML = filtered.length === 0
+        ? `<tr><td colspan="5" class="py-6 text-center text-slate-400">ยังไม่มีข้อมูลสารกาแฟ</td></tr>`
+        : filtered.map(i => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-3 font-mono font-bold text-emerald-700">${i.bean_code || i.product_code}</td>
+            <td class="py-2.5 px-3 font-bold text-slate-900">${i.bean_name || i.product_name}</td>
+            <td class="py-2.5 px-3 text-slate-600">${i.supplier_name || '-'}</td>
+            <td class="py-2.5 px-3 text-center font-semibold">${i.process || '-'}</td>
+            <td class="py-2.5 px-3 text-center"><button onclick="deleteItem('${i.bean_code || i.product_code}')" class="text-rose-600 hover:underline font-bold cursor-pointer">ลบ</button></td>
+          </tr>`).join('');
     }
 
-    async function saveBeanMaster() {
-      const prodCode = document.getElementById('prod_code').value.trim().toUpperCase();
-      const prodName = document.getElementById('prod_name').value.trim();
-      const beanCode = document.getElementById('bean_code').value.trim().toUpperCase();
-      const beanName = document.getElementById('bean_name').value.trim();
-      const supCode = document.getElementById('sup_code').value.trim().toUpperCase();
-      const supName = document.getElementById('sup_name').value.trim();
-      const prodUnit = document.getElementById('prod_unit').value.trim();
-      const prodProcess = document.getElementById('prod_process').value.trim();
-
-      if(!prodCode || !prodName || !beanCode || !beanName) return alert("กรุณากรอกข้อมูลให้ครบถ้วน");
+    async function saveNewItem() {
+      const code = document.getElementById('m_bean_code').value.trim().toUpperCase();
+      const name = document.getElementById('m_bean_name').value.trim();
+      if (!code || !name) return alert("กรุณากรอกรหัสและชื่อสารกาแฟ");
 
       try {
-        await fetch(API_URL, {
+        const res = await fetch(API_URL, {
           method: "POST",
-          body: JSON.stringify({ action: 'add_item', product_code: prodCode, product_name: prodName, bean_code: beanCode, bean_name: beanName, supplier_code: supCode, supplier_name: supName, product_unit: prodUnit, process: prodProcess })
+          body: JSON.stringify({ action: 'save_item', product_code: code, product_name: name, bean_code: code, bean_name: name, supplier: document.getElementById('m_supplier').value.trim() || '-', unit: 'kg', process: document.getElementById('m_process').value })
         });
-        document.getElementById('prod_code').value = '';
-        document.getElementById('prod_name').value = '';
-        document.getElementById('bean_code').value = '';
-        document.getElementById('bean_name').value = '';
-        document.getElementById('sup_code').value = '';
-        document.getElementById('sup_name').value = '';
-        document.getElementById('prod_process').value = '';
-        loadBeans();
-      } catch (e) {}
+        const result = await res.json();
+        alert(result.message);
+        document.getElementById('m_bean_code').value = '';
+        document.getElementById('m_bean_name').value = '';
+        loadItems();
+      } catch (e) { alert("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้"); }
     }
 
-    function openEditBeanModal(beanCode) {
-      const b = allBeans.find(item => item.bean_code === beanCode);
-      if(!b) return;
-      document.getElementById('edit_prod_code').value = b.product_code || '';
-      document.getElementById('edit_prod_name').value = b.product_name || '';
-      document.getElementById('edit_bean_code').value = b.bean_code || '';
-      document.getElementById('edit_bean_name').value = b.bean_name || '';
-      document.getElementById('edit_sup_code').value = b.supplier_code || '';
-      document.getElementById('edit_sup_name').value = b.supplier_name || '';
-      document.getElementById('edit_prod_unit').value = b.product_unit || 'kg';
-      document.getElementById('edit_prod_process').value = b.process || '';
-      document.getElementById('edit-bean-modal').style.display = 'flex';
-    }
-
-    function closeEditBeanModal() {
-      document.getElementById('edit-bean-modal').style.display = 'none';
-    }
-
-    async function submitEditBean() {
-      const prodCode = document.getElementById('edit_prod_code').value;
-      const prodName = document.getElementById('edit_prod_name').value.trim();
-      const beanCode = document.getElementById('edit_bean_code').value;
-      const beanName = document.getElementById('edit_bean_name').value.trim();
-      const supCode = document.getElementById('edit_sup_code').value.trim();
-      const supName = document.getElementById('edit_sup_name').value.trim();
-      const prodUnit = document.getElementById('edit_prod_unit').value.trim();
-      const prodProcess = document.getElementById('edit_prod_process').value.trim();
-
+    async function deleteItem(code) {
+      if (!confirm(`ยืนยันต้องการลบสารกาแฟรหัส ${code} ใช่หรือไม่?`)) return;
       try {
-        await fetch(API_URL, {
-          method: "POST",
-          body: JSON.stringify({ action: 'update_item', product_code: prodCode, product_name: prodName, bean_code: beanCode, bean_name: beanName, supplier_code: supCode, supplier_name: supName, product_unit: prodUnit, process: prodProcess })
-        });
-        closeEditBeanModal();
-        loadBeans();
-      } catch (e) {}
-    }
-
-    async function deleteBeanItem(beanCode) {
-      if(!confirm(`ต้องการลบสารกาแฟรหัส [${beanCode}]?`)) return;
-      try {
-        await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: 'delete_item', bean_code: beanCode }) });
-        loadBeans();
-      } catch (e) {}
+        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: 'delete_item', bean_code: code, product_code: code }) });
+        const result = await res.json();
+        alert(result.message);
+        loadItems();
+      } catch (e) { alert("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้"); }
     }
   </script>
 </body>
