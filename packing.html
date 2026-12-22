@@ -3,16 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>BJ Roaster - บรรจุสินค้า</title>
+  <title>BJ Roaster ERP - บรรจุสินค้า</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/html5-qrcode"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     ::-webkit-scrollbar { display: none; }
-    body { -ms-overflow-style: none; scrollbar-width: none; }
+    body { -ms-overflow-style: none; scrollbar-width: none; background-color: #F8FAFC; }
     .pb-safe { padding-bottom: env(safe-area-inset-bottom, 24px); }
 
-    /* 🖨️ ระบบพิมพ์ป้ายแปะหน้ากล่องลัง A4 Master Carton Label */
     @page { size: A4 portrait; margin: 10mm; }
     @media print {
       #app-layout, aside, #bottom-nav, .no-print, nav, button, header { display: none !important; }
@@ -26,333 +25,411 @@
     }
   </style>
 </head>
-<body class="bg-white text-black font-sans antialiased selection:bg-gray-200">
+<body class="text-slate-800 font-sans antialiased selection:bg-emerald-100 selection:text-emerald-900">
 
   <div id="app-layout" class="flex min-h-screen">
     
-    <!-- 💻 Sidebar Desktop (4 เมนูมาตรฐาน สะอาด คลีน) -->
-    <aside class="hidden md:flex flex-col w-64 fixed left-0 top-0 h-screen bg-white border-r border-gray-200 pt-7 pb-6 px-4 z-40 shadow-sm no-print">
-      <div class="px-2 mb-7">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 bg-black text-white font-black flex items-center justify-center rounded-lg text-sm tracking-tighter">BJ</div>
-          <div>
-            <h2 class="text-sm font-black text-black tracking-tight leading-none">BJ ROASTER</h2>
-            <span class="text-[9px] font-bold text-gray-400 uppercase tracking-widest block mt-0.5">ROASTERY & WMS</span>
+    <!-- 💻 Sidebar Desktop -->
+    <aside class="hidden md:flex flex-col w-64 fixed left-0 top-0 h-screen bg-white border-r border-slate-200 pt-5 pb-4 px-3.5 z-40 no-print">
+      <div class="px-2 mb-6 flex items-center gap-2.5">
+        <div class="w-9 h-9 bg-emerald-700 text-white rounded-xl flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" /></svg>
+        </div>
+        <div>
+          <span class="text-sm font-black text-slate-900 tracking-tight block leading-none">BJ ROASTER</span>
+          <span class="text-[10px] font-bold text-emerald-700 uppercase tracking-widest mt-0.5 block">ERP & WMS</span>
+        </div>
+      </div>
+
+      <div class="flex-1 space-y-5 overflow-y-auto pr-1">
+        <div>
+          <a href="index.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2.5 rounded-xl font-semibold text-xs transition">
+            <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" /></svg>
+            แดชบอร์ดภาพรวม
+          </a>
+        </div>
+
+        <div>
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-1.5">สายการผลิต</p>
+          <nav class="space-y-0.5">
+            <a href="planner.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>
+              วางแผนและออเดอร์
+            </a>
+            <a href="wip.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" /></svg>
+              เบิกคั่วและร่อนสาร
+            </a>
+            <a href="packing.html" class="flex items-center gap-3 bg-emerald-50 text-emerald-800 border-l-4 border-emerald-700 px-3 py-2.5 rounded-r-xl font-bold text-xs transition">
+              <svg class="w-4 h-4 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" /></svg>
+              บรรจุสินค้า
+            </a>
+            <a href="shipping.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" /></svg>
+              จัดส่งสินค้า
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-1.5">คลังสินค้าและวัตถุดิบ</p>
+          <nav class="space-y-0.5">
+            <a href="inbound.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3.75H6.912a2.25 2.25 0 00-2.15 1.588L2.35 13.177a2.25 2.25 0 00-.1.661V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18v-4.162c0-.224-.034-.447-.1-.661L19.24 5.338a2.25 2.25 0 00-2.15-1.588H15M2.25 13.5h3.86a2.25 2.25 0 012.012 1.244l.256.512a2.25 2.25 0 002.013 1.244h3.218a2.25 2.25 0 002.013-1.244l.256-.512a2.25 2.25 0 012.013-1.244h3.859M12 3v8.25m0 0l-3-3m3 3l3-3" /></svg>
+              รับสินค้าเข้า
+            </a>
+            <a href="stock.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg>
+              สต๊อกและผังแร็ค
+            </a>
+            <a href="location.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+              พิกัดจัดเก็บ
+            </a>
+            <a href="item_master.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" /></svg>
+              ฐานข้อมูลสารกาแฟ
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-1.5">รายงานและระบบ</p>
+          <nav class="space-y-0.5">
+            <a href="report.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
+              รายงานสรุปผลผลิต
+            </a>
+            <a href="simulator.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" /></svg>
+              โหมดฝึกซ้อมโรงคั่ว
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100">
+        <div class="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl border border-slate-200">
+          <div class="flex items-center gap-2.5">
+            <div class="w-7 h-7 bg-emerald-700 text-white rounded-lg flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z" /></svg>
+            </div>
+            <div>
+              <span class="text-[10px] font-bold text-slate-400 block leading-none">โรงงาน</span>
+              <span class="text-xs font-bold text-slate-800">BJ Roaster หลัก</span>
+            </div>
           </div>
+          <button onclick="handleLogout()" title="ออกจากระบบ" class="text-slate-400 hover:text-rose-600 cursor-pointer p-1">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" /></svg>
+          </button>
         </div>
-      </div>
-
-      <div class="flex-1 space-y-6 overflow-y-auto">
-        <div>
-          <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest px-3 mb-2">การปฏิบัติการ</p>
-          <nav class="space-y-1">
-            <a href="index.html" class="flex items-center gap-3 text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg font-bold text-xs transition">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg> หน้าแรก
-            </a>
-            <a href="planner.html" class="flex items-center gap-3 bg-black text-white px-3 py-2 rounded-lg font-bold text-xs transition shadow-sm">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.78.929l-.15.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg> ทำงาน
-            </a>
-            <a href="stock.html" class="flex items-center gap-3 text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg font-bold text-xs transition">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg> สต๊อกสินค้า
-            </a>
-            <a href="report.html" class="flex items-center gap-3 text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg font-bold text-xs transition">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg> รายงาน
-            </a>
-          </nav>
-        </div>
-
-        <div>
-          <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest px-3 mb-2">การจัดการระบบ</p>
-          <nav class="space-y-1">
-            <a href="profile.html" class="flex items-center gap-3 text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg font-bold text-xs transition">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg> โปรไฟล์
-            </a>
-          </nav>
-        </div>
-      </div>
-
-      <div class="pt-4 border-t border-gray-100">
-        <button onclick="handleLogout()" class="w-full flex items-center gap-3 text-gray-400 hover:text-black hover:bg-gray-50 px-3 py-2 rounded-lg font-bold text-xs transition cursor-pointer">
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" /></svg> ออกจากระบบ
-        </button>
       </div>
     </aside>
 
-    <main class="w-full md:ml-64 relative flex flex-col min-h-screen">
+    <main class="w-full md:ml-64 flex flex-col min-h-screen">
       
-      <!-- 🌟 แถบเมนูด้านบน สไตล์ Binance Tab Header 🌟 -->
-      <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-gray-200 no-print">
-        <div class="flex items-center gap-2 overflow-x-auto px-4 md:px-8 py-2.5 snap-x">
-          <button onclick="window.location.href='planner.html'" class="px-4 py-2 rounded-lg text-sm font-bold text-gray-400 hover:text-black hover:bg-gray-100 transition whitespace-nowrap">วางแผน</button>
-          <button onclick="window.location.href='wip.html'" class="px-4 py-2 rounded-lg text-sm font-bold text-gray-400 hover:text-black hover:bg-gray-100 transition whitespace-nowrap">เบิกคั่ว</button>
-          <button class="px-4 py-2 rounded-lg text-sm font-bold bg-black text-white whitespace-nowrap shadow-sm">บรรจุสินค้า</button>
-          <button onclick="window.location.href='shipping.html'" class="px-4 py-2 rounded-lg text-sm font-bold text-gray-400 hover:text-black hover:bg-gray-100 transition whitespace-nowrap">จัดส่ง</button>
-          <button onclick="window.location.href='item_master.html'" class="px-4 py-2 rounded-lg text-sm font-bold text-gray-400 hover:text-black hover:bg-gray-100 transition whitespace-nowrap">เพิ่มข้อมูลใหม่</button>
-          <button onclick="window.location.href='inbound.html'" class="px-4 py-2 rounded-lg text-sm font-bold text-gray-400 hover:text-black hover:bg-gray-100 transition whitespace-nowrap">รับสินค้าเข้า</button>
+      <!-- 🌟 Top Header Bar 🌟 -->
+      <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 md:px-8 py-3 flex items-center justify-between gap-4 no-print">
+        <div class="flex items-center gap-3 flex-1 max-w-md">
+          <div class="w-8 h-8 bg-emerald-700 text-white rounded-lg flex md:hidden items-center justify-center font-black text-xs shrink-0">BJ</div>
+          <div class="relative w-full">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>
+            </div>
+            <input type="text" id="pack_search_input" oninput="renderRecentPackingTable()" placeholder="ค้นหาสินค้าบนชั้น RT-PACK หรือรหัส Lot..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:bg-white focus:border-emerald-700 focus:outline-none transition">
+          </div>
         </div>
-      </div>
+
+        <div class="flex items-center gap-3">
+          <button onclick="toggleGlobalSOPGuide()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition cursor-pointer">
+            <svg class="w-4 h-4 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" /></svg>
+            <span>คู่มือการทำงาน</span>
+          </button>
+          <div onclick="window.location.href='profile.html'" class="flex items-center gap-2.5 pl-2 border-l border-slate-200 cursor-pointer">
+            <div class="w-8 h-8 rounded-full bg-emerald-700 text-white flex items-center justify-center font-black text-xs" id="header-avatar">BJ</div>
+            <div class="hidden sm:block text-left">
+              <span id="header-user-name" class="text-xs font-bold text-slate-900 block leading-none">ฝ่ายบรรจุ</span>
+              <span id="header-user-role" class="text-[10px] font-semibold text-slate-400 block mt-0.5">Packer</span>
+            </div>
+          </div>
+        </div>
+      </header>
 
       <!-- 👇 พื้นที่ทำงานบรรจุสินค้า 👇 -->
-      <div class="p-4 md:p-8 pb-32 max-w-5xl space-y-6">
-        
-        <!-- Header & ปุ่มเปิดคู่มือ SOP ประจำหน้าจอ -->
-        <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3 border-b border-gray-100 pb-3 no-print">
-          <div>
-            <h1 class="text-xl font-black text-black tracking-tight">การบรรจุสินค้า & คลังสำเร็จรูป</h1>
-            <p class="text-xs text-gray-400">สแกนใบนำงาน A4 ➔ นับจำนวนถุงจริง ➔ เคลียร์ถังพัก ➔ ย้ายขึ้นชั้นวาง RT-PACK</p>
+      <div class="p-4 md:p-8 pb-32 max-w-7xl w-full space-y-6 no-print">
+
+        <!-- Title Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" /></svg>
+            </div>
+            <div>
+              <h1 class="text-xl font-black text-slate-900 tracking-tight">บรรจุสินค้าและตรวจสอบรหัส</h1>
+              <p class="text-xs text-slate-500">แตกขนาดบรรจุขึ้นชั้นวางสต๊อกกลาง สแกนคิวอาร์โค้ดตรวจสอบ และเคลียร์ถังพักเป็นศูนย์</p>
+            </div>
           </div>
-          <!-- ปุ่มเปิดคู่มือหลัก -->
-          <button type="button" onclick="toggleGlobalSOPGuide()" class="flex items-center gap-1.5 px-3 py-1.5 bg-black hover:bg-gray-800 text-white rounded-lg text-xs font-bold transition cursor-pointer self-start sm:self-auto shadow-sm">
-            <span>คู่มือการทำงาน (SOP)</span>
-            <span id="sop-toggle-icon" class="text-[10px]">▼</span>
-          </button>
+          <button onclick="loadPackingInitialData()" class="px-3.5 py-2 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 cursor-pointer self-start sm:self-auto">รีเฟรชถังพัก</button>
         </div>
 
-        <!-- 🌟 กล่องคู่มือการทำงาน SOP ประจำหน้าจอ (เปิด-ปิดได้ สไตล์คลีน 100%) 🌟 -->
-        <div id="sop-guide-drawer" class="hidden p-5 bg-gray-50 rounded-2xl border-2 border-black space-y-4 no-print transition-all">
-          <div class="flex justify-between items-center border-b border-gray-200 pb-2">
+        <!-- 🌟 กล่องคู่มือการทำงาน SOP 🌟 -->
+        <div id="sop-guide-drawer" class="hidden p-5 bg-white rounded-2xl border-2 border-emerald-700 shadow-sm space-y-4">
+          <div class="flex justify-between items-center border-b border-slate-100 pb-2.5">
             <div>
-              <span class="text-[10px] font-black uppercase tracking-widest text-gray-400 block">PACKING & WMS SOP</span>
-              <h3 class="text-sm font-black text-black">คู่มือมาตรฐานการปฏิบัติงานบรรจุสินค้า (Packaging Flow)</h3>
+              <span class="text-[10px] font-black uppercase tracking-widest text-emerald-700 block">PACKING & LOT PURITY SOP</span>
+              <h3 class="text-sm font-black text-slate-900">มาตรฐานการแตกขนาดบรรจุ การพิมพ์รหัส และการย้ายเศษแยก Lot</h3>
             </div>
-            <button type="button" onclick="toggleGlobalSOPGuide()" class="text-gray-400 hover:text-black font-bold text-lg leading-none">&times;</button>
+            <button type="button" onclick="toggleGlobalSOPGuide()" class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none cursor-pointer">&times;</button>
           </div>
-
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-            <!-- คู่มือขั้นตอน 1 -->
-            <div class="p-3.5 bg-white rounded-xl border border-gray-200 space-y-1.5 flex flex-col justify-between">
-              <div>
-                <span class="font-black text-black text-xs block">1. สแกนใบ A4 & รวมเศษคั่ว</span>
-                <p class="text-[11px] text-gray-500 mt-1">รับกระดาษ A4 จากหน้าเตา ยิง QR ใบงาน ➔ ระบบจะค้นหากาแฟในถัง <b>RT-REST</b> พร้อมตรวจหาเศษคั่วค้าง Lot เดียวกันใน <b>RT-REM</b> มารวม</p>
-              </div>
-              <div class="pt-2 border-t border-gray-100 text-[10px] text-gray-400">
-                👉 ถังพักหน้าเตาจะถูกเคลียร์เป็น 0 kg คืนกลับเตาทันที
-              </div>
+            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+              <span class="font-black text-slate-900 block">1. แตกขนาดบรรจุขึ้นสต๊อกกลาง</span>
+              <p class="text-[11px] text-slate-500">สแกนใบนำงาน A4 จากหน้าเตา แล้วแตกน้ำหนักเป็นถุง 250g, 500g และ 1kg พร้อมกันลงชั้นวาง RT-PACK</p>
             </div>
-
-            <!-- คู่มือขั้นตอน 2 -->
-            <div class="p-3.5 bg-white rounded-xl border border-gray-200 space-y-1.5 flex flex-col justify-between">
-              <div>
-                <span class="font-black text-black text-xs block">2. นับจำนวนถุง & ชั่งน้ำหนักจริง</span>
-                <p class="text-[11px] text-gray-500 mt-1">บรรจุใส่ถุง OEM นับจำนวนถุงจริงกรอกลงระบบ พร้อมชั่งน้ำหนักรวมและระบุจำนวนกล่องลัง</p>
-              </div>
-              <div class="pt-2 border-t border-gray-100 text-[10px] text-gray-400">
-                ⚠️ เศษก้นถังรอบนี้ สามารถเลือกส่งไปเก็บที่ <b>RT-REM</b> รอแบทช์ถัดไปได้
-              </div>
+            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+              <span class="font-black text-slate-900 block">2. พิมพ์รหัสและสแกนตรวจสอบบรรจุภัณฑ์</span>
+              <p class="text-[11px] text-slate-500">พิมพ์เลขใบงาน รหัสย่อ และวันผลิตลงบนบรรจุภัณฑ์ แล้วสแกนคิวอาร์โค้ดกลับมาตรวจสอบความถูกต้อง</p>
             </div>
-
-            <!-- คู่มือขั้นตอน 3 -->
-            <div class="p-3.5 bg-white rounded-xl border border-gray-200 space-y-1.5 flex flex-col justify-between">
-              <div>
-                <span class="font-black text-black text-xs block">3. ย้ายขึ้นชั้นวาง RT-PACK & พิมพ์ป้าย</span>
-                <p class="text-[11px] text-gray-500 mt-1">ยกกล่องลังไปวางที่ชั้นวาง <b>RT-PACK-01 ถึง 05</b> สแกนยืนยันพิกัด ➔ กดพิมพ์ <b>ป้ายกล่อง A4</b> แปะหน้าลังพร้อมส่ง</p>
-              </div>
-              <div class="pt-2 border-t border-gray-100 text-[10px] text-gray-400">
-                🚚 แผนกจัดส่งจะมายกกล่องตามป้ายนี้ไปขึ้นรถ
-              </div>
+            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+              <span class="font-black text-slate-900 block">3. เคลียร์ถังเป็นศูนย์และไม่รวมข้าม Lot</span>
+              <p class="text-[11px] text-slate-500">ห้ามทิ้งกาแฟค้างก้นถัง เศษที่เหลือต้องระบุที่อยู่ใหม่ชัดเจน และอนุญาตให้รวมได้เฉพาะ Lot เดียวกันเท่านั้น</p>
             </div>
           </div>
         </div>
 
-        <!-- แดชบอร์ดสรุปยอดกะการแพ็ค -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-xs no-print">
-          <div class="p-3.5 bg-gray-50 rounded-xl border border-gray-200">
-            <span class="text-gray-400 block text-[10px]">แบทช์ที่แพ็ควันนี้</span>
-            <b id="kpi-pack-batches" class="text-base font-black text-black">0 แบทช์</b>
+        <!-- 🌟 4 การ์ด KPI กะการบรรจุ 🌟 -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            </div>
+            <div>
+              <span class="text-[11px] font-bold text-slate-500 block">ถังพักรอแพ็ค</span>
+              <b id="kpi-waiting-bins" class="text-lg font-black text-slate-900">0 ถัง</b>
+            </div>
           </div>
-          <div class="p-3.5 bg-gray-50 rounded-xl border border-gray-200">
-            <span class="text-gray-400 block text-[10px]">จำนวนถุงรวม</span>
-            <b id="kpi-pack-bags" class="text-base font-black text-black">0 ถุง</b>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5" /></svg>
+            </div>
+            <div>
+              <span class="text-[11px] font-bold text-slate-500 block">บรรจุวันนี้</span>
+              <b id="kpi-pack-bags" class="text-lg font-black text-slate-900">0 ถุง</b>
+            </div>
           </div>
-          <div class="p-3.5 bg-gray-50 rounded-xl border border-gray-200">
-            <span class="text-gray-400 block text-[10px]">น้ำหนักบรรจุรวม</span>
-            <b id="kpi-pack-weight" class="text-base font-black text-black">0.0 kg</b>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75" /></svg>
+            </div>
+            <div>
+              <span class="text-[11px] font-bold text-slate-500 block">น้ำหนักบรรจุรวม</span>
+              <b id="kpi-pack-weight" class="text-lg font-black text-slate-900">0.0 kg</b>
+            </div>
           </div>
-          <div class="p-3.5 bg-gray-50 rounded-xl border border-gray-200">
-            <span class="text-gray-400 block text-[10px]">กล่องลังรวม</span>
-            <b id="kpi-pack-boxes" class="text-base font-black text-black">0 ลัง</b>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            </div>
+            <div>
+              <span class="text-[11px] font-bold text-slate-500 block">เศษเฉพาะ Lot ค้าง</span>
+              <b id="kpi-remnant-total" class="text-lg font-black text-slate-900">0.0 kg</b>
+            </div>
           </div>
         </div>
 
-        <!-- ฟอร์มบันทึกการบรรจุสินค้า -->
-        <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm space-y-5 no-print">
-          <div class="border-b border-gray-100 pb-3 flex justify-between items-center">
-            <div>
-              <h2 class="text-base font-bold text-black">บันทึกการบรรจุสินค้า (Packing Execution)</h2>
-              <p class="text-xs text-gray-400">สแกนใบนำงาน A4 จากหน้าเตาคั่วเพื่อนับถุงและบรรจุลงกล่อง</p>
-            </div>
-            <span class="text-xs font-mono font-bold bg-gray-100 text-black px-2.5 py-1 rounded" id="today-date-badge">2026-09-17</span>
-          </div>
-
-          <!-- ช่องสแกนใบนำงาน A4 -->
-          <div class="space-y-1.5">
-            <div class="flex justify-between items-center">
-              <label class="block text-xs font-bold text-black">สแกน QR ใบนำงานคั่ว (จากกระดาษ A4) *</label>
-              <span class="text-[10px] text-gray-500 font-bold">ยิง QR หัวใบนำงาน</span>
-            </div>
-            <div class="flex gap-2">
-              <input type="text" id="pack_wo_input" oninput="onPackingWOInputChanged()" placeholder="สแกน QR ใบนำงาน เช่น WO-R260917-01" class="flex-1 px-3 py-2.5 border-2 border-black rounded-lg font-mono font-black text-black uppercase text-xs focus:outline-none">
-              <button type="button" onclick="startScanner('pack_wo_input')" class="bg-black hover:bg-gray-800 text-white px-4 rounded-lg font-bold text-xs transition cursor-pointer">
-                เปิดกล้อง
-              </button>
-            </div>
-          </div>
-
-          <!-- การ์ดแสดงข้อมูลกาแฟคั่วสุกที่ตรวจพบ -->
-          <div id="pack-batch-info" class="p-4 bg-gray-50 rounded-xl border border-gray-200 space-y-2 text-xs">
-            <div class="flex justify-between items-start">
+        <!-- 🌟 Split Layout: ซ้ายฟอร์มแพ็คแตกขนาดถุง (7 คอลัมน์) - ขวาข้อมูลพิมพ์บรรจุภัณฑ์ & สแกนตรวจ (5 คอลัมน์) 🌟 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          
+          <!-- ฝั่งซ้าย: ทำงานบรรจุภัณฑ์ -->
+          <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5 text-xs">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
               <div>
-                <span class="text-[10px] text-gray-400 font-bold uppercase block">กาแฟคั่วสุกที่ตรวจพบ</span>
-                <h4 id="info-roasted-name" class="text-sm font-black text-black">กรุณาสแกน QR Code ใบนำงาน</h4>
+                <h2 class="text-sm font-black text-slate-900">บันทึกการบรรจุและแตกขนาดถุง</h2>
+                <p class="text-[11px] text-slate-400">สแกนใบนำงาน A4 เพื่อเบิกกาแฟจากถังพัก RT-REST</p>
               </div>
-              <span id="info-roasted-wo" class="font-mono font-black text-black bg-white px-2 py-0.5 rounded border border-gray-200">-</span>
+              <span class="font-mono font-bold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg" id="today-date-badge">-</span>
             </div>
-            <div class="grid grid-cols-4 gap-2 pt-1 border-t border-gray-200 text-center">
-              <div><span class="text-gray-400 block">ถังพักปัจจุบัน</span><b id="info-roasted-loc" class="text-black font-mono font-bold">-</b></div>
-              <div><span class="text-gray-400 block">รหัส Lot</span><b id="info-roasted-lot" class="text-black font-mono font-bold">-</b></div>
-              <div><span class="text-gray-400 block">ระดับคั่ว</span><b id="info-roasted-level" class="text-black font-bold">-</b></div>
-              <div><span class="text-gray-400 block">นน. กาแฟสุกในถัง</span><b id="info-roasted-weight" class="text-black font-black">0.00 kg</b></div>
-            </div>
-          </div>
 
-          <!-- กล่องแจ้งเตือนพบเศษคั่วรอสมทบ (RT-REM Notification) -->
-          <div id="remnant-alert-box" class="hidden p-3 bg-gray-100 rounded-xl border border-gray-300 flex justify-between items-center text-xs">
-            <div>
-              <span class="font-bold text-black">ตรวจพบเศษคั่วสะสม Lot เดียวกันในชั้นวาง RT-REM: <b id="remnant-weight-label" class="text-black font-black">0.00 kg</b></span>
-              <p class="text-[10px] text-gray-500">ต้องการดึงเศษก้อนนี้มารวมแพ็คในรอบนี้ด้วยหรือไม่?</p>
-            </div>
-            <button type="button" onclick="mergeRemnantIntoBatch()" id="btn-merge-remnant" class="bg-black text-white px-3 py-1.5 rounded-lg font-bold text-xs transition cursor-pointer">
-              ดึงมารวม (+<span id="remnant-btn-weight">0.0</span> kg)
-            </button>
-          </div>
-
-          <!-- รายละเอียดการบรรจุถุง & นับจำนวนจริง -->
-          <div class="border-t border-gray-100 pt-3 space-y-3 text-xs">
-            <span class="font-black text-black uppercase block">รายละเอียดการบรรจุ & นับถุงจริง (Bag Packing)</span>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <!-- 1. สแกน WO + ออเดอร์ตัดยอด -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block font-bold text-gray-700 mb-1">ขนาดบรรจุต่อซอง *</label>
-                <select id="pack_size_select" onchange="calculatePackingMath()" class="w-full px-3 py-2 border border-gray-300 rounded-lg font-bold bg-white text-black text-xs focus:border-black focus:outline-none">
-                  <option value="0.20">200 กรัม (0.20 kg)</option>
-                  <option value="0.25" selected>250 กรัม (0.25 kg)</option>
-                  <option value="0.50">500 กรัม (0.50 kg)</option>
-                  <option value="1.00">1,000 กรัม (1.00 kg)</option>
-                  <option value="custom">ขนาดอื่นๆ (กำหนดเอง)</option>
+                <label class="block font-bold text-slate-700 mb-1">สแกน QR ใบนำงานคั่ว</label>
+                <div class="flex gap-1.5">
+                  <input type="text" id="pack_wo_input" oninput="onPackingWOInputChanged()" placeholder="WO-R260917-01" class="flex-1 px-3 py-2 border-2 border-emerald-700 rounded-xl font-mono font-black text-slate-900 uppercase focus:outline-none">
+                  <button type="button" onclick="startScanner('pack_wo_input')" class="px-3.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl font-bold cursor-pointer">สแกน</button>
+                </div>
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">ตัดยอดเข้าออเดอร์ลูกค้า</label>
+                <select id="pack_allocated_plan" class="w-full px-3 py-2 border border-slate-200 rounded-xl font-bold bg-white text-slate-800 focus:border-emerald-700 focus:outline-none">
+                  <option value="">เข้าสต๊อกกลาง RT-PACK ทั่วไป</option>
                 </select>
               </div>
+            </div>
 
-              <div>
-                <label class="block font-black text-black mb-1">จำนวนถุงที่นับได้จริง (ถุง) *</label>
-                <input type="number" id="pack_actual_bags" oninput="calculatePackingMath()" placeholder="เช่น 80" min="1" class="w-full px-3 py-2 border-2 border-black rounded-lg font-black text-base text-black focus:outline-none">
+            <!-- การ์ดข้อมูลถังพักที่ตรวจพบ -->
+            <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+              <div class="flex justify-between items-start">
+                <div>
+                  <span class="text-[10px] font-bold text-slate-400 uppercase block">กาแฟคั่วสุกในถังพัก</span>
+                  <h4 id="info-roasted-name" class="text-sm font-black text-slate-900">กรุณาสแกนใบนำงานคั่ว</h4>
+                </div>
+                <span id="info-roasted-wo" class="font-mono font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-200">-</span>
               </div>
-
-              <div>
-                <label class="block font-black text-black mb-1">น้ำหนักบรรจุรวมจริง (kg) *</label>
-                <input type="number" id="pack_total_weight" oninput="calculatePackingMath()" step="0.01" placeholder="เช่น 20.00" class="w-full px-3 py-2 border-2 border-black rounded-lg font-black text-base text-black focus:outline-none">
+              <div class="grid grid-cols-4 gap-2 pt-2 border-t border-slate-200 text-center">
+                <div><span class="text-slate-400 block">ถังพัก</span><b id="info-roasted-loc" class="font-mono text-slate-900">-</b></div>
+                <div><span class="text-slate-400 block">รหัส Lot</span><b id="info-roasted-lot" class="font-mono text-slate-900">-</b></div>
+                <div><span class="text-slate-400 block">ระดับคั่ว</span><b id="info-roasted-level" class="text-slate-900">-</b></div>
+                <div><span class="text-slate-400 block">น้ำหนักพร้อมแพ็ค</span><b id="info-roasted-weight" class="font-black text-emerald-700">0.00 kg</b></div>
               </div>
             </div>
 
-            <!-- กล่องคำนวณและแสดงผลต่าง -->
-            <div class="p-3 bg-gray-50 rounded-xl border border-gray-200 grid grid-cols-3 gap-2 text-center text-xs">
+            <!-- กล่องแจ้งเตือนเศษเฉพาะ Lot เดียวกัน 100% -->
+            <div id="remnant-alert-box" class="hidden p-3.5 bg-amber-50 rounded-xl border border-amber-200 flex justify-between items-center">
               <div>
-                <span class="text-gray-400 block font-medium">ควรได้ตามทฤษฎี</span>
-                <b id="math-expected-bags" class="text-sm font-black text-black">0 ถุง</b>
+                <span class="font-bold text-amber-900 block">พบเศษของ Lot เดียวกันใน RT-REM: <b id="remnant-weight-label">0.00 kg</b></span>
+                <span class="text-[10px] text-amber-700">รหัส Lot ตรงกัน 100% สามารถกดดึงมารวมในแบทช์นี้ได้</span>
               </div>
-              <div>
-                <span class="text-gray-400 block font-medium">ผลต่างจำนวนถุง</span>
-                <b id="math-diff-bags" class="text-sm font-black text-black">0 ถุง</b>
+              <button type="button" onclick="mergeRemnantIntoBatch()" id="btn-merge-remnant" class="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-lg font-bold cursor-pointer">
+                ดึงมารวม
+              </button>
+            </div>
+
+            <!-- 🌟 ตารางแตกขนาดถุงหลายไซส์พร้อมกัน (แบบ 7-Eleven) 🌟 -->
+            <div class="space-y-2.5">
+              <span class="font-black text-slate-900 block">ระบุจำนวนถุงที่บรรจุแยกตามขนาด</span>
+              
+              <div class="grid grid-cols-12 gap-2 items-center bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                <span class="col-span-5 font-bold text-slate-800">ซองขนาด 250 กรัม</span>
+                <input type="number" id="qty_250" min="0" value="0" oninput="calculateMultiSizePacking()" placeholder="จำนวนถุง" class="col-span-4 px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg font-black text-center text-slate-900 focus:border-emerald-700 focus:outline-none">
+                <span id="w_250_label" class="col-span-3 text-right font-mono font-bold text-slate-600">0.00 kg</span>
               </div>
-              <div>
-                <span class="text-gray-400 block font-medium">เศษเหลือรอบนี้</span>
-                <b id="math-remain-weight" class="text-sm font-black text-black">0.00 kg</b>
+
+              <div class="grid grid-cols-12 gap-2 items-center bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                <span class="col-span-5 font-bold text-slate-800">ซองขนาด 500 กรัม</span>
+                <input type="number" id="qty_500" min="0" value="0" oninput="calculateMultiSizePacking()" placeholder="จำนวนถุง" class="col-span-4 px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg font-black text-center text-slate-900 focus:border-emerald-700 focus:outline-none">
+                <span id="w_500_label" class="col-span-3 text-right font-mono font-bold text-slate-600">0.00 kg</span>
+              </div>
+
+              <div class="grid grid-cols-12 gap-2 items-center bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                <span class="col-span-5 font-bold text-slate-800">ถุงขนาด 1 กิโลกรัม</span>
+                <input type="number" id="qty_1000" min="0" value="0" oninput="calculateMultiSizePacking()" placeholder="จำนวนถุง" class="col-span-4 px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg font-black text-center text-slate-900 focus:border-emerald-700 focus:outline-none">
+                <span id="w_1000_label" class="col-span-3 text-right font-mono font-bold text-slate-600">0.00 kg</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 text-center bg-emerald-50/70 p-3 rounded-xl border border-emerald-200">
+                <div><span class="text-[10px] text-slate-500 block">รวมถุงทั้งหมด</span><b id="total-bags-label" class="text-sm font-black text-slate-900">0 ถุง</b></div>
+                <div><span class="text-[10px] text-slate-500 block">น้ำหนักบรรจุรวม</span><b id="total-packed-w-label" class="text-sm font-black text-emerald-700">0.00 kg</b></div>
+                <div><span class="text-[10px] text-slate-500 block">เศษเหลือในถัง</span><b id="total-remain-w-label" class="text-sm font-black text-amber-600">0.00 kg</b></div>
               </div>
             </div>
 
-            <!-- จัดการเศษเหลือก้นถังรอบนี้ -->
-            <div class="p-3 bg-gray-50 rounded-xl border border-gray-200 space-y-2">
-              <span class="font-bold text-gray-700 block">การจัดการเศษเหลือก้นถังรอบนี้ (Leftover Tail):</span>
+            <!-- 🌟 บังคับเลือกที่อยู่ใหม่ของเศษ 🌟 -->
+            <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2.5">
+              <div class="flex justify-between items-center">
+                <span class="font-black text-slate-900">จัดการเศษก้นถังและเลือกที่อยู่ใหม่</span>
+                <span class="text-[10px] font-bold text-emerald-700">ถังพักจะถูกเคลียร์เป็น 0</span>
+              </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-gray-500 mb-0.5">น้ำหนักเศษเหลือก้นถังชั่งจริง (kg):</label>
-                  <input type="number" id="pack_tail_weight" step="0.01" value="0.00" class="w-full px-3 py-1.5 border border-gray-300 rounded font-bold text-black text-xs">
+                  <label class="block text-slate-600 font-bold mb-1">น้ำหนักเศษชั่งจริง</label>
+                  <input type="number" id="pack_tail_weight" step="0.01" value="0.00" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-bold text-slate-900">
                 </div>
                 <div>
-                  <label class="block text-gray-500 mb-0.5">ปลายทางของเศษคั่วนี้:</label>
-                  <select id="pack_tail_action" class="w-full px-3 py-1.5 border border-gray-300 rounded font-bold bg-white text-black text-xs">
-                    <option value="RT-REM" selected>ย้ายเข้าชั้นวางเศษรอสมทบ (RT-REM)</option>
-                    <option value="SAMPLE">ตัดเป็นตัวอย่างชิม / QC Sample</option>
-                    <option value="WASTE">ตัดเป็นสูญเสียทิ้ง (Packing Waste)</option>
+                  <label class="block text-slate-600 font-bold mb-1">ย้ายเศษไปที่อยู่ใหม่</label>
+                  <select id="pack_tail_action" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-bold text-slate-900">
+                    <option value="RT-REM">RT-REM รอต่อ Lot เดียวกัน</option>
+                    <option value="OFFICE-ZONE">OFFICE-ZONE ใช้ชงในออฟฟิศ</option>
+                    <option value="QC-SAMPLE">QC-SAMPLE ตัวอย่างชิมและทดสอบ</option>
+                    <option value="SHELF-ODD">SHELF-ODD ถุงเศษและของแถม</option>
+                    <option value="WASTE">WASTE ผงก้นถังตัดทิ้ง</option>
                   </select>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- ข้อมูลกล่องบรรจุภัณฑ์ & ชั้นวางสำเร็จรูป RT-PACK -->
-          <div class="border-t border-gray-100 pt-3 space-y-3 text-xs">
-            <span class="font-black text-black uppercase block">บรรจุใส่กล่องลัง & ย้ายขึ้นชั้นวางสำเร็จรูป (Carton & Shelf Storage)</span>
-
+            <!-- กล่องลัง & พิกัดชั้นวาง RT-PACK -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block font-bold text-black mb-1">จำนวนกล่องลังทั้งหมด (กล่อง) *</label>
-                <input type="number" id="pack_box_count" value="1" min="1" class="w-full px-3 py-2 border border-gray-300 rounded-lg font-bold text-black text-xs focus:border-black focus:outline-none">
+                <label class="block font-bold text-slate-700 mb-1">จำนวนกล่องลังทั้งหมด</label>
+                <input type="number" id="pack_box_count" value="1" min="1" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold text-slate-900">
               </div>
-
-              <!-- ขั้นตอนสุดท้าย: สแกนหรือเลือกชั้นวาง RT-PACK-01 ถึง 05 -->
               <div>
-                <div class="flex justify-between items-center mb-1">
-                  <label class="block font-black text-black">ชั้นวางสินค้าสำเร็จรูป (Destination Shelf) *</label>
-                  <span class="text-[10px] text-gray-500 font-bold">ยิง QR ป้ายชั้นวาง</span>
-                </div>
-                <div class="flex gap-2">
-                  <input type="text" id="pack_dest_shelf" value="RT-PACK-01" placeholder="เช่น RT-PACK-01" class="flex-1 px-3 py-2 border-2 border-black rounded-lg font-mono font-black text-black uppercase text-xs focus:outline-none">
-                  <button type="button" onclick="startScanner('pack_dest_shelf')" class="bg-black hover:bg-gray-800 text-white px-3.5 rounded-lg font-bold text-xs transition cursor-pointer">
-                    เปิดกล้อง
-                  </button>
+                <label class="block font-bold text-slate-700 mb-1">ชั้นวางสินค้าสำเร็จรูป</label>
+                <div class="flex gap-1.5">
+                  <input type="text" id="pack_dest_shelf" value="RT-PACK-01" class="flex-1 px-3 py-2 border-2 border-emerald-700 rounded-xl font-mono font-black text-emerald-800 uppercase focus:outline-none">
+                  <button type="button" onclick="startScanner('pack_dest_shelf')" class="px-3 bg-emerald-700 text-white rounded-xl font-bold cursor-pointer">สแกน</button>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- ปุ่มกดยืนยันจบงานแพ็ค -->
-          <div class="pt-2 flex flex-col sm:flex-row gap-3">
-            <button type="button" onclick="submitPackingProcess()" id="btn-submit-pack" class="flex-1 bg-black hover:bg-gray-800 text-white font-bold py-4 rounded-lg text-sm transition active:scale-95 cursor-pointer">
-              บันทึกจบงานบรรจุ & ย้ายขึ้นชั้นวาง RT-PACK (Done)
-            </button>
-            <button type="button" onclick="openCartonPrintModal()" id="btn-print-carton" class="px-5 bg-white hover:bg-gray-100 text-black border-2 border-black font-bold py-4 rounded-lg text-xs transition cursor-pointer">
-              🖨️ พิมพ์ป้ายกล่องลัง A4
-            </button>
-          </div>
-        </div>
-
-        <!-- ตารางประวัติการบรรจุสินค้าล่าสุด -->
-        <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden p-5 space-y-3 no-print">
-          <div class="flex justify-between items-center border-b border-gray-100 pb-2">
-            <div>
-              <h3 class="font-bold text-black text-sm">ประวัติการบรรจุสินค้าล่าสุด</h3>
-              <p class="text-[11px] text-gray-400">รายการสินค้าพร้อมจัดส่งที่อยู่บนชั้นวาง RT-PACK</p>
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+              <button type="button" onclick="submitPackingProcess()" id="btn-submit-pack" class="flex-1 py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl text-sm shadow-sm transition cursor-pointer">
+                บันทึกจบงานบรรจุและขึ้นชั้นวาง
+              </button>
+              <button type="button" onclick="openCartonPrintModal()" class="px-4 py-3.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-bold rounded-xl text-xs transition cursor-pointer">
+                พิมพ์ป้ายกล่องลัง A4
+              </button>
             </div>
-            <button onclick="loadPackingInitialData()" class="text-xs font-bold text-black bg-gray-100 hover:bg-gray-200 px-3 py-1 rounded-lg transition cursor-pointer">รีเฟรช</button>
           </div>
-          <div class="overflow-x-auto">
-            <table class="min-w-full text-xs">
-              <thead class="bg-gray-50 text-gray-500 border-b border-gray-200">
-                <tr>
-                  <th class="py-2.5 px-3 text-left font-bold">WO ใบงาน</th>
-                  <th class="py-2.5 px-3 text-left font-bold">สินค้ากาแฟ</th>
-                  <th class="py-2.5 px-3 text-center font-bold">รหัส Lot</th>
-                  <th class="py-2.5 px-3 text-center font-bold">ชั้นวาง</th>
-                  <th class="py-2.5 px-3 text-right font-bold">ขนาดซอง</th>
-                  <th class="py-2.5 px-3 text-right font-bold">จำนวนถุง</th>
-                  <th class="py-2.5 px-3 text-right font-bold">นน. รวม</th>
-                  <th class="py-2.5 px-3 text-center font-bold">การจัดการ</th>
-                </tr>
-              </thead>
-              <tbody id="packing-history-tbody" class="text-black divide-y divide-gray-100">
-                <tr><td colspan="8" class="py-6 text-center text-gray-400">กำลังโหลดข้อมูลประวัติการบรรจุ...</td></tr>
-              </tbody>
-            </table>
+
+          <!-- ฝั่งขวา: ข้อมูลพิมพ์บนบรรจุภัณฑ์ & จุดสแกนตรวจสอบ -->
+          <div class="lg:col-span-5 space-y-5">
+            
+            <!-- กล่องข้อมูลพิมพ์บนบรรจุภัณฑ์ (ชื่อทางการ) -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3.5 text-xs">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" /></svg>
+                  <h3 class="text-xs font-black text-slate-900">ข้อมูลพิมพ์บนบรรจุภัณฑ์</h3>
+                </div>
+                <button type="button" onclick="copyPackageCoding()" class="text-[11px] font-bold text-emerald-700 hover:text-emerald-800 cursor-pointer">คัดลอก</button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-400 mb-1">อักษรย่อสารและระดับคั่ว</label>
+                  <input type="text" id="pkg_short_code" oninput="updatePackageCodingPreview()" placeholder="AD05-M" class="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-mono font-bold uppercase">
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-400 mb-1">วันผลิต</label>
+                  <input type="text" id="pkg_pd_date" oninput="updatePackageCodingPreview()" class="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-mono font-bold">
+                </div>
+              </div>
+
+              <div class="p-3 bg-emerald-50/70 rounded-xl border border-emerald-200 space-y-1 font-mono">
+                <div class="text-[10px] font-bold text-emerald-800">ข้อมูลสำหรับพิมพ์ลงบนซอง</div>
+                <div class="text-xs font-black text-slate-900">คิวอาร์โค้ด: <span id="pkg-preview-qr">-</span></div>
+                <div class="text-xs font-bold text-slate-700">ข้อความใต้โค้ด: <span id="pkg-preview-text">-</span></div>
+              </div>
+            </div>
+
+            <!-- กล่องสแกนตรวจสอบคิวอาร์โค้ดบรรจุภัณฑ์ (ชื่อทางการ) -->
+            <div class="bg-white p-5 rounded-2xl border-2 border-emerald-700 shadow-sm space-y-3 text-xs">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                <h3 class="text-xs font-black text-slate-900">สแกนตรวจสอบคิวอาร์โค้ดบรรจุภัณฑ์</h3>
+                <span class="font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full text-[10px]">ตรวจแล้ว <b id="verify-scan-count">0</b> ถุง</span>
+              </div>
+
+              <div class="flex gap-1.5">
+                <input type="text" id="verify_bag_qr_input" onchange="onVerifyBagQRScanned()" placeholder="สแกนคิวอาร์โค้ดบนซองเพื่อตรวจสอบ..." class="flex-1 px-3 py-2 border border-slate-300 rounded-xl font-mono font-bold uppercase focus:border-emerald-700 focus:outline-none">
+                <button type="button" onclick="startScanner('verify_bag_qr_input')" class="px-3.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl font-bold cursor-pointer">เปิดกล้อง</button>
+              </div>
+
+              <div id="verify-status-banner" class="hidden p-2.5 rounded-xl border text-xs font-bold"></div>
+            </div>
+
+            <!-- รายการสินค้าบนชั้นวาง RT-PACK ล่าสุด -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+              <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                <h3 class="text-xs font-black text-slate-900">สินค้าบนชั้นวาง RT-PACK</h3>
+                <span class="text-[10px] font-bold text-slate-400" id="rt-pack-count">0 รายการ</span>
+              </div>
+              <div id="recent-packed-list" class="space-y-2 text-xs max-h-60 overflow-y-auto">
+                <div class="py-4 text-center text-slate-400">กำลังโหลดข้อมูล...</div>
+              </div>
+            </div>
+
           </div>
         </div>
 
@@ -360,452 +437,406 @@
     </main>
   </div>
 
-  <!-- 🖨️ MODAL พิมพ์ป้ายแปะหน้ากล่องลัง A4 Master Carton Label -->
-  <div id="carton-print-modal" style="display: none;" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex-col overflow-y-auto p-4 md:p-8">
-    <div class="max-w-[190mm] w-full mx-auto bg-black text-white p-3 rounded-xl mb-4 shadow-2xl flex justify-between items-center no-print sticky top-2 z-50 border border-gray-700">
-      <span class="text-xs font-bold">พรีวิวป้ายแปะหน้ากล่องลัง (A4 Master Carton Label)</span>
+  <!-- 🖨️ MODAL พิมพ์ป้ายกล่องลัง A4 -->
+  <div id="carton-print-modal" style="display: none;" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex-col overflow-y-auto p-4 md:p-8">
+    <div class="max-w-[190mm] w-full mx-auto bg-emerald-900 text-white p-3 rounded-xl mb-4 shadow-xl flex justify-between items-center no-print sticky top-2 z-50">
+      <span class="text-xs font-bold">พรีวิวป้ายหน้ากล่องลัง A4</span>
       <div class="flex gap-2">
-        <button type="button" onclick="window.print()" class="bg-white hover:bg-gray-100 text-black font-black px-4 py-1.5 rounded-lg text-xs transition active:scale-95 cursor-pointer">สั่งพิมพ์ A4</button>
-        <button type="button" onclick="closeCartonPrintModal()" class="bg-gray-800 text-gray-300 px-3 py-1.5 rounded-lg text-xs cursor-pointer">ปิด</button>
+        <button type="button" onclick="window.print()" class="bg-white text-emerald-900 font-black px-4 py-1.5 rounded-lg text-xs cursor-pointer">สั่งพิมพ์ A4</button>
+        <button type="button" onclick="closeCartonPrintModal()" class="bg-emerald-800 text-white px-3 py-1.5 rounded-lg text-xs cursor-pointer">ปิด</button>
       </div>
     </div>
 
-    <!-- กระดาษ A4 ป้ายกล่องลัง 1 แผ่นถ้วน ชัดเจนระยะไกล -->
     <div class="a4-carton-sheet shadow-2xl border-4 border-black bg-white rounded-lg p-8 mx-auto text-black flex flex-col justify-between">
-      
-      <!-- ส่วนหัวป้าย -->
       <div class="border-b-4 border-black pb-4 flex justify-between items-start">
         <div class="flex items-center gap-3">
-          <div class="w-14 h-14 bg-black text-white font-black flex items-center justify-center rounded-xl text-2xl tracking-tighter">BJ</div>
+          <div class="w-14 h-14 bg-black text-white font-black flex items-center justify-center rounded-xl text-2xl">BJ</div>
           <div>
-            <h1 class="text-2xl font-black text-black leading-none">BJ ROASTER</h1>
-            <span class="text-xs font-bold text-gray-600 uppercase tracking-widest mt-1 block">MASTER CARTON IDENTIFICATION</span>
+            <h1 class="text-2xl font-black leading-none">BJ ROASTER</h1>
+            <span class="text-xs font-bold text-gray-600 uppercase tracking-widest mt-1 block">MASTER CARTON LABEL</span>
           </div>
         </div>
         <div class="text-right">
           <div id="print-carton-qr" class="p-1 bg-white border-2 border-black inline-block mb-1"></div>
-          <span class="font-mono font-black text-xs block text-black" id="prt-carton-wo">WO-R260917-01</span>
+          <span class="font-mono font-black text-xs block" id="prt-carton-wo">-</span>
         </div>
       </div>
 
-      <!-- รายละเอียดสินค้าตัวใหญ่ชัดเจน -->
       <div class="my-6 space-y-5">
         <div>
-          <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">ชื่อสินค้ากาแฟ (Coffee Item):</span>
-          <h2 class="text-3xl font-black text-black mt-1 leading-tight" id="prt-carton-name">บราซิล เซอร์ราโด (Brazil Cerrado)</h2>
+          <span class="text-xs font-bold text-gray-500 uppercase block">ชื่อสินค้ากาแฟ</span>
+          <h2 class="text-3xl font-black mt-1" id="prt-carton-name">-</h2>
         </div>
 
         <div class="grid grid-cols-2 gap-4 border-2 border-black p-4 rounded-xl bg-gray-50">
-          <div>
-            <span class="text-xs font-bold text-gray-500">รหัส Lot บนถุง:</span>
-            <b class="text-lg font-mono font-black text-black block" id="prt-carton-lot">LOT-2609-01</b>
-          </div>
-          <div>
-            <span class="text-xs font-bold text-gray-500">ระดับการคั่ว:</span>
-            <b class="text-lg font-black text-black block" id="prt-carton-level">Medium (M)</b>
-          </div>
-          <div class="pt-2 border-t border-gray-200">
-            <span class="text-xs font-bold text-gray-500">ขนาดบรรจุต่อซอง:</span>
-            <b class="text-base font-black text-black block" id="prt-carton-size">250 กรัม</b>
-          </div>
-          <div class="pt-2 border-t border-gray-200">
-            <span class="text-xs font-bold text-gray-500">วันที่คั่ว & บรรจุ:</span>
-            <b class="text-base font-black text-black block" id="prt-carton-date">17/09/2569</b>
-          </div>
+          <div><span class="text-xs font-bold text-gray-500">รหัส Lot</span><b class="text-lg font-mono font-black block" id="prt-carton-lot">-</b></div>
+          <div><span class="text-xs font-bold text-gray-500">ระดับคั่ว</span><b class="text-lg font-black block" id="prt-carton-level">-</b></div>
+          <div class="pt-2 border-t border-gray-200"><span class="text-xs font-bold text-gray-500">ขนาดบรรจุ</span><b class="text-base font-black block" id="prt-carton-size">-</b></div>
+          <div class="pt-2 border-t border-gray-200"><span class="text-xs font-bold text-gray-500">วันผลิต</span><b class="text-base font-black block" id="prt-carton-date">-</b></div>
         </div>
 
-        <!-- ตัวเลขบรรจุในกล่องนี้ -->
         <div class="grid grid-cols-3 gap-3 text-center border-4 border-black p-4 rounded-xl">
-          <div>
-            <span class="text-xs font-bold text-gray-500 block">จำนวนในกล่องนี้</span>
-            <b class="text-3xl font-black text-black mt-1 block" id="prt-carton-bags">80 ถุง</b>
-          </div>
-          <div>
-            <span class="text-xs font-bold text-gray-500 block">น้ำหนักสุทธิ</span>
-            <b class="text-3xl font-black text-black mt-1 block" id="prt-carton-weight">20.0 kg</b>
-          </div>
-          <div>
-            <span class="text-xs font-bold text-gray-500 block">พิกัดชั้นวาง</span>
-            <b class="text-3xl font-black text-black mt-1 block font-mono" id="prt-carton-shelf">RT-PACK-01</b>
-          </div>
+          <div><span class="text-xs font-bold text-gray-500 block">จำนวนถุง</span><b class="text-3xl font-black mt-1 block" id="prt-carton-bags">0</b></div>
+          <div><span class="text-xs font-bold text-gray-500 block">น้ำหนักรวม</span><b class="text-3xl font-black mt-1 block" id="prt-carton-weight">0 kg</b></div>
+          <div><span class="text-xs font-bold text-gray-500 block">พิกัดชั้นวาง</span><b class="text-3xl font-black mt-1 block font-mono" id="prt-carton-shelf">-</b></div>
         </div>
       </div>
 
-      <!-- ส่วนท้ายป้าย -->
-      <div class="border-t-2 border-black pt-3 flex justify-between items-center text-xs font-bold">
-        <span>ฝ่ายบรรจุ: _________________________</span>
-        <span>ฝ่ายจัดส่งรับมอบ: _________________________</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- 📱 Bottom Navigation มือถือ -->
-  <div id="bottom-nav" class="fixed bottom-0 w-full bg-white border-t border-gray-200 pb-safe z-50 md:hidden shadow-lg no-print">
-    <div class="flex justify-around items-center pt-2.5 pb-1 px-1">
-      <div onclick="window.location.href='index.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 hover:text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg><span class="text-[10px] font-medium">หน้าแรก</span>
-      </div>
-      <div onclick="window.location.href='planner.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 hover:text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.78.929l-.15.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg><span class="text-[10px] font-medium">วางแผน</span>
-      </div>
-      <div onclick="window.location.href='wip.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 hover:text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1A3.75 3.75 0 0012 18z" /></svg><span class="text-[10px] font-medium">เบิกคั่ว</span>
-      </div>
-      <div onclick="window.location.href='stock.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 hover:text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg><span class="text-[10px] font-medium">สต๊อก</span>
-      </div>
-      <div onclick="window.location.href='profile.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 hover:text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg><span class="text-[10px] font-medium">โปรไฟล์</span>
+      <div class="border-t-2 border-black pt-3 flex justify-between text-xs font-bold">
+        <span>ฝ่ายบรรจุ: _____________________</span>
+        <span>ฝ่ายจัดส่ง: _____________________</span>
       </div>
     </div>
   </div>
 
   <!-- 📷 CAMERA SCANNER MODAL -->
-  <div id="camera-modal" style="display: none;" class="fixed inset-0 bg-black/90 z-50 flex flex-col items-center justify-center p-4 no-print">
-    <div class="max-w-sm w-full bg-black text-white rounded-xl overflow-hidden shadow-2xl border border-gray-800 space-y-3 p-4">
+  <div id="camera-modal" style="display: none;" class="fixed inset-0 bg-slate-900/90 z-50 flex flex-col items-center justify-center p-4 no-print">
+    <div class="max-w-sm w-full bg-white rounded-2xl overflow-hidden shadow-2xl space-y-3 p-4">
       <div class="flex justify-between items-center">
-        <span class="text-xs font-bold text-gray-300">กล้องสแกน QR Code</span>
-        <button type="button" onclick="stopScanner()" class="text-gray-400 hover:text-white font-bold">&times;</button>
+        <span class="text-xs font-bold text-slate-800">สแกนคิวอาร์โค้ด</span>
+        <button type="button" onclick="stopScanner()" class="text-slate-400 hover:text-slate-800 font-bold">&times;</button>
       </div>
-      <div id="scanner-view" class="w-full aspect-square bg-gray-900 rounded-lg overflow-hidden border border-gray-800"></div>
-      <button type="button" onclick="stopScanner()" class="w-full py-2 bg-gray-800 text-white rounded-lg text-xs font-bold">ปิดกล้อง</button>
+      <div id="scanner-view" class="w-full aspect-square bg-slate-100 rounded-xl overflow-hidden"></div>
+      <button type="button" onclick="stopScanner()" class="w-full py-2.5 bg-slate-100 text-slate-700 rounded-xl text-xs font-bold">ปิดกล้อง</button>
+    </div>
+  </div>
+
+  <!-- 📱 Bottom Navigation มือถือ 5 ปุ่มมาตรฐาน z-50 -->
+  <div id="bottom-nav" class="fixed bottom-0 w-full bg-white border-t border-slate-200 pb-safe z-50 md:hidden shadow-lg no-print">
+    <div class="flex justify-around items-center pt-2.5 pb-1 px-1">
+      <div onclick="window.location.href='index.html'" class="flex flex-col items-center justify-center w-[20%] text-slate-400 hover:text-emerald-700 cursor-pointer">
+        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg>
+        <span class="text-[10px] font-medium">หน้าแรก</span>
+      </div>
+      <div onclick="window.location.href='planner.html'" class="flex flex-col items-center justify-center w-[20%] text-slate-400 hover:text-emerald-700 cursor-pointer">
+        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>
+        <span class="text-[10px] font-medium">วางแผน</span>
+      </div>
+      <div onclick="window.location.href='packing.html'" class="flex flex-col items-center justify-center w-[20%] text-emerald-700 cursor-pointer">
+        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" /></svg>
+        <span class="text-[10px] font-bold">บรรจุ</span>
+      </div>
+      <div onclick="window.location.href='stock.html'" class="flex flex-col items-center justify-center w-[20%] text-slate-400 hover:text-emerald-700 cursor-pointer">
+        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg>
+        <span class="text-[10px] font-medium">สต๊อก</span>
+      </div>
+      <div onclick="window.location.href='report.html'" class="flex flex-col items-center justify-center w-[20%] text-slate-400 hover:text-emerald-700 cursor-pointer">
+        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
+        <span class="text-[10px] font-medium">รายงาน</span>
+      </div>
     </div>
   </div>
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxQywqP4da0BYdt_dHQtQl-kYlvGxmdJWNA59oqnZ_AM7SRyEESbMd73UD3Xx6VffQ/exec";
-    let allInventoryData = [];
-    let roastedInventoryList = [];
+    
+    let allInventory = [];
+    let roastedList = [];
     let remnantList = [];
-    let selectedRoastedItem = null;
-    let matchedRemnantItem = null;
+    let selectedRoasted = null;
+    let matchedRemnant = null;
     let isRemnantMerged = false;
-
-    let dailyPackingRecords = [];
+    let verifyCount = 0;
+    let dailyBags = 0;
+    let dailyWeight = 0;
     let html5QrScanner = null;
     let activeTargetInputId = null;
 
+    document.addEventListener('DOMContentLoaded', () => {
+      const userName = localStorage.getItem('name') || 'ฝ่ายบรรจุ';
+      document.getElementById('header-user-name').innerText = userName;
+      document.getElementById('header-user-role').innerText = localStorage.getItem('role') || 'Packer';
+      document.getElementById('header-avatar').innerText = userName.slice(0, 2).toUpperCase();
+
+      const now = new Date();
+      document.getElementById('today-date-badge').innerText = now.toISOString().split('T')[0];
+      const dd = String(now.getDate()).padStart(2, '0');
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const yy = String(now.getFullYear() + 543).slice(-2);
+      document.getElementById('pkg_pd_date').value = `${dd}/${mm}/${yy}`;
+
+      loadPackingInitialData();
+      updatePackageCodingPreview();
+    });
+
     function handleLogout() {
-      if(confirm("ต้องการออกจากระบบใช่หรือไม่?")) {
+      if (confirm("ต้องการออกจากระบบใช่หรือไม่?")) {
         localStorage.clear();
-        window.location.href='index.html';
+        window.location.href = 'index.html';
       }
     }
 
-    window.onload = function() {
-      const now = new Date();
-      document.getElementById('today-date-badge').innerText = now.toISOString().split('T')[0];
-      loadPackingInitialData();
-    };
-
     function toggleGlobalSOPGuide() {
-      const drawer = document.getElementById('sop-guide-drawer');
-      const icon = document.getElementById('sop-toggle-icon');
-      const isHidden = drawer.classList.contains('hidden');
-      drawer.classList.toggle('hidden', !isHidden);
-      icon.innerText = isHidden ? '▲' : '▼';
+      document.getElementById('sop-guide-drawer').classList.toggle('hidden');
     }
 
     async function loadPackingInitialData() {
       try {
-        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: 'get_inventory' }) });
-        const result = await res.json();
-        if(result.success && result.data) {
-          allInventoryData = result.data;
-          
-          // กรองหากาแฟคั่วสุกที่อยู่ในถังพัก (RT-REST) หรือรอแพ็ค
-          roastedInventoryList = allInventoryData.filter(i => 
-            (i.category === 'Roasted Bean' || i.item_name.includes('คั่ว') || (i.location && i.location.startsWith('RT-REST'))) &&
-            i.status === 'Active' &&
-            parseFloat(i.weight_current) > 0
-          );
+        const [resInv, resPlans] = await Promise.all([
+          fetch(API_URL, { method: "POST", body: JSON.stringify({ action: 'get_inventory' }) }).then(r => r.json()),
+          fetch(API_URL, { method: "POST", body: JSON.stringify({ action: 'get_plans' }) }).then(r => r.json())
+        ]);
 
-          // กรองหาเศษคั่วสะสมใน RT-REM
-          remnantList = allInventoryData.filter(i => 
-            i.location === 'RT-REM' && 
-            i.status === 'Active' && 
-            parseFloat(i.weight_current) > 0
-          );
+        if (resInv.success && resInv.data) {
+          allInventory = resInv.data;
+          roastedList = allInventory.filter(i => (i.category === 'Roasted Bean' || (i.location && i.location.startsWith('RT-REST'))) && i.status === 'Active' && parseFloat(i.weight_current) > 0);
+          remnantList = allInventory.filter(i => i.location === 'RT-REM' && i.status === 'Active' && parseFloat(i.weight_current) > 0);
+
+          document.getElementById('kpi-waiting-bins').innerText = `${roastedList.length} ถัง`;
+          const remTotal = remnantList.reduce((s, r) => s + (parseFloat(r.weight_current) || 0), 0);
+          document.getElementById('kpi-remnant-total').innerText = `${remTotal.toFixed(1)} kg`;
 
           renderRecentPackingTable();
         }
-      } catch(e) {}
+
+        if (resPlans.success && resPlans.data) {
+          const openPlans = resPlans.data.filter(p => p.status !== 'Fulfilled');
+          document.getElementById('pack_allocated_plan').innerHTML = '<option value="">เข้าสต๊อกกลาง RT-PACK ทั่วไป</option>' +
+            openPlans.map(p => `<option value="${p.plan_id}">${p.plan_id} | ${p.product_name}</option>`).join('');
+        }
+      } catch (e) {}
     }
 
-    // เมื่อยิงสแกน หรือกรอก WO
     function onPackingWOInputChanged() {
       const val = document.getElementById('pack_wo_input').value.trim().toUpperCase();
-      if(!val) {
-        resetDetectedBatchCard();
-        return;
-      }
+      if (!val) { resetDetectedCard(); return; }
 
-      // ค้นหาจากบาร์โค้ด หรือรหัส WO หรือ Lot
-      selectedRoastedItem = roastedInventoryList.find(r => 
-        (r.barcode_id === val || r.pallet_id === val || (r.lot_code && r.lot_code === val))
-      );
+      selectedRoasted = roastedList.find(r => r.barcode_id === val || (r.barcode_id && r.barcode_id.includes(val)) || r.lot_code === val);
+      if (selectedRoasted) {
+        document.getElementById('info-roasted-name').innerText = selectedRoasted.item_name;
+        document.getElementById('info-roasted-wo').innerText = selectedRoasted.barcode_id;
+        document.getElementById('info-roasted-loc').innerText = selectedRoasted.location || 'RT-REST-01';
+        document.getElementById('info-roasted-lot').innerText = selectedRoasted.lot_code || '-';
+        document.getElementById('info-roasted-level').innerText = selectedRoasted.roast_level || 'M';
+        document.getElementById('info-roasted-weight').innerText = `${parseFloat(selectedRoasted.weight_current).toFixed(2)} kg`;
 
-      // ถ้าค้นตรงๆ ไม่เจอ ลองหาตัวที่มี WO คล้ายกัน
-      if (!selectedRoastedItem) {
-        selectedRoastedItem = roastedInventoryList.find(r => (r.barcode_id && r.barcode_id.includes(val)));
-      }
-
-      if (selectedRoastedItem) {
-        document.getElementById('info-roasted-name').innerText = selectedRoastedItem.item_name;
-        document.getElementById('info-roasted-wo').innerText = selectedRoastedItem.barcode_id;
-        document.getElementById('info-roasted-loc').innerText = selectedRoastedItem.location || 'RT-REST-01';
-        document.getElementById('info-roasted-lot').innerText = selectedRoastedItem.lot_code || '-';
-        document.getElementById('info-roasted-level').innerText = selectedRoastedItem.roast_level || 'Medium';
-        document.getElementById('info-roasted-weight').innerText = `${parseFloat(selectedRoastedItem.weight_current).toFixed(2)} kg`;
-
-        // ตรวจสอบว่ามีเศษคั่วใน RT-REM ที่เป็น Lot เดียวกันหรือไม่
-        checkForMatchingRemnant(selectedRoastedItem);
-        calculatePackingMath();
-        document.getElementById('pack_actual_bags').focus();
+        document.getElementById('pkg_short_code').value = generateShortCode(selectedRoasted.item_name, selectedRoasted.roast_level);
+        updatePackageCodingPreview();
+        checkStrictSameLotRemnant(selectedRoasted);
+        calculateMultiSizePacking();
       } else {
-        document.getElementById('info-roasted-name').innerText = "ไม่พบกาแฟคั่วในถังพัก (ตรวจสอบรหัส WO)";
-        document.getElementById('info-roasted-wo').innerText = val;
-        document.getElementById('info-roasted-loc').innerText = "-";
-        document.getElementById('info-roasted-lot').innerText = "-";
-        document.getElementById('info-roasted-level').innerText = "-";
-        document.getElementById('info-roasted-weight').innerText = "0.00 kg";
-        document.getElementById('remnant-alert-box').classList.add('hidden');
+        resetDetectedCard(val);
       }
     }
 
-    function resetDetectedBatchCard() {
-      selectedRoastedItem = null;
-      matchedRemnantItem = null;
+    function resetDetectedCard(customWo) {
+      selectedRoasted = null;
+      matchedRemnant = null;
       isRemnantMerged = false;
-      document.getElementById('info-roasted-name').innerText = "กรุณาสแกน QR Code ใบนำงาน";
-      document.getElementById('info-roasted-wo').innerText = "-";
+      document.getElementById('info-roasted-name').innerText = customWo ? "ไม่พบถังพักสำหรับใบงานนี้" : "กรุณาสแกนใบนำงานคั่ว";
+      document.getElementById('info-roasted-wo').innerText = customWo || "-";
       document.getElementById('info-roasted-loc').innerText = "-";
       document.getElementById('info-roasted-lot').innerText = "-";
       document.getElementById('info-roasted-level').innerText = "-";
       document.getElementById('info-roasted-weight').innerText = "0.00 kg";
       document.getElementById('remnant-alert-box').classList.add('hidden');
+      updatePackageCodingPreview();
     }
 
-    function checkForMatchingRemnant(item) {
-      matchedRemnantItem = remnantList.find(rem => 
-        rem.lot_code === item.lot_code || 
-        (rem.item_name && item.item_name && rem.item_name.trim() === item.item_name.trim())
-      );
+    function generateShortCode(name, level) {
+      const upper = (name || '').toUpperCase();
+      let code = upper.split(' ')[0].slice(0, 6);
+      if (upper.includes('AD05')) code = 'AD05';
+      else if (upper.includes('PY') || upper.includes('พะเยา')) code = 'PY';
+      else if (upper.includes('ลาว')) code = 'L';
+      else if (upper.includes('ซานโตส') || upper.includes('BS')) code = 'BS';
+      return `${code}-${level || 'M'}`;
+    }
 
-      const alertBox = document.getElementById('remnant-alert-box');
-      if (matchedRemnantItem && parseFloat(matchedRemnantItem.weight_current) > 0) {
-        const remW = parseFloat(matchedRemnantItem.weight_current).toFixed(2);
-        document.getElementById('remnant-weight-label').innerText = `${remW} kg`;
-        document.getElementById('remnant-btn-weight').innerText = remW;
-        alertBox.classList.remove('hidden');
+    function checkStrictSameLotRemnant(item) {
+      matchedRemnant = remnantList.find(rem => rem.lot_code && item.lot_code && rem.lot_code === item.lot_code && rem.roast_level === item.roast_level);
+      const box = document.getElementById('remnant-alert-box');
+      if (matchedRemnant && parseFloat(matchedRemnant.weight_current) > 0) {
+        document.getElementById('remnant-weight-label').innerText = `${parseFloat(matchedRemnant.weight_current).toFixed(2)} kg`;
+        box.classList.remove('hidden');
       } else {
-        alertBox.classList.add('hidden');
+        box.classList.add('hidden');
       }
     }
 
     function mergeRemnantIntoBatch() {
-      if(!matchedRemnantItem || !selectedRoastedItem) return;
+      if (!matchedRemnant || !selectedRoasted) return;
       isRemnantMerged = true;
-      const remW = parseFloat(matchedRemnantItem.weight_current) || 0;
-      const curW = parseFloat(selectedRoastedItem.weight_current) || 0;
-      const totalW = curW + remW;
-
-      document.getElementById('info-roasted-weight').innerText = `${totalW.toFixed(2)} kg (+เศษ ${remW.toFixed(2)} kg)`;
-      document.getElementById('btn-merge-remnant').innerText = "รวมเข้าแบทช์แล้ว";
+      const tot = (parseFloat(selectedRoasted.weight_current) || 0) + (parseFloat(matchedRemnant.weight_current) || 0);
+      document.getElementById('info-roasted-weight').innerText = `${tot.toFixed(2)} kg`;
+      document.getElementById('btn-merge-remnant').innerText = "รวมแล้ว";
       document.getElementById('btn-merge-remnant').disabled = true;
-      document.getElementById('btn-merge-remnant').className = "bg-gray-400 text-white px-3 py-1.5 rounded-lg font-bold text-xs cursor-default";
-
-      calculatePackingMath();
-      alert(`ดึงเศษคั่ว [${remW.toFixed(2)} kg] จาก RT-REM มารวมในแบทช์นี้เรียบร้อย!`);
+      calculateMultiSizePacking();
     }
 
-    function calculatePackingMath() {
-      if(!selectedRoastedItem) return;
-      const baseW = parseFloat(selectedRoastedItem.weight_current) || 0;
-      const remW = isRemnantMerged && matchedRemnantItem ? (parseFloat(matchedRemnantItem.weight_current) || 0) : 0;
-      const totalAvailableWeight = baseW + remW;
+    function calculateMultiSizePacking() {
+      const q250 = parseInt(document.getElementById('qty_250').value) || 0;
+      const q500 = parseInt(document.getElementById('qty_500').value) || 0;
+      const q1000 = parseInt(document.getElementById('qty_1000').value) || 0;
 
-      const sizeVal = parseFloat(document.getElementById('pack_size_select').value) || 0.25;
-      const actualBags = parseInt(document.getElementById('pack_actual_bags').value) || 0;
-      
-      const expectedBags = sizeVal > 0 ? Math.floor(totalAvailableWeight / sizeVal) : 0;
-      document.getElementById('math-expected-bags').innerText = `${expectedBags} ถุง`;
+      const w250 = q250 * 0.25;
+      const w500 = q500 * 0.50;
+      const w1000 = q1000 * 1.00;
+      const totalBags = q250 + q500 + q1000;
+      const totalPackedW = w250 + w500 + w1000;
 
-      if (actualBags > 0) {
-        const diff = actualBags - expectedBags;
-        document.getElementById('math-diff-bags').innerText = `${diff > 0 ? '+' : ''}${diff} ถุง`;
-        
-        // แนะนำค่าน้ำหนักบรรจุรวมอัตโนมัติถ้ายังไม่กรอก
-        if (!document.getElementById('pack_total_weight').value) {
-          document.getElementById('pack_total_weight').value = (actualBags * sizeVal).toFixed(2);
-        }
+      document.getElementById('w_250_label').innerText = `${w250.toFixed(2)} kg`;
+      document.getElementById('w_500_label').innerText = `${w500.toFixed(2)} kg`;
+      document.getElementById('w_1000_label').innerText = `${w1000.toFixed(2)} kg`;
+      document.getElementById('total-bags-label').innerText = `${totalBags} ถุง`;
+      document.getElementById('total-packed-w-label').innerText = `${totalPackedW.toFixed(2)} kg`;
+
+      const avail = selectedRoasted ? ((parseFloat(selectedRoasted.weight_current) || 0) + (isRemnantMerged && matchedRemnant ? parseFloat(matchedRemnant.weight_current) || 0 : 0)) : 0;
+      const remain = Math.max(0, avail - totalPackedW);
+      document.getElementById('total-remain-w-label').innerText = `${remain.toFixed(2)} kg`;
+      document.getElementById('pack_tail_weight').value = remain.toFixed(2);
+    }
+
+    function updatePackageCodingPreview() {
+      const wo = document.getElementById('pack_wo_input').value.trim().toUpperCase() || "WO-R...";
+      const code = document.getElementById('pkg_short_code').value.trim().toUpperCase() || "AD05-M";
+      const pd = document.getElementById('pkg_pd_date').value.trim() || "-";
+      document.getElementById('pkg-preview-qr').innerText = wo;
+      document.getElementById('pkg-preview-text').innerText = `${code} | PD:${pd}`;
+    }
+
+    function copyPackageCoding() {
+      const txt = `คิวอาร์โค้ด: ${document.getElementById('pkg-preview-qr').innerText}\nข้อความใต้โค้ด: ${document.getElementById('pkg-preview-text').innerText}`;
+      navigator.clipboard.writeText(txt).then(() => alert("คัดลอกข้อมูลพิมพ์บนบรรจุภัณฑ์เรียบร้อยแล้ว"));
+    }
+
+    function onVerifyBagQRScanned() {
+      const scanned = document.getElementById('verify_bag_qr_input').value.trim().toUpperCase();
+      if (!scanned) return;
+      const activeWO = document.getElementById('pack_wo_input').value.trim().toUpperCase();
+      const banner = document.getElementById('verify-status-banner');
+      banner.classList.remove('hidden');
+
+      if (!activeWO || scanned === activeWO || activeWO.includes(scanned)) {
+        verifyCount++;
+        document.getElementById('verify-scan-count').innerText = verifyCount;
+        banner.className = "p-2.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 text-xs font-bold";
+        banner.innerText = `ผ่าน: คิวอาร์โค้ดบนซองตรงกับใบงาน ${activeWO || scanned}`;
       } else {
-        document.getElementById('math-diff-bags').innerText = `0 ถุง`;
+        banner.className = "p-2.5 rounded-xl border border-rose-300 bg-rose-50 text-rose-700 text-xs font-bold";
+        banner.innerText = `คำเตือน: รหัสบนซอง ${scanned} ไม่ตรงกับใบงาน ${activeWO}`;
+        alert(`คำเตือน: รหัสคิวอาร์โค้ดบนซองไม่ตรงกับใบงานที่กำลังบรรจุ`);
       }
-
-      const totalPackedW = parseFloat(document.getElementById('pack_total_weight').value) || (actualBags * sizeVal);
-      const remainW = totalAvailableWeight - totalPackedW;
-      document.getElementById('math-remain-weight').innerText = `${(remainW > 0 ? remainW : 0).toFixed(2)} kg`;
-
-      if (remainW > 0) {
-        document.getElementById('pack_tail_weight').value = remainW.toFixed(2);
-      }
+      document.getElementById('verify_bag_qr_input').value = '';
     }
 
     async function submitPackingProcess() {
+      if (!selectedRoasted) return alert("กรุณาสแกนใบนำงานคั่วก่อน");
       const woNum = document.getElementById('pack_wo_input').value.trim().toUpperCase();
-      const actualBags = parseInt(document.getElementById('pack_actual_bags').value) || 0;
-      const packedWeight = parseFloat(document.getElementById('pack_total_weight').value) || 0;
-      const boxCount = parseInt(document.getElementById('pack_box_count').value) || 1;
-      const destShelf = document.getElementById('pack_dest_shelf').value.trim().toUpperCase();
-      const tailWeight = parseFloat(document.getElementById('pack_tail_weight').value) || 0;
+      const q250 = parseInt(document.getElementById('qty_250').value) || 0;
+      const q500 = parseInt(document.getElementById('qty_500').value) || 0;
+      const q1000 = parseInt(document.getElementById('qty_1000').value) || 0;
+      const tailW = parseFloat(document.getElementById('pack_tail_weight').value) || 0;
       const tailAction = document.getElementById('pack_tail_action').value;
-      const bagSize = document.getElementById('pack_size_select').value;
+      const shelf = document.getElementById('pack_dest_shelf').value.trim().toUpperCase();
+      const allocatedPlan = document.getElementById('pack_allocated_plan').value;
 
-      if(!selectedRoastedItem) return alert("กรุณาสแกนใบนำงานคั่วที่ถูกต้องก่อน");
-      if(actualBags <= 0 || packedWeight <= 0) return alert("กรุณาระบุจำนวนถุงจริงและน้ำหนักบรรจุรวม");
-      if(!destShelf) return alert("กรุณาระบุชั้นวางสินค้าสำเร็จรูป (เช่น RT-PACK-01)");
+      const splits = [];
+      if (q250 > 0) splits.push({ size: 0.25, label: '250G', count: q250, weight: q250 * 0.25 });
+      if (q500 > 0) splits.push({ size: 0.50, label: '500G', count: q500, weight: q500 * 0.50 });
+      if (q1000 > 0) splits.push({ size: 1.00, label: '1KG', count: q1000, weight: q1000 * 1.00 });
 
-      const confirmMsg = `ยืนยันการบรรจุสินค้า [${selectedRoastedItem.item_name}]?\n\n` +
-        `- เลขใบงาน: ${woNum}\n` +
-        `- รหัส Lot: ${selectedRoastedItem.lot_code || '-'}\n` +
-        `- บรรจุจริง: ${actualBags} ถุง (${packedWeight} kg) ➔ ใส่ ${boxCount} กล่อง\n` +
-        `- พิกัดชั้นวาง: [${destShelf}]\n` +
-        (isRemnantMerged ? `- รวมเศษเก่าจาก RT-REM: ${matchedRemnantItem.weight_current} kg\n` : '') +
-        (tailWeight > 0 ? `- เศษเหลือก้นถังรอบนี้: ${tailWeight} kg ➔ [${tailAction}]\n` : '') +
-        `\n*ถังพัก ${selectedRoastedItem.location} จะถูกเคลียร์เป็น 0 kg เพื่อหมุนเวียนกลับเตาคั่ว*`;
-
-      if(!confirm(confirmMsg)) return;
+      if (splits.length === 0 && tailW <= 0) return alert("กรุณาระบุจำนวนถุงหรือน้ำหนักเศษ");
 
       const btn = document.getElementById('btn-submit-pack');
-      btn.innerText = "กำลังตัดสต๊อกและย้ายเข้าชั้นวาง...";
+      btn.innerText = "กำลังบันทึก...";
       btn.disabled = true;
 
-      const payload = {
-        action: 'process_packing_advanced',
-        wo_number: woNum,
-        barcode_id: selectedRoastedItem.barcode_id || selectedRoastedItem.pallet_id,
-        item_name: selectedRoastedItem.item_name,
-        lot_code: selectedRoastedItem.lot_code || '-',
-        roast_level: selectedRoastedItem.roast_level || 'Medium',
-        origin_bin: selectedRoastedItem.location,
-        is_remnant_merged: isRemnantMerged,
-        merged_remnant_id: isRemnantMerged && matchedRemnantItem ? matchedRemnantItem.barcode_id : '',
-        merged_remnant_weight: isRemnantMerged && matchedRemnantItem ? matchedRemnantItem.weight_current : 0,
-        bag_size: bagSize,
-        bag_count: actualBags,
-        packed_weight: packedWeight,
-        box_count: boxCount,
-        destination_shelf: destShelf,
-        tail_weight: tailWeight,
-        tail_action: tailAction,
-        operator: localStorage.getItem('name') || "Packer"
-      };
-
       try {
-        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
-        const result = await res.json();
-        alert(result.message);
+        for (let idx = 0; idx < splits.length; idx++) {
+          const sp = splits[idx];
+          const isLast = idx === splits.length - 1;
+          const payload = {
+            action: 'process_packing_advanced',
+            wo_number: splits.length > 1 ? `${woNum}-${sp.label}` : woNum,
+            allocated_plan_id: allocatedPlan,
+            barcode_id: selectedRoasted.barcode_id,
+            item_name: `${selectedRoasted.item_name} ${sp.label}`,
+            lot_code: selectedRoasted.lot_code || '-',
+            roast_level: selectedRoasted.roast_level || 'M',
+            origin_bin: selectedRoasted.location,
+            is_remnant_merged: idx === 0 && isRemnantMerged,
+            merged_remnant_id: idx === 0 && isRemnantMerged && matchedRemnant ? matchedRemnant.barcode_id : '',
+            bag_size: sp.size,
+            bag_count: sp.count,
+            packed_weight: sp.weight,
+            box_count: parseInt(document.getElementById('pack_box_count').value) || 1,
+            destination_shelf: shelf,
+            tail_weight: isLast ? tailW : 0,
+            tail_action: isLast ? tailAction : '',
+            operator: localStorage.getItem('name') || 'Packer'
+          };
+          await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
+          dailyBags += sp.count;
+          dailyWeight += sp.weight;
+        }
 
-        // เปิด Modal พิมพ์ป้ายกล่องลัง A4 ทันที
-        openCartonPrintModalDirect(woNum, selectedRoastedItem.item_name, selectedRoastedItem.lot_code, selectedRoastedItem.roast_level, bagSize, actualBags, packedWeight, destShelf);
+        document.getElementById('kpi-pack-bags').innerText = `${dailyBags} ถุง`;
+        document.getElementById('kpi-pack-weight').innerText = `${dailyWeight.toFixed(1)} kg`;
 
-        dailyPackingRecords.push({ bags: actualBags, weight: packedWeight, boxes: boxCount });
-        updateDailyPackingKPI();
-
-        // ล้างฟอร์ม
-        document.getElementById('pack_wo_input').value = '';
-        document.getElementById('pack_actual_bags').value = '';
-        document.getElementById('pack_total_weight').value = '';
-        document.getElementById('pack_tail_weight').value = '0.00';
-        resetDetectedBatchCard();
-
+        alert("บันทึกบรรจุสินค้าขึ้นชั้นวาง RT-PACK และเคลียร์ถังพักเรียบร้อยแล้ว");
+        ['pack_wo_input', 'qty_250', 'qty_500', 'qty_1000'].forEach(id => document.getElementById(id).value = id.startsWith('qty') ? '0' : '');
+        resetDetectedCard();
         loadPackingInitialData();
-      } catch(e) {
-        alert("เชื่อมต่อไม่สำเร็จ");
+      } catch (e) {
+        alert("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้");
       } finally {
-        btn.innerText = "บันทึกจบงานบรรจุ & ย้ายขึ้นชั้นวาง RT-PACK (Done)";
+        btn.innerText = "บันทึกจบงานบรรจุและขึ้นชั้นวาง";
         btn.disabled = false;
       }
     }
 
-    function updateDailyPackingKPI() {
-      const batches = dailyPackingRecords.length;
-      const totalBags = dailyPackingRecords.reduce((s, r) => s + r.bags, 0);
-      const totalWeight = dailyPackingRecords.reduce((s, r) => s + r.weight, 0);
-      const totalBoxes = dailyPackingRecords.reduce((s, r) => s + r.boxes, 0);
-
-      document.getElementById('kpi-pack-batches').innerText = `${batches} แบทช์`;
-      document.getElementById('kpi-pack-bags').innerText = `${totalBags} ถุง`;
-      document.getElementById('kpi-pack-weight').innerText = `${totalWeight.toFixed(1)} kg`;
-      document.getElementById('kpi-pack-boxes').innerText = `${totalBoxes} ลัง`;
-    }
-
     function renderRecentPackingTable() {
-      const tbody = document.getElementById('packing-history-tbody');
-      const packedGoods = allInventoryData.filter(i => 
-        i.location && i.location.startsWith('RT-PACK') && 
-        i.status === 'Active' && 
-        parseFloat(i.weight_current) > 0
-      );
+      const box = document.getElementById('recent-packed-list');
+      const q = document.getElementById('pack_search_input').value.trim().toLowerCase();
+      let list = allInventory.filter(i => i.location && i.location.startsWith('RT-PACK') && i.status === 'Active' && parseFloat(i.weight_current) > 0);
+      if (q) list = list.filter(i => (i.item_name && i.item_name.toLowerCase().includes(q)) || (i.lot_code && i.lot_code.toLowerCase().includes(q)));
 
-      if(packedGoods.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-gray-400">ยังไม่มีสินค้าสำเร็จรูปบนชั้นวาง RT-PACK</td></tr>`;
+      document.getElementById('rt-pack-count').innerText = `${list.length} รายการ`;
+      if (list.length === 0) {
+        box.innerHTML = `<div class="py-4 text-center text-slate-400">ยังไม่มีสินค้าบนชั้นวาง RT-PACK</div>`;
         return;
       }
 
-      tbody.innerHTML = packedGoods.map(g => `
-        <tr class="hover:bg-gray-50 transition">
-          <td class="py-2.5 px-3 font-mono font-bold text-black">${g.barcode_id || '-'}</td>
-          <td class="py-2.5 px-3 font-bold text-black">${g.item_name}</td>
-          <td class="py-2.5 px-3 text-center font-mono font-bold text-black">${g.lot_code || '-'}</td>
-          <td class="py-2.5 px-3 text-center font-mono font-black text-black bg-gray-50">${g.location}</td>
-          <td class="py-2.5 px-3 text-right font-medium text-gray-600">${g.unit || '250g'}</td>
-          <td class="py-2.5 px-3 text-right font-black text-black">${g.sacks || 0} ถุง</td>
-          <td class="py-2.5 px-3 text-right font-black text-black">${parseFloat(g.weight_current).toFixed(2)} kg</td>
-          <td class="py-2.5 px-3 text-center">
-            <button type="button" onclick="openCartonPrintModalDirect('${g.barcode_id}', '${g.item_name}', '${g.lot_code}', 'Medium', '${g.unit}', ${g.sacks}, ${g.weight_current}, '${g.location}')" class="px-2.5 py-1 bg-white hover:bg-gray-100 text-black border border-gray-300 rounded text-xs font-bold transition cursor-pointer">
-              🖨️ ป้ายลัง
-            </button>
-          </td>
-        </tr>
+      box.innerHTML = list.map(g => `
+        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 flex justify-between items-center">
+          <div>
+            <span class="font-mono font-bold text-[10px] text-emerald-700 block">${g.barcode_id}</span>
+            <b class="text-slate-900">${g.item_name}</b>
+            <span class="text-[10px] text-slate-400 block">ชั้น ${g.location} | Lot ${g.lot_code || '-'}</span>
+          </div>
+          <div class="text-right">
+            <b class="text-sm font-black text-slate-900 block">${g.sacks || 0} ถุง</b>
+            <button type="button" onclick="openCartonPrintModalDirect('${g.barcode_id}', '${g.item_name}', '${g.lot_code}', '${g.roast_level}', '${g.unit}', ${g.sacks}, ${g.weight_current}, '${g.location}')" class="text-[10px] font-bold text-emerald-700 hover:underline cursor-pointer">พิมพ์ป้ายลัง</button>
+          </div>
+        </div>
       `).join('');
     }
 
-    // 🖨️ MODAL พิมพ์ป้ายแปะหน้ากล่องลัง A4 Master Carton Label
     function openCartonPrintModal() {
-      const woNum = document.getElementById('pack_wo_input').value.trim() || 'WO-DEMO';
-      const name = selectedRoastedItem ? selectedRoastedItem.item_name : 'กาแฟคั่วบดพร้อมส่ง';
-      const lot = selectedRoastedItem ? selectedRoastedItem.lot_code : 'LOT-01';
-      const level = selectedRoastedItem ? (selectedRoastedItem.roast_level || 'Medium') : 'Medium';
-      const size = document.getElementById('pack_size_select').value;
-      const bags = document.getElementById('pack_actual_bags').value || 0;
-      const weight = document.getElementById('pack_total_weight').value || 0;
+      const wo = document.getElementById('pack_wo_input').value.trim() || 'WO-R01';
+      const name = selectedRoasted ? selectedRoasted.item_name : 'กาแฟคั่วพร้อมส่ง';
+      const lot = selectedRoasted ? selectedRoasted.lot_code : '-';
+      const level = selectedRoasted ? selectedRoasted.roast_level : 'M';
+      const bags = document.getElementById('total-bags-label').innerText;
+      const w = document.getElementById('total-packed-w-label').innerText;
       const shelf = document.getElementById('pack_dest_shelf').value || 'RT-PACK-01';
-
-      openCartonPrintModalDirect(woNum, name, lot, level, size, bags, weight, shelf);
+      openCartonPrintModalDirect(wo, name, lot, level, 'หลายขนาด', parseInt(bags) || 0, parseFloat(w) || 0, shelf);
     }
 
     function openCartonPrintModalDirect(wo, name, lot, level, size, bags, weight, shelf) {
       document.getElementById('prt-carton-wo').innerText = wo;
       document.getElementById('prt-carton-name').innerText = name;
       document.getElementById('prt-carton-lot').innerText = lot || '-';
-      document.getElementById('prt-carton-level').innerText = level || 'Medium';
-      document.getElementById('prt-carton-size').innerText = `${parseFloat(size) * 1000 || 250} กรัม`;
+      document.getElementById('prt-carton-level').innerText = level || 'M';
+      document.getElementById('prt-carton-size').innerText = size || '250g';
       document.getElementById('prt-carton-bags').innerText = `${bags} ถุง`;
       document.getElementById('prt-carton-weight').innerText = `${parseFloat(weight).toFixed(1)} kg`;
       document.getElementById('prt-carton-shelf').innerText = shelf;
-
-      const now = new Date();
-      const dd = String(now.getDate()).padStart(2, '0');
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const yyyy = now.getFullYear();
-      document.getElementById('prt-carton-date').innerText = `${dd}/${mm}/${yyyy + 543}`;
-
-      const qrContainer = document.getElementById('print-carton-qr');
-      qrContainer.innerHTML = '';
-      new QRCode(qrContainer, { text: wo, width: 85, height: 85, correctLevel: QRCode.CorrectLevel.M });
-
+      document.getElementById('prt-carton-date').innerText = new Date().toLocaleDateString('th-TH');
+      const qr = document.getElementById('print-carton-qr');
+      qr.innerHTML = '';
+      new QRCode(qr, { text: wo, width: 85, height: 85 });
       document.getElementById('carton-print-modal').style.display = 'flex';
     }
 
@@ -813,42 +844,28 @@
       document.getElementById('carton-print-modal').style.display = 'none';
     }
 
-    // 📷 CAMERA SCANNER
     function startScanner(targetInputId) {
       activeTargetInputId = targetInputId;
       document.getElementById('camera-modal').style.display = 'flex';
-
-      if (!html5QrScanner) {
-        html5QrScanner = new Html5Qrcode("scanner-view");
-      }
-
+      if (!html5QrScanner) html5QrScanner = new Html5Qrcode("scanner-view");
       html5QrScanner.start(
         { facingMode: "environment" },
         { fps: 10, qrbox: { width: 220, height: 220 } },
         (decodedText) => {
           if (activeTargetInputId) {
-            const val = decodedText.trim();
-            document.getElementById(activeTargetInputId).value = val;
-            if(activeTargetInputId === 'pack_wo_input') {
-              onPackingWOInputChanged();
-            }
+            document.getElementById(activeTargetInputId).value = decodedText.trim();
+            if (activeTargetInputId === 'pack_wo_input') onPackingWOInputChanged();
+            else if (activeTargetInputId === 'verify_bag_qr_input') onVerifyBagQRScanned();
           }
           stopScanner();
         },
-        (error) => {}
-      ).catch(err => {
-        alert("กรุณาอนุญาตสิทธิ์การเข้าถึงกล้องครับ");
-        stopScanner();
-      });
+        () => {}
+      ).catch(() => { alert("กรุณาอนุญาตสิทธิ์การเข้าถึงกล้อง"); stopScanner(); });
     }
 
     function stopScanner() {
       if (html5QrScanner && html5QrScanner.isScanning) {
-        html5QrScanner.stop().then(() => {
-          document.getElementById('camera-modal').style.display = 'none';
-        }).catch(() => {
-          document.getElementById('camera-modal').style.display = 'none';
-        });
+        html5QrScanner.stop().then(() => { document.getElementById('camera-modal').style.display = 'none'; });
       } else {
         document.getElementById('camera-modal').style.display = 'none';
       }
