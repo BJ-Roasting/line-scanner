@@ -3,1150 +3,924 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>BJ Roaster - เบิกคั่ว & ผลิต</title>
+  <title>BJ Roaster ERP - เบิกคั่วและร่อนสาร</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://unpkg.com/html5-qrcode"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     ::-webkit-scrollbar { display: none; }
-    body { -ms-overflow-style: none; scrollbar-width: none; }
+    body { -ms-overflow-style: none; scrollbar-width: none; background-color: #F8FAFC; }
     .pb-safe { padding-bottom: env(safe-area-inset-bottom, 24px); }
 
-    /* 🌟 ระบบพิมพ์ใบนำงานคั่ว A4 เปล่า 🌟 */
-    @page { size: A4 portrait; margin: 8mm; }
+    /* 🖨️ ระบบพิมพ์ใบนำงานคั่ว A4 */
+    @page { size: A4 portrait; margin: 10mm; }
     @media print {
       #app-layout, aside, #bottom-nav, .no-print, nav, button, header { display: none !important; }
       html, body { background: white !important; margin: 0 !important; padding: 0 !important; width: 100% !important; overflow: visible !important; }
-      #a4-traveler-modal { display: block !important; position: static !important; width: 100% !important; padding: 0 !important; background: transparent !important; }
-      .a4-traveler-page {
-        width: 194mm !important; height: 275mm !important; page-break-inside: avoid !important; break-inside: avoid !important;
+      #wo-print-modal { display: block !important; position: static !important; width: 100% !important; padding: 0 !important; background: transparent !important; }
+      .a4-traveler-sheet {
+        width: 190mm !important; min-height: 270mm !important; page-break-inside: avoid !important; break-inside: avoid !important;
         border: 2px solid #000 !important; margin: 0 auto !important; padding: 10mm 12mm !important; background: white !important;
         box-sizing: border-box !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important;
       }
-      .a4-traveler-page:not(:last-child) { page-break-after: always !important; break-after: page !important; }
     }
   </style>
 </head>
-<body class="bg-white text-black font-sans antialiased selection:bg-gray-200">
+<body class="text-slate-800 font-sans antialiased selection:bg-emerald-100 selection:text-emerald-900">
 
   <div id="app-layout" class="flex min-h-screen">
     
-    <!-- 💻 Sidebar Desktop (4 เมนูมาตรฐาน สะอาด คลีน) -->
-    <aside class="hidden md:flex flex-col w-64 fixed left-0 top-0 h-screen bg-white border-r border-gray-200 pt-7 pb-6 px-4 z-40 shadow-sm no-print">
-      <div class="px-2 mb-7">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 bg-black text-white font-black flex items-center justify-center rounded-lg text-sm tracking-tighter">BJ</div>
-          <div>
-            <h2 class="text-sm font-black text-black tracking-tight leading-none">BJ ROASTER</h2>
-            <span class="text-[9px] font-bold text-gray-400 uppercase tracking-widest block mt-0.5">ROASTERY & WMS</span>
+    <!-- 💻 Sidebar Desktop -->
+    <aside class="hidden md:flex flex-col w-64 fixed left-0 top-0 h-screen bg-white border-r border-slate-200 pt-5 pb-4 px-3.5 z-40 no-print">
+      <div class="px-2 mb-6 flex items-center gap-2.5">
+        <div class="w-9 h-9 bg-emerald-700 text-white rounded-xl flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" /></svg>
+        </div>
+        <div>
+          <span class="text-sm font-black text-slate-900 tracking-tight block leading-none">BJ ROASTER</span>
+          <span class="text-[10px] font-bold text-emerald-700 uppercase tracking-widest mt-0.5 block">ERP & WMS</span>
+        </div>
+      </div>
+
+      <div class="flex-1 space-y-5 overflow-y-auto pr-1">
+        <div>
+          <a href="index.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2.5 rounded-xl font-semibold text-xs transition">
+            <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" /></svg>
+            แดชบอร์ดภาพรวม
+          </a>
+        </div>
+
+        <div>
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-1.5">สายการผลิต</p>
+          <nav class="space-y-0.5">
+            <a href="planner.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>
+              วางแผนและออเดอร์
+            </a>
+            <a href="wip.html" class="flex items-center gap-3 bg-emerald-50 text-emerald-800 border-l-4 border-emerald-700 px-3 py-2.5 rounded-r-xl font-bold text-xs transition">
+              <svg class="w-4 h-4 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" /></svg>
+              เบิกคั่วและร่อนสาร
+            </a>
+            <a href="packing.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" /></svg>
+              บรรจุสินค้า
+            </a>
+            <a href="shipping.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" /></svg>
+              จัดส่งสินค้า
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-1.5">คลังสินค้าและวัตถุดิบ</p>
+          <nav class="space-y-0.5">
+            <a href="inbound.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3.75H6.912a2.25 2.25 0 00-2.15 1.588L2.35 13.177a2.25 2.25 0 00-.1.661V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18v-4.162c0-.224-.034-.447-.1-.661L19.24 5.338a2.25 2.25 0 00-2.15-1.588H15M2.25 13.5h3.86a2.25 2.25 0 012.012 1.244l.256.512a2.25 2.25 0 002.013 1.244h3.218a2.25 2.25 0 002.013-1.244l.256-.512a2.25 2.25 0 012.013-1.244h3.859M12 3v8.25m0 0l-3-3m3 3l3-3" /></svg>
+              รับสินค้าเข้า
+            </a>
+            <a href="stock.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg>
+              สต๊อกและผังแร็ค
+            </a>
+            <a href="location.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+              พิกัดจัดเก็บ
+            </a>
+            <a href="item_master.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" /></svg>
+              ฐานข้อมูลสารกาแฟ
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-1.5">รายงานและระบบ</p>
+          <nav class="space-y-0.5">
+            <a href="report.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
+              รายงานสรุปผลผลิต
+            </a>
+            <a href="simulator.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl font-semibold text-xs transition">
+              <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" /></svg>
+              โหมดฝึกซ้อมโรงคั่ว
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100">
+        <div class="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl border border-slate-200">
+          <div class="flex items-center gap-2.5">
+            <div class="w-7 h-7 bg-emerald-700 text-white rounded-lg flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z" /></svg>
+            </div>
+            <div>
+              <span class="text-[10px] font-bold text-slate-400 block leading-none">โรงงาน</span>
+              <span class="text-xs font-bold text-slate-800">BJ Roaster หลัก</span>
+            </div>
           </div>
+          <button onclick="handleLogout()" title="ออกจากระบบ" class="text-slate-400 hover:text-rose-600 cursor-pointer p-1">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" /></svg>
+          </button>
         </div>
-      </div>
-
-      <div class="flex-1 space-y-6 overflow-y-auto">
-        <div>
-          <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest px-3 mb-2">การปฏิบัติการ</p>
-          <nav class="space-y-1">
-            <a href="index.html" class="flex items-center gap-3 text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg font-bold text-xs transition">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg> หน้าแรก
-            </a>
-            <a href="planner.html" class="flex items-center gap-3 bg-black text-white px-3 py-2 rounded-lg font-bold text-xs transition shadow-sm">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.78.929l-.15.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg> ทำงาน
-            </a>
-            <a href="stock.html" class="flex items-center gap-3 text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg font-bold text-xs transition">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg> สต๊อกสินค้า
-            </a>
-            <a href="report.html" class="flex items-center gap-3 text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg font-bold text-xs transition">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg> รายงาน
-            </a>
-          </nav>
-        </div>
-
-        <div>
-          <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest px-3 mb-2">การจัดการระบบ</p>
-          <nav class="space-y-1">
-            <a href="profile.html" class="flex items-center gap-3 text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg font-bold text-xs transition">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg> โปรไฟล์
-            </a>
-          </nav>
-        </div>
-      </div>
-
-      <div class="pt-4 border-t border-gray-100">
-        <button onclick="handleLogout()" class="w-full flex items-center gap-3 text-gray-400 hover:text-black hover:bg-gray-50 px-3 py-2 rounded-lg font-bold text-xs transition cursor-pointer">
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" /></svg> ออกจากระบบ
-        </button>
       </div>
     </aside>
 
-    <main class="w-full md:ml-64 relative flex flex-col min-h-screen">
+    <main class="w-full md:ml-64 flex flex-col min-h-screen">
       
-      <!-- 🌟 แถบเมนูด้านบน สไตล์ Binance Tab Header 🌟 -->
-      <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-gray-200 no-print">
-        <div class="flex items-center gap-2 overflow-x-auto px-4 md:px-8 py-2.5 snap-x">
-          <button onclick="window.location.href='planner.html'" class="px-4 py-2 rounded-lg text-sm font-bold text-gray-400 hover:text-black hover:bg-gray-100 transition whitespace-nowrap">วางแผน</button>
-          <button class="px-4 py-2 rounded-lg text-sm font-bold bg-black text-white whitespace-nowrap shadow-sm">เบิกคั่ว</button>
-          <button onclick="window.location.href='packing.html'" class="px-4 py-2 rounded-lg text-sm font-bold text-gray-400 hover:text-black hover:bg-gray-100 transition whitespace-nowrap">บรรจุสินค้า</button>
-          <button onclick="window.location.href='shipping.html'" class="px-4 py-2 rounded-lg text-sm font-bold text-gray-400 hover:text-black hover:bg-gray-100 transition whitespace-nowrap">จัดส่ง</button>
-          <button onclick="window.location.href='item_master.html'" class="px-4 py-2 rounded-lg text-sm font-bold text-gray-400 hover:text-black hover:bg-gray-100 transition whitespace-nowrap">เพิ่มข้อมูลใหม่</button>
-          <button onclick="window.location.href='inbound.html'" class="px-4 py-2 rounded-lg text-sm font-bold text-gray-400 hover:text-black hover:bg-gray-100 transition whitespace-nowrap">รับสินค้าเข้า</button>
-        </div>
-      </div>
-
-      <!-- 👇 พื้นที่ทำงานเบิกคั่ว 👇 -->
-      <div class="p-4 md:p-8 pb-32 max-w-5xl space-y-6">
-        
-        <!-- Header & ปุ่มเปิดคู่มือ SOP ประจำหน้าจอ -->
-        <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3 border-b border-gray-100 pb-3 no-print">
-          <div>
-            <h1 class="text-xl font-black text-black tracking-tight">การเบิกคั่ว & ควบคุมการผลิต</h1>
-            <p class="text-xs text-gray-400">โรงคั่ว RT (สร้างใบงาน WO ➔ คั่วหน้าเตา & บันทึก QC ➔ เตรียมสารร่อน)</p>
+      <!-- 🌟 Top Header Bar 🌟 -->
+      <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 md:px-8 py-3 flex items-center justify-between gap-4 no-print">
+        <div class="flex items-center gap-3 flex-1 max-w-md">
+          <div class="w-8 h-8 bg-emerald-700 text-white rounded-lg flex md:hidden items-center justify-center font-black text-xs shrink-0">BJ</div>
+          <div class="relative w-full">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>
+            </div>
+            <input type="text" id="wip_search_input" oninput="renderHistoryTable()" placeholder="ค้นหาใบงานคั่ว รหัส Lot หรือชื่อสาร..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:bg-white focus:border-emerald-700 focus:outline-none transition">
           </div>
-          <!-- ปุ่มเปิดคู่มือหลัก -->
-          <button type="button" onclick="toggleGlobalSOPGuide()" class="flex items-center gap-1.5 px-3 py-1.5 bg-black hover:bg-gray-800 text-white rounded-lg text-xs font-bold transition cursor-pointer self-start sm:self-auto shadow-sm">
-            <span>คู่มือการทำงาน (SOP)</span>
-            <span id="sop-toggle-icon" class="text-[10px]">▼</span>
-          </button>
         </div>
 
-        <!-- 🌟 กล่องคู่มือการทำงาน SOP ประจำหน้าจอ (เปิด-ปิดได้ สไตล์คลีน 100%) 🌟 -->
-        <div id="sop-guide-drawer" class="hidden p-5 bg-gray-50 rounded-2xl border-2 border-black space-y-4 no-print transition-all">
-          <div class="flex justify-between items-center border-b border-gray-200 pb-2">
+        <div class="flex items-center gap-3">
+          <button onclick="toggleGlobalSOPGuide()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition cursor-pointer">
+            <svg class="w-4 h-4 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" /></svg>
+            <span>คู่มือการทำงาน</span>
+          </button>
+          <div onclick="window.location.href='profile.html'" class="flex items-center gap-2.5 pl-2 border-l border-slate-200 cursor-pointer">
+            <div class="w-8 h-8 rounded-full bg-emerald-700 text-white flex items-center justify-center font-black text-xs" id="header-avatar">BJ</div>
+            <div class="hidden sm:block text-left">
+              <span id="header-user-name" class="text-xs font-bold text-slate-900 block leading-none">ช่างคั่ว</span>
+              <span id="header-user-role" class="text-[10px] font-semibold text-slate-400 block mt-0.5">Roaster</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- 👇 พื้นที่ทำงานหลัก WIP 👇 -->
+      <div class="p-4 md:p-8 pb-32 max-w-7xl w-full space-y-6 no-print">
+
+        <!-- Title & Status Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" /></svg>
+            </div>
             <div>
-              <span class="text-[10px] font-black uppercase tracking-widest text-gray-400 block">STANDARD OPERATING PROCEDURE</span>
-              <h3 class="text-sm font-black text-black">คู่มือมาตรฐานการปฏิบัติงานเบิกคั่ว (Roastery SOP)</h3>
+              <h1 class="text-xl font-black text-slate-900 tracking-tight">สายการผลิตคั่วกาแฟและร่อนสาร</h1>
+              <p class="text-xs text-slate-500">เบิกสารอิสระหน้าเตา คุมสารเปิดค้าง ร่อนคัดแยกขยะ และบันทึกคุณภาพ</p>
             </div>
-            <button type="button" onclick="toggleGlobalSOPGuide()" class="text-gray-400 hover:text-black font-bold text-lg leading-none">&times;</button>
           </div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span> พร้อมคั่วทุกเตา
+            </span>
+            <button onclick="loadWIPInitialData()" class="px-3 py-1.5 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 cursor-pointer">รีเฟรชสต๊อก</button>
+          </div>
+        </div>
 
+        <!-- 🌟 กล่องคู่มือการทำงาน SOP 🌟 -->
+        <div id="sop-guide-drawer" class="hidden p-5 bg-white rounded-2xl border-2 border-emerald-700 shadow-sm space-y-4">
+          <div class="flex justify-between items-center border-b border-slate-100 pb-2.5">
+            <div>
+              <span class="text-[10px] font-black uppercase tracking-widest text-emerald-700 block">ROASTING & SIFTING SOP</span>
+              <h3 class="text-sm font-black text-slate-900">ขั้นตอนมาตรฐานหน้าเตาคั่วและจุดร่อนสาร</h3>
+            </div>
+            <button type="button" onclick="toggleGlobalSOPGuide()" class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none cursor-pointer">&times;</button>
+          </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-            <!-- คู่มือแท็บ 1 -->
-            <div class="p-3.5 bg-white rounded-xl border border-gray-200 space-y-1.5 flex flex-col justify-between">
-              <div>
-                <span class="font-black text-black text-xs block">1. ใบงานคั่ว & สรุปยอดกะ</span>
-                <p class="text-[11px] text-gray-500 mt-1">กำหนดรหัส WO เริ่มต้นและจำนวนใบงานที่ต้องการ ➔ กด <b>สร้างรหัส WO</b> ➔ กด <b>พิมพ์ A4</b> หนีบคลิปบอร์ดหน้าเตา</p>
-              </div>
-              <div class="pt-2 border-t border-gray-100 text-[10px] text-gray-400">
-                👉 สิ้นวันกด <b>ล้างใบงานที่ไม่ได้ใช้</b> เพื่อเคลียร์ใบงานเผื่อทิ้งอย่างปลอดภัย
-              </div>
+            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+              <span class="font-black text-slate-900 block">1. ออกใบนำงานคั่ว A4 ประจำวัน</span>
+              <p class="text-[11px] text-slate-500">สร้างเลข WO ล่วงหน้าและพิมพ์ใบ A4 หนีบคลิปบอร์ดหน้าเตาเพื่อใช้สแกนต่อเนื่องจนถึงแผนกแพ็ค</p>
             </div>
-
-            <!-- คู่มือแท็บ 2 -->
-            <div class="p-3.5 bg-white rounded-xl border border-gray-200 space-y-1.5 flex flex-col justify-between">
-              <div>
-                <span class="font-black text-black text-xs block">2. คั่วกาแฟ & ตรวจ QC หน้าเตา</span>
-                <p class="text-[11px] text-gray-500 mt-1">ยิง QR ใบ A4 ➔ ยิง QR ถังสาร (หรือพาเลท BJ) ➔ กรอกอุณหภูมิ/เวลา ➔ ชั่ง 4 น้ำหนักจริง + วัดสี Agtron ➔ <b>ยิง QR ถังพัก RT-REST</b></p>
-              </div>
-              <div class="pt-2 border-t border-gray-100 text-[10px] text-gray-400">
-                ⚠️ ถ้าเบิกเกินขนาดเตา เศษที่เหลือจะถูกนับเป็น <b>สารเปิดค้าง 1 กระสอบ</b> เข้า RT-OPEN ทันที
-              </div>
+            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+              <span class="font-black text-slate-900 block">2. เบิกสารตรงและคุมสารเปิดค้าง</span>
+              <p class="text-[11px] text-slate-500">เลือกเบิกกระสอบจากแร็ค BJI หากคั่วไม่หมดกระสอบ เศษที่เหลือระบบส่งเข้าถังเปิดค้าง RT-OPEN-01 ทันที</p>
             </div>
-
-            <!-- คู่มือแท็บ 3 -->
-            <div class="p-3.5 bg-white rounded-xl border border-gray-200 space-y-1.5 flex flex-col justify-between">
-              <div>
-                <span class="font-black text-black text-xs block">3. ร่อนสาร & ตัดเบิกบางกระสอบ</span>
-                <p class="text-[11px] text-gray-500 mt-1">ยิง QR ป้ายพาเลท BJ ➔ ระบุจำนวนกระสอบที่ยกมาร่อน ➔ ชั่งสารสะอาด + ชั่งขยะ Waste ➔ <b>ยิง QR ถังพักปลายทาง</b></p>
-              </div>
-              <div class="pt-2 border-t border-gray-100 text-[10px] text-gray-400">
-                ⚡ แร็ค BJ ถูกหักเฉพาะกระสอบที่ยกมา แร็คไม่หลุด ยังมีของอยู่จริง
-              </div>
+            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+              <span class="font-black text-slate-900 block">3. บันทึกกราฟคั่วและส่งถังพัก</span>
+              <p class="text-[11px] text-slate-500">กรอกอุณหภูมิเพื่อตรวจสอบ Roast Curve ชั่ง Defect เข้า PAL-DEF-01 และยิงกาแฟดีเข้าถัง RT-REST</p>
             </div>
           </div>
         </div>
 
-        <!-- แถบสลับ 3 แท็บหลัก -->
-        <div class="flex gap-2 overflow-x-auto border-b border-gray-200 pb-2 no-print">
-          <button type="button" id="tab-btn-hub" onclick="switchWIPTab('hub')" class="px-4 py-2 font-bold rounded-lg bg-black text-white text-xs md:text-sm whitespace-nowrap shadow-sm transition cursor-pointer">
-            1. ใบงาน & สรุปยอด
-          </button>
-          <button type="button" id="tab-btn-roast" onclick="switchWIPTab('roast')" class="px-4 py-2 font-bold rounded-lg text-gray-500 hover:text-black hover:bg-gray-100 text-xs md:text-sm whitespace-nowrap transition cursor-pointer">
-            2. คั่วกาแฟ
-          </button>
-          <button type="button" id="tab-btn-sift" onclick="switchWIPTab('sift')" class="px-4 py-2 font-bold rounded-lg text-gray-500 hover:text-black hover:bg-gray-100 text-xs md:text-sm whitespace-nowrap transition cursor-pointer">
-            3. เตรียมสาร
-          </button>
-        </div>
-
-        <!-- ========================================================================= -->
-        <!-- 📋 แท็บที่ 1: ใบงาน & สรุปยอด (Blank Roast WO Hub + Shift KPI) 📋 -->
-        <!-- ========================================================================= -->
-        <div id="zone-hub" class="space-y-6 no-print">
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- KPI คั่วกาแฟ -->
-            <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 space-y-2">
-              <div class="flex justify-between items-center border-b border-gray-200 pb-1.5">
-                <span class="text-xs font-black text-black">สรุปยอดการคั่วประจำวัน</span>
-                <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">ROASTING KPI</span>
-              </div>
-              <div class="grid grid-cols-2 gap-2 text-center text-xs">
-                <div class="p-2 bg-white rounded-lg border border-gray-200">
-                  <span class="text-gray-400 block text-[10px]">แบทช์ที่คั่ววันนี้</span>
-                  <b id="kpi-roast-batches" class="text-sm font-black text-black">0 แบทช์</b>
-                </div>
-                <div class="p-2 bg-white rounded-lg border border-gray-200">
-                  <span class="text-gray-400 block text-[10px]">สารดิบเข้าเตารวม</span>
-                  <b id="kpi-roast-green-weight" class="text-sm font-black text-black">0.0 kg</b>
-                </div>
-                <div class="p-2 bg-white rounded-lg border border-gray-200">
-                  <span class="text-gray-400 block text-[10px]">กาแฟคั่วสุกรวม</span>
-                  <b id="kpi-roast-post-weight" class="text-sm font-black text-black">0.0 kg</b>
-                </div>
-                <div class="p-2 bg-white rounded-lg border border-gray-200">
-                  <span class="text-gray-400 block text-[10px]">Roast Loss เฉลี่ย</span>
-                  <b id="kpi-roast-loss-avg" class="text-sm font-black text-black">0.00%</b>
-                </div>
-              </div>
+        <!-- 🌟 4 การ์ด KPI สถานะสายคั่ว (แบบ Line Details) 🌟 -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" /></svg>
             </div>
-
-            <!-- KPI เตรียมสาร -->
-            <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 space-y-2">
-              <div class="flex justify-between items-center border-b border-gray-200 pb-1.5">
-                <span class="text-xs font-black text-black">สรุปยอดเตรียมสารประจำวัน</span>
-                <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">SIFTING KPI</span>
-              </div>
-              <div class="grid grid-cols-2 gap-2 text-center text-xs">
-                <div class="p-2 bg-white rounded-lg border border-gray-200">
-                  <span class="text-gray-400 block text-[10px]">รอบการร่อนวันนี้</span>
-                  <b id="kpi-sift-count" class="text-sm font-black text-black">0 รอบ</b>
-                </div>
-                <div class="p-2 bg-white rounded-lg border border-gray-200">
-                  <span class="text-gray-400 block text-[10px]">สารดิบต้นทางรวม</span>
-                  <b id="kpi-sift-raw-weight" class="text-sm font-black text-black">0.0 kg</b>
-                </div>
-                <div class="p-2 bg-white rounded-lg border border-gray-200">
-                  <span class="text-gray-400 block text-[10px]">สารสะอาดที่ได้รวม</span>
-                  <b id="kpi-sift-clean-weight" class="text-sm font-black text-black">0.0 kg</b>
-                </div>
-                <div class="p-2 bg-white rounded-lg border border-gray-200">
-                  <span class="text-gray-400 block text-[10px]">สิ่งเจือปนคัดทิ้งรวม</span>
-                  <b id="kpi-sift-waste-weight" class="text-sm font-black text-black">0.0 kg</b>
-                </div>
-              </div>
+            <div>
+              <span class="text-[11px] font-bold text-slate-500 block">แบทช์คั่ววันนี้</span>
+              <b id="kpi-roast-batches" class="text-lg font-black text-slate-900">0 แบทช์</b>
             </div>
           </div>
 
-          <!-- การ์ดสร้างใบงานคั่วเปล่าประจำวัน -->
-          <div class="bg-white p-6 rounded-xl border-2 border-black shadow-sm space-y-4">
-            <div class="flex justify-between items-center border-b border-gray-100 pb-2">
-              <div>
-                <h2 class="text-sm font-black text-black">สร้างใบงานคั่วเปล่าประจำวัน (Blank Roast WO Hub)</h2>
-                <p class="text-[11px] text-gray-400">กำหนดรหัส WO เริ่มต้นและจำนวนที่ต้องการออกเลข พร้อมสั่งพิมพ์ A4</p>
-              </div>
-              <span class="text-xs font-mono font-bold bg-gray-100 text-black px-2.5 py-1 rounded" id="today-date-badge">2026-09-17</span>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75z" /></svg>
             </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 items-end pt-1">
-              <div class="sm:col-span-2">
-                <label class="block text-xs font-bold text-gray-700 mb-1">รหัส WO เริ่มต้น (แก้ไขได้) *</label>
-                <input type="text" id="start_wo_input" oninput="updateWOPreviewBadges()" value="WO-R260917-01" class="w-full px-3 py-2 border-2 border-black rounded-lg font-mono font-black text-black text-sm uppercase focus:outline-none">
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-gray-700 mb-1">จำนวน (ใบ) *</label>
-                <input type="number" id="batch_wo_count_input" oninput="updateWOPreviewBadges()" value="5" min="1" max="50" class="w-full px-3 py-2 border-2 border-black rounded-lg font-black text-black text-center text-sm focus:outline-none">
-              </div>
-
-              <div>
-                <button type="button" onclick="createBlankWOsAction()" class="w-full bg-black hover:bg-gray-800 text-white font-bold py-2.5 px-2 rounded-lg text-xs transition active:scale-95 cursor-pointer">
-                  1. สร้างรหัส WO
-                </button>
-              </div>
-
-              <div>
-                <button type="button" onclick="openA4PrintForActiveWOs()" class="w-full bg-white hover:bg-gray-100 text-black border-2 border-black font-bold py-2.5 px-2 rounded-lg text-xs transition active:scale-95 cursor-pointer">
-                  2. พิมพ์ A4
-                </button>
-              </div>
+            <div>
+              <span class="text-[11px] font-bold text-slate-500 block">กาแฟดีสุกสะสม</span>
+              <b id="kpi-good-roasted" class="text-lg font-black text-slate-900">0.0 kg</b>
             </div>
-
-            <div class="pt-2 border-t border-gray-100 flex flex-col sm:flex-row justify-between sm:items-center gap-2 text-xs">
-              <div>
-                <span class="text-[10px] font-bold text-gray-500 uppercase">ช่วงรหัสที่จะออก:</span>
-                <b class="text-xs font-mono font-black text-black ml-1.5" id="wo-range-label">WO-R260917-01 ➔ WO-R260917-05</b>
-              </div>
-              <button type="button" onclick="clearAllUnusedWOs()" class="text-gray-400 hover:text-black font-bold text-xs underline cursor-pointer self-end sm:self-auto">
-                ล้างใบงานที่ไม่ได้ใช้ทั้งหมด
-              </button>
-            </div>
-
-            <div id="generated-wo-badges" class="flex flex-wrap gap-2 pt-0.5"></div>
           </div>
 
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5" /></svg>
+            </div>
+            <div>
+              <span class="text-[11px] font-bold text-slate-500 block">สารเปิดค้าง RT-OPEN</span>
+              <b id="kpi-open-sacks" class="text-lg font-black text-slate-900">0.0 kg</b>
+            </div>
+          </div>
+
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" /></svg>
+            </div>
+            <div>
+              <span class="text-[11px] font-bold text-slate-500 block">เมล็ดเสีย PAL-DEF</span>
+              <b id="kpi-defect-accum" class="text-lg font-black text-slate-900">0.0 kg</b>
+            </div>
+          </div>
+        </div>
+
+        <!-- 🌟 แถบแท็บสลับ 3 ฟังก์ชันหลัก 🌟 -->
+        <div class="flex gap-2 overflow-x-auto pb-1">
+          <button type="button" onclick="switchWIPTab('roast')" id="wip-tab-roast" class="px-4 py-2 rounded-full text-xs font-bold bg-emerald-700 text-white shadow-sm cursor-pointer whitespace-nowrap">บันทึกคั่วและคุณภาพ</button>
+          <button type="button" onclick="switchWIPTab('wo')" id="wip-tab-wo" class="px-4 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 cursor-pointer whitespace-nowrap">ออกใบนำงานคั่ว A4</button>
+          <button type="button" onclick="switchWIPTab('sift')" id="wip-tab-sift" class="px-4 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 cursor-pointer whitespace-nowrap">เตรียมสารและร่อนสาร</button>
         </div>
 
         <!-- ========================================================================= -->
-        <!-- 🔥 แท็บที่ 2: คั่วกาแฟหน้าเตา (Roasting Execution) 🔥 -->
+        <!-- 🔥 แท็บ 1: บันทึกคั่วและ QC (ซ้ายฟอร์มคั่ว - ขวากราฟ Roast Curve) 🔥 -->
         <!-- ========================================================================= -->
-        <div id="zone-roast" class="hidden space-y-6 no-print">
-
-          <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm space-y-5">
-            <div class="border-b border-gray-100 pb-3 flex justify-between items-center">
+        <div id="view-wip-roast" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          
+          <!-- ฟอร์มบันทึกคั่ว (7 คอลัมน์) -->
+          <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5 text-xs">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
               <div>
-                <h2 class="text-base font-bold text-black">บันทึกผลการคั่ว & QC หน้าเตา</h2>
-                <p class="text-xs text-gray-400">สแกน QR บนใบ A4 และสแกนสารพร้อมคั่ว (รองรับทั้งถัง RT และแร็ค BJ)</p>
+                <h2 class="text-sm font-black text-slate-900">บันทึกการคั่วกาแฟและตรวจคุณภาพ</h2>
+                <p class="text-[11px] text-slate-400">สแกนใบนำงาน A4 เลือกสารดิบ และบันทึกน้ำหนักจริง 4 จุด</p>
               </div>
-              <span class="text-xs font-bold bg-gray-100 text-black px-2.5 py-1 rounded">เตาคั่วหลัก</span>
+              <span class="font-mono font-bold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg" id="roast-date-badge">-</span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- สแกนใบงาน A4 + เลือกแหล่งสาร -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-bold text-gray-700 mb-1">1. สแกน QR ใบงานคั่ว (จากกระดาษ A4) *</label>
-                <div class="flex gap-2">
-                  <input type="text" id="roast_wo_input" placeholder="สแกน QR บนใบ A4 เช่น WO-R260917-01" class="flex-1 px-3 py-2.5 border border-gray-300 rounded-lg font-mono font-bold text-black uppercase text-xs focus:border-black focus:outline-none">
-                  <button type="button" onclick="startScanner('roast_wo_input')" class="bg-black hover:bg-gray-800 text-white px-3.5 rounded-lg font-bold text-xs transition cursor-pointer">
-                    เปิดกล้อง
-                  </button>
+                <label class="block font-bold text-slate-700 mb-1">สแกน QR ใบนำงานคั่ว</label>
+                <div class="flex gap-1.5">
+                  <input type="text" id="roast_wo_input" placeholder="WO-R260917-01" class="flex-1 px-3 py-2 bg-white border border-slate-300 rounded-xl font-mono font-bold text-slate-900 uppercase focus:border-emerald-700 focus:outline-none">
+                  <button type="button" onclick="startScanner('roast_wo_input')" class="px-3 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl font-bold cursor-pointer">สแกน</button>
                 </div>
               </div>
-
               <div>
-                <div class="flex justify-between items-center mb-1">
-                  <label class="block text-xs font-bold text-black">2. สแกนสารที่จะคั่ว (ถัง RT หรือ พาเลท BJ) *</label>
-                  <span class="text-[10px] text-gray-500 font-bold">ยิง QR ป้ายถัง/พาเลท</span>
-                </div>
-                <div class="flex gap-2">
-                  <input type="text" id="roast_barcode_input" oninput="onRoastBarcodeInputChanged()" placeholder="ยิง QR ถัง RT หรือ พาเลท PAL-..." class="flex-1 px-3 py-2.5 border-2 border-black rounded-lg font-mono font-black text-black uppercase text-xs focus:outline-none">
-                  <button type="button" onclick="startScanner('roast_barcode_input')" class="bg-black hover:bg-gray-800 text-white px-3.5 rounded-lg font-bold text-xs transition cursor-pointer">
-                    เปิดกล้อง
-                  </button>
-                </div>
+                <label class="block font-bold text-slate-700 mb-1">รหัสแบทช์ที่</label>
+                <input type="text" id="roast_batch_no" value="Batch 01" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:bg-white focus:border-emerald-700 focus:outline-none">
               </div>
             </div>
 
-            <!-- กล่องข้อมูลสารที่ตรวจพบ -->
-            <div id="roast-bean-info" class="p-4 bg-gray-50 rounded-xl border border-gray-200 space-y-2 text-xs">
-              <div class="flex justify-between items-start">
-                <div>
-                  <span class="text-[10px] text-gray-400 font-bold uppercase block">สารที่ตรวจพบจากบาร์โค้ด</span>
-                  <h4 id="roast-info-name" class="text-sm font-black text-black">กรุณาสแกน QR Code สารกาแฟ</h4>
-                </div>
-                <span class="font-mono font-black text-black bg-white px-2 py-0.5 rounded border border-gray-200" id="roast-info-barcode">-</span>
-              </div>
-              <div class="grid grid-cols-4 gap-2 pt-1 border-t border-gray-200 text-center">
-                <div><span class="text-gray-400 block">ตำแหน่งปัจจุบัน</span><b id="roast-info-location" class="text-black font-bold">-</b></div>
-                <div><span class="text-gray-400 block">สต๊อกคงเหลือ</span><b id="roast-info-stock" class="text-black font-bold">0.00 kg</b></div>
-                <div><span class="text-gray-400 block">จำนวนกระสอบ</span><b id="roast-info-sacks" class="text-black font-bold">0 กระสอบ</b></div>
-                <div><span class="text-gray-400 block">รหัส Lot</span><b id="roast-info-lot" class="text-black font-mono font-bold">-</b></div>
-              </div>
-            </div>
-
-            <!-- ส่วนเบิกกระสอบ BJ & คำนวณเศษเปิดค้าง 1 กระสอบ -->
-            <div id="bj-pallet-pick-box" class="hidden p-4 rounded-xl border-2 border-black bg-gray-50 space-y-3 text-xs">
-              <div class="flex justify-between items-center border-b border-gray-200 pb-1.5">
-                <span class="font-black text-black">เบิกกระสอบตรงจากแร็ค BJ เข้าเตา</span>
-                <span class="text-[10px] font-bold text-gray-400 uppercase">DIRECT PALLET PICK</span>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="block font-bold text-black mb-1">จำนวนกระสอบที่ยกมา (กระสอบ) *</label>
-                  <input type="number" id="roast_picked_sacks" oninput="calculateRoastYieldMath()" min="1" placeholder="เช่น 2" class="w-full px-3 py-2 border-2 border-black rounded-lg font-black text-sm text-black">
-                </div>
-                <div>
-                  <label class="block font-bold text-black mb-1">นน. รวมกระสอบที่ยกมา (kg) *</label>
-                  <input type="number" id="roast_picked_weight" oninput="calculateRoastYieldMath()" step="0.01" placeholder="เช่น 100.00" class="w-full px-3 py-2 border-2 border-black rounded-lg font-black text-sm text-black">
-                </div>
-              </div>
-
-              <div class="p-3 bg-white rounded-lg border border-gray-200 space-y-1">
-                <div class="flex justify-between items-center text-[11px]">
-                  <span class="text-gray-500">แร็ค BJ จะเหลือ:</span>
-                  <b id="bj-rack-remain-label" class="text-black font-black">-</b>
-                </div>
-                <div class="flex justify-between items-center text-[11px] border-t border-gray-100 pt-1">
-                  <span class="text-black font-bold">เกิดสารเปิดค้างหน้าเตา:</span>
-                  <b id="open-sack-remain-label" class="text-black font-black font-mono">0 กระสอบ (0.00 kg)</b>
-                </div>
-                <p class="text-[10px] text-gray-400">*เศษกระสอบที่กรีดแล้วนี้ จะถูกบันทึกเป็น 1 กระสอบ ย้ายเข้าพิกัด RT-OPEN-01 หน้าเตา</p>
-              </div>
-            </div>
-
-            <!-- พารามิเตอร์กราฟความร้อน -->
-            <div class="border-t border-gray-100 pt-3 space-y-3">
+            <!-- แหล่งสารดิบ -->
+            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
               <div class="flex justify-between items-center">
-                <span class="text-xs font-black text-black uppercase">พารามิเตอร์กราฟการคั่ว (Roast Profile)</span>
-                <div class="flex items-center gap-2">
-                  <span class="text-xs font-bold text-gray-500">ระดับคั่วจริง:</span>
-                  <select id="roast_level_select" class="px-2 py-1 bg-gray-100 border border-gray-300 rounded font-bold text-xs text-black">
-                    <option value="L">Light (L)</option>
-                    <option value="M" selected>Medium (M)</option>
-                    <option value="MD">Medium Dark (MD)</option>
-                    <option value="D">Dark (D)</option>
-                  </select>
-                </div>
+                <span class="font-black text-slate-800">แหล่งสารดิบเข้าเตา</span>
+                <label class="flex items-center gap-1.5 cursor-pointer text-[11px] font-bold text-emerald-800">
+                  <input type="checkbox" id="chk_direct_bj_pick" onchange="toggleDirectPickUI()" class="accent-emerald-700 w-3.5 h-3.5">
+                  <span>เบิกกระสอบตรงจากแร็ค BJI</span>
+                </label>
               </div>
 
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+              <div class="flex gap-2">
+                <input type="text" id="roast_bean_barcode" oninput="onRoastBeanSourceChanged()" placeholder="สแกนรหัสพาเลทหรือถังสาร..." class="flex-1 px-3 py-2 bg-white border border-slate-300 rounded-xl font-mono font-bold text-slate-900 uppercase focus:border-emerald-700 focus:outline-none">
+                <button type="button" onclick="startScanner('roast_bean_barcode')" class="px-3.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl font-bold cursor-pointer">สแกนสาร</button>
+              </div>
+
+              <div class="flex justify-between items-center text-[11px] pt-1">
+                <span class="text-slate-500">สารที่เลือก: <b id="roast-source-name" class="text-slate-900">-</b></span>
+                <span class="text-slate-500">คงเหลือ: <b id="roast-source-weight" class="font-mono text-emerald-700">0.0 kg</b></span>
+              </div>
+
+              <!-- กล่องเบิกกระสอบตรงและคำนวณสารเปิดค้าง -->
+              <div id="direct-pick-box" class="hidden grid grid-cols-2 gap-3 pt-2 border-t border-slate-200">
                 <div>
-                  <label class="block text-gray-500 font-bold mb-0.5">CT อุณหภูมิชาร์จ °C</label>
-                  <input type="number" id="param_ct" step="0.1" placeholder="เช่น 200.0" class="w-full px-2.5 py-1.5 border border-gray-300 rounded font-bold text-black text-center">
-                </div>
-                <div>
-                  <label class="block text-gray-500 font-bold mb-0.5">TP จุดกลับตัว °C</label>
-                  <input type="number" id="param_tp" step="0.1" placeholder="เช่น 95.0" class="w-full px-2.5 py-1.5 border border-gray-300 rounded font-bold text-black text-center">
-                </div>
-                <div>
-                  <label class="block text-gray-500 font-bold mb-0.5">YE จุดสีเหลือง °C</label>
-                  <input type="number" id="param_ye" step="0.1" placeholder="เช่น 150.0" class="w-full px-2.5 py-1.5 border border-gray-300 rounded font-bold text-black text-center">
-                </div>
-                <div>
-                  <label class="block text-gray-500 font-bold mb-0.5">YE เวลา (นาที:วิ)</label>
-                  <input type="text" id="param_ye_time" placeholder="4:30" class="w-full px-2.5 py-1.5 border border-gray-300 rounded font-bold text-black text-center font-mono">
-                </div>
-                <div>
-                  <label class="block text-gray-500 font-bold mb-0.5">FC แตกครั้งแรก °C</label>
-                  <input type="number" id="param_fc" step="0.1" placeholder="เช่น 195.0" class="w-full px-2.5 py-1.5 border border-gray-300 rounded font-bold text-black text-center">
+                  <label class="block text-slate-600 font-bold mb-1">เบิกมากี่กระสอบ</label>
+                  <input type="number" id="roast_picked_sacks" value="1" min="1" oninput="calcMassBalance()" class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg font-bold text-slate-900">
                 </div>
                 <div>
-                  <label class="block text-gray-500 font-bold mb-0.5">FC เวลา (นาที:วิ)</label>
-                  <input type="text" id="param_fc_time" placeholder="9:15" class="w-full px-2.5 py-1.5 border border-gray-300 rounded font-bold text-black text-center font-mono">
+                  <label class="block text-slate-600 font-bold mb-1">นน. เบิกมาจริงรวม</label>
+                  <input type="number" id="roast_picked_weight" step="0.1" placeholder="50.0" oninput="calcMassBalance()" class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg font-bold text-slate-900">
                 </div>
-                <div>
-                  <label class="block text-gray-500 font-bold mb-0.5">SC แตกครั้งที่สอง °C</label>
-                  <input type="number" id="param_sc" step="0.1" placeholder="ถ้ามี" class="w-full px-2.5 py-1.5 border border-gray-300 rounded font-bold text-black text-center">
-                </div>
-                <div>
-                  <label class="block text-gray-500 font-bold mb-0.5">อุณหภูมิที่ออก °C *</label>
-                  <input type="number" id="param_drop_temp" step="0.1" placeholder="เช่น 212.0" class="w-full px-2.5 py-1.5 border border-black rounded font-black text-black text-center">
-                </div>
-                <div class="col-span-2">
-                  <label class="block text-gray-500 font-bold mb-0.5">เวลาที่ปล่อยออก (นาฬิกา)</label>
-                  <input type="time" id="param_drop_time" class="w-full px-2.5 py-1.5 border border-gray-300 rounded font-bold text-black text-center">
-                </div>
-                <div class="col-span-2">
-                  <label class="block text-gray-500 font-bold mb-0.5">ใช้เวลาคั่วทั้งหมด (นาที)</label>
-                  <input type="number" id="param_total_minutes" step="0.01" placeholder="เช่น 11.50" class="w-full px-2.5 py-1.5 border border-gray-300 rounded font-bold text-black text-center">
+                <div class="col-span-2 text-[11px] font-bold text-amber-700 bg-amber-50 p-2 rounded-lg border border-amber-200" id="open-sack-calc-note">
+                  เศษเปิดค้าง 1 กระสอบเข้า RT-OPEN-01: 0.00 kg
                 </div>
               </div>
             </div>
 
-            <!-- น้ำหนักผลผลิต & ตรวจวัดค่าสี -->
-            <div class="border-t border-gray-100 pt-3 space-y-3">
-              <span class="text-xs font-black text-black uppercase block">น้ำหนักผลผลิต & ตรวจวัดค่าสี (Yield, Defect & Color QC)</span>
-              
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <!-- 4 น้ำหนัก Mass Balance -->
+            <div class="space-y-3">
+              <span class="font-black text-slate-900 block">บันทึกน้ำหนักจริงและสมดุลมวล</span>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 <div>
-                  <label class="block text-black font-bold mb-0.5">1. นน. สารเทลงเตา (kg) *</label>
-                  <input type="number" id="roast_green_weight" oninput="calculateRoastYieldMath()" step="0.01" placeholder="เช่น 60.00" class="w-full px-3 py-2 border-2 border-black rounded-lg font-black text-sm text-black focus:outline-none">
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">สารดิบเข้าเตา</label>
+                  <input type="number" id="roast_green_w" step="0.01" oninput="calcMassBalance()" placeholder="30.00" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-black text-slate-900 focus:border-emerald-700 focus:outline-none">
                 </div>
                 <div>
-                  <label class="block text-black font-bold mb-0.5">2. นน. ก่อนยิงสี (kg) *</label>
-                  <input type="number" id="roast_presort_weight" oninput="calculateRoastYieldMath()" step="0.01" placeholder="เช่น 51.00" class="w-full px-3 py-2 border border-gray-300 rounded-lg font-black text-sm text-black focus:border-black focus:outline-none">
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">สุกก่อนยิงสี</label>
+                  <input type="number" id="roast_presort_w" step="0.01" oninput="calcMassBalance()" placeholder="25.50" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-black text-slate-900 focus:border-emerald-700 focus:outline-none">
                 </div>
                 <div>
-                  <label class="block text-black font-bold mb-0.5">3. นน. กาแฟดีหลังยิงสี (kg) *</label>
-                  <input type="number" id="roast_postsort_weight" oninput="calculateRoastYieldMath()" step="0.01" placeholder="เช่น 49.80" class="w-full px-3 py-2 border-2 border-black rounded-lg font-black text-sm text-black focus:outline-none">
+                  <label class="block text-[11px] font-bold text-emerald-800 mb-1">ดีหลังยิงสี</label>
+                  <input type="number" id="roast_postsort_w" step="0.01" oninput="calcMassBalance()" placeholder="25.00" class="w-full px-3 py-2 border-2 border-emerald-700 rounded-xl font-black text-emerald-800 focus:outline-none">
                 </div>
                 <div>
-                  <label class="block text-black font-bold mb-0.5">4. นน. Defect ชั่งจริง (kg) *</label>
-                  <input type="number" id="roast_defect_weight" oninput="calculateRoastYieldMath()" step="0.01" value="0.00" placeholder="เช่น 0.80" class="w-full px-3 py-2 border-2 border-black rounded-lg font-black text-sm text-black focus:outline-none">
+                  <label class="block text-[11px] font-bold text-rose-600 mb-1">เมล็ดเสีย Defect</label>
+                  <input type="number" id="roast_defect_w" step="0.01" value="0.00" oninput="calcMassBalance()" class="w-full px-3 py-2 border border-rose-300 rounded-xl font-black text-rose-600 focus:outline-none">
                 </div>
               </div>
 
-              <!-- เมนูเลือกพาเลท Defect สะสมยอด -->
-              <div class="p-3 bg-gray-50 rounded-xl border border-gray-200 flex flex-col sm:flex-row justify-between sm:items-center gap-2 text-xs">
-                <div>
-                  <span class="font-black text-black block">พาเลท/ถัง Defect สะสมยอด:</span>
-                  <span class="text-[10px] text-gray-400">เลือกถังที่จะนำเมล็ดเสียก้อนนี้ไปเทสะสมทบยอด</span>
-                </div>
-                <select id="select_defect_pallet" class="px-3 py-2 border-2 border-black rounded-lg font-bold bg-white text-black text-xs focus:outline-none">
-                  <option value="PAL-DEF-01">PAL-DEF-01 [พิกัด RT-DEFECT-01]</option>
-                  <option value="PAL-DEF-02">PAL-DEF-02 [พิกัด RT-DEFECT-02]</option>
+              <div class="grid grid-cols-3 gap-2 text-center bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <div><span class="text-[10px] text-slate-400 block">Roast Loss</span><b id="calc-roast-loss" class="font-black text-slate-900">0.00%</b></div>
+                <div><span class="text-[10px] text-slate-400 block">ฝุ่นและสูญหาย</span><b id="calc-dust-loss" class="font-black text-slate-900">0.00 kg</b></div>
+                <div><span class="text-[10px] text-slate-400 block">พาเลท Defect</span><b class="font-mono font-black text-rose-600">PAL-DEF-01</b></div>
+              </div>
+            </div>
+
+            <!-- ระดับคั่ว + ค่าสี Agtron 3 จุด + ถังพักปลายทาง -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">ระดับคั่ว</label>
+                <select id="roast_level" class="w-full px-2.5 py-2 border border-slate-300 rounded-xl font-bold bg-white text-slate-900">
+                  <option value="L">L คั่วอ่อน</option>
+                  <option value="M" selected>M คั่วกลาง</option>
+                  <option value="MD">MD กลางเข้ม</option>
+                  <option value="D">D คั่วเข้ม</option>
+                  <option value="DD">DD เข้มมาก</option>
+                  <option value="F">F ฟิลเตอร์</option>
                 </select>
               </div>
-
-              <!-- สุ่มวัดค่าสี 3 จุด -->
-              <div class="p-3 bg-gray-50 rounded-xl border border-gray-200 space-y-2 text-xs">
-                <span class="text-gray-500 font-bold block">สุ่มวัดค่าสี Agtron (3 ครั้ง):</span>
-                <div class="grid grid-cols-4 gap-2 text-center">
-                  <div>
-                    <span class="text-[10px] text-gray-400 block">ครั้งที่ 1</span>
-                    <input type="number" id="color_val_1" oninput="calculateRoastYieldMath()" step="0.1" placeholder="Agtron" class="w-full px-2 py-1 border border-gray-300 rounded text-center font-bold">
-                  </div>
-                  <div>
-                    <span class="text-[10px] text-gray-400 block">ครั้งที่ 2</span>
-                    <input type="number" id="color_val_2" oninput="calculateRoastYieldMath()" step="0.1" placeholder="Agtron" class="w-full px-2 py-1 border border-gray-300 rounded text-center font-bold">
-                  </div>
-                  <div>
-                    <span class="text-[10px] text-gray-400 block">ครั้งที่ 3</span>
-                    <input type="number" id="color_val_3" oninput="calculateRoastYieldMath()" step="0.1" placeholder="Agtron" class="w-full px-2 py-1 border border-gray-300 rounded text-center font-bold">
-                  </div>
-                  <div>
-                    <span class="text-[10px] text-gray-400 block font-bold">สีหลังคั่วเฉลี่ย</span>
-                    <b id="color_val_avg" class="text-sm font-black text-black block py-1">-</b>
-                  </div>
-                </div>
-              </div>
-
-              <!-- คำนวณ Auto 3 ค่า -->
-              <div class="grid grid-cols-3 gap-2 text-center text-xs p-2.5 bg-gray-100 rounded-lg">
-                <div>
-                  <span class="text-gray-500 block font-medium">Roast Loss</span>
-                  <b id="math-roast-loss" class="text-sm font-black text-black">0.00%</b>
-                </div>
-                <div>
-                  <span class="text-gray-500 block font-medium">สัดส่วน Defect</span>
-                  <b id="math-defect-rate" class="text-sm font-black text-black">0.00%</b>
-                </div>
-                <div>
-                  <span class="text-gray-500 block font-medium">เศษผงปลิวสูญหาย</span>
-                  <b id="math-dust-loss" class="text-sm font-black text-black">0.00 kg</b>
-                </div>
-              </div>
-
               <div>
-                <label class="block text-xs font-bold text-gray-500 mb-0.5">หมายเหตุการคั่ว</label>
-                <input type="text" id="roast_notes" placeholder="เช่น เมล็ดขยายตัวดี, กลิ่นหอมช็อกโกแลต" class="w-full px-3 py-1.5 border border-gray-300 rounded text-xs">
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">ค่าสีจุด 1</label>
+                <input type="number" id="color_1" oninput="calcAvgColor()" placeholder="62" class="w-full px-2.5 py-2 border border-slate-200 rounded-xl font-bold text-center">
               </div>
-
-              <!-- ขั้นตอนสุดท้าย: บังคับยิงสแกน QR ถังพักกาแฟดีปลายทาง -->
-              <div class="p-4 bg-gray-50 rounded-xl border-2 border-black space-y-2 text-xs">
-                <div class="flex justify-between items-center">
-                  <label class="block font-black text-black text-sm">ขั้นตอนสุดท้าย: ยิงสแกน QR ถังพักกาแฟคั่ว (Destination Bin) *</label>
-                  <span class="text-[10px] text-gray-500 font-bold">ยิง QR ป้ายข้างถัง</span>
-                </div>
-                <div class="flex gap-2">
-                  <input type="text" id="roast_dest_location" placeholder="ยิงสแกน QR ป้ายข้างถังพัก เช่น RT-REST-01" class="flex-1 px-3 py-2.5 border-2 border-black rounded-lg font-mono font-black text-black uppercase text-xs focus:outline-none">
-                  <button type="button" onclick="startScanner('roast_dest_location')" class="bg-black hover:bg-gray-800 text-white px-4 rounded-lg font-bold text-xs transition cursor-pointer">
-                    เปิดกล้อง
-                  </button>
-                </div>
-                <p class="text-[10px] text-gray-400">สแกนรหัสถังพักที่นำกาแฟคั่วไปเทใส่ เพื่อย้ายสต๊อกเข้าตำแหน่งจริงก่อนกดจบงาน</p>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">ค่าสีจุด 2</label>
+                <input type="number" id="color_2" oninput="calcAvgColor()" placeholder="63" class="w-full px-2.5 py-2 border border-slate-200 rounded-xl font-bold text-center">
               </div>
-
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">ค่าสีจุด 3</label>
+                <input type="number" id="color_3" oninput="calcAvgColor()" placeholder="61" class="w-full px-2.5 py-2 border border-slate-200 rounded-xl font-bold text-center">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-emerald-700 mb-1">ค่าสีเฉลี่ย</label>
+                <input type="text" id="color_avg" readonly value="-" class="w-full px-2.5 py-2 bg-emerald-50 border border-emerald-200 rounded-xl font-black text-emerald-800 text-center">
+              </div>
             </div>
 
-            <button type="button" onclick="submitFullRoastBatch()" id="btn-submit-roast" class="w-full bg-black hover:bg-gray-800 text-white font-bold py-4 rounded-lg text-sm transition active:scale-95 cursor-pointer">
-              บันทึกจบงานคั่วและส่งต่อถังพักปลายทาง (Done)
+            <!-- ถังพักปลายทาง -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div>
+                <label class="block font-bold text-slate-900 mb-1">สแกนถังพักกาแฟสุกปลายทาง</label>
+                <div class="flex gap-1.5">
+                  <input type="text" id="roast_dest_bin" value="RT-REST-01" class="flex-1 px-3 py-2 border-2 border-emerald-700 rounded-xl font-mono font-black text-emerald-800 uppercase focus:outline-none">
+                  <button type="button" onclick="startScanner('roast_dest_bin')" class="px-3 bg-emerald-700 text-white rounded-xl font-bold cursor-pointer">สแกน</button>
+                </div>
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">หมายเหตุหน้าเตา</label>
+                <input type="text" id="roast_notes" placeholder="บันทึกเพิ่มเติม" class="w-full px-3 py-2 border border-slate-200 rounded-xl">
+              </div>
+            </div>
+
+            <button type="button" onclick="submitRoastBatch()" id="btn-submit-roast" class="w-full py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl text-sm shadow-sm transition cursor-pointer">
+              บันทึกจบการคั่วและส่งเข้าถังพัก
             </button>
           </div>
 
-          <!-- ตารางประวัติการคั่ว -->
-          <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden p-5 space-y-3">
-            <div class="flex justify-between items-center border-b border-gray-100 pb-2">
-              <h3 class="font-bold text-black text-sm">ประวัติการคั่วและผล QC ล่าสุด</h3>
-              <button onclick="loadRoastingData()" class="text-xs font-bold text-black bg-gray-100 hover:bg-gray-200 px-3 py-1 rounded-lg transition cursor-pointer">รีเฟรช</button>
+          <!-- ฝั่งขวา: กราฟ Roast Curve & พารามิเตอร์อุณหภูมิ (5 คอลัมน์ เหมือน Production Line Details) -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5" /></svg>
+                  <h3 class="text-xs font-black text-slate-900">กราฟโปรไฟล์การคั่ว</h3>
+                </div>
+                <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">เรียลไทม์</span>
+              </div>
+
+              <div class="h-48 w-full">
+                <canvas id="roast-curve-chart"></canvas>
+              </div>
+
+              <!-- ตารางกรอกอุณหภูมิ & เวลา -->
+              <div class="grid grid-cols-3 gap-2 text-xs pt-2 border-t border-slate-100">
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-400">Charge Temp</label>
+                  <input type="number" id="ct_temp" value="195" oninput="updateRoastCurveChart()" class="w-full px-2 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-mono font-bold text-center">
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-400">Turning Point</label>
+                  <input type="number" id="tp_temp" value="88" oninput="updateRoastCurveChart()" class="w-full px-2 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-mono font-bold text-center">
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-400">Yellowing</label>
+                  <input type="number" id="ye_temp" value="152" oninput="updateRoastCurveChart()" class="w-full px-2 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-mono font-bold text-center">
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-400">First Crack</label>
+                  <input type="number" id="fc_temp" value="196" oninput="updateRoastCurveChart()" class="w-full px-2 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-mono font-bold text-center">
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-400">Drop Temp</label>
+                  <input type="number" id="drop_temp" value="208" oninput="updateRoastCurveChart()" class="w-full px-2 py-1.5 bg-emerald-50 border border-emerald-200 rounded-lg font-mono font-black text-emerald-800 text-center">
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-400">เวลาคั่วรวม</label>
+                  <input type="text" id="total_time" value="11:30" class="w-full px-2 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-mono font-bold text-center">
+                </div>
+              </div>
+              <input type="hidden" id="ye_time" value="04:30">
+              <input type="hidden" id="fc_time" value="09:15">
+              <input type="hidden" id="sc_temp" value="-">
+              <input type="hidden" id="drop_time" value="11:30">
             </div>
-            <div class="overflow-x-auto">
-              <table class="min-w-full text-xs">
-                <thead class="bg-gray-50 text-gray-500 border-b border-gray-200">
-                  <tr>
-                    <th class="py-2 px-3 text-left font-bold">WO ใบงานคั่ว</th>
-                    <th class="py-2 px-3 text-left font-bold">สารกาแฟ</th>
-                    <th class="py-2 px-3 text-center font-bold">รหัส Lot</th>
-                    <th class="py-2 px-3 text-center font-bold">ถังพักดี</th>
-                    <th class="py-2 px-3 text-right font-bold">นน. กาแฟดี</th>
-                    <th class="py-2 px-3 text-right font-bold">นน. Defect</th>
-                    <th class="py-2 px-3 text-center font-bold">ค่าสีเฉลี่ย</th>
-                    <th class="py-2 px-3 text-center font-bold">ผู้คั่ว</th>
-                  </tr>
-                </thead>
-                <tbody id="roast-history-tbody" class="text-black divide-y divide-gray-100">
-                  <tr><td colspan="8" class="py-6 text-center text-gray-400">ยังไม่มีประวัติการคั่ว</td></tr>
-                </tbody>
-              </table>
+
+            <!-- ประวัติการคั่วล่าสุด -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+              <h3 class="text-xs font-black text-slate-900 border-b border-slate-100 pb-2">ประวัติการคั่วล่าสุด</h3>
+              <div id="recent-roast-list" class="space-y-2 text-xs max-h-60 overflow-y-auto">
+                <div class="py-4 text-center text-slate-400">กำลังโหลดข้อมูล...</div>
+              </div>
             </div>
           </div>
-
         </div>
 
         <!-- ========================================================================= -->
-        <!-- 🌾 แท็บที่ 3: เตรียมสาร (ร่อนสาร & สแกนถังปลายทาง) 🌾 -->
+        <!-- 🖨️ แท็บ 2: ออกใบนำงานคั่ว A4 (Roast WO Hub) 🖨️ -->
         <!-- ========================================================================= -->
-        <div id="zone-sift" class="hidden space-y-6 no-print">
+        <div id="view-wip-wo" class="hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5 max-w-3xl">
+          <div class="border-b border-slate-100 pb-3">
+            <h2 class="text-base font-black text-slate-900">สร้างและพิมพ์ใบนำงานคั่วประจำวัน</h2>
+            <p class="text-xs text-slate-500">ออกใบงานเปล่าที่มีรหัส QR เพื่อนำไปหนีบคลิปบอร์ดหน้าเตาคั่วและส่งต่อแผนกแพ็ค</p>
+          </div>
 
-          <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm space-y-5">
-            <div class="border-b border-gray-100 pb-3 flex justify-between items-center">
-              <div>
-                <h2 class="text-base font-bold text-black">คัดกรองสารและบันทึกสิ่งเจือปน</h2>
-                <p class="text-xs text-gray-400">ระบุจำนวนกระสอบและน้ำหนักที่เบิกมาร่อนจริง พร้อมระบุถังพักปลายทาง</p>
-              </div>
-              <span class="text-xs font-bold bg-gray-100 text-black px-2.5 py-1 rounded">ย้ายเข้าคลัง RT</span>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">เลขใบงาน WO</label>
+              <input type="text" id="wo_gen_number" class="w-full px-3 py-2.5 border-2 border-emerald-700 rounded-xl font-mono font-black text-slate-900 uppercase">
             </div>
-
-            <!-- สแกน QR ป้ายพาเลทจริง -->
-            <div class="space-y-1.5">
-              <div class="flex justify-between items-center">
-                <label class="block text-xs font-bold text-black">1. สแกน QR พาเลทต้นทาง (แร็ค BJ) *</label>
-                <span class="text-[10px] text-gray-500 font-bold">ยิง QR ป้ายพาเลทจริง</span>
-              </div>
-              <div class="flex gap-2">
-                <input type="text" id="sift_pallet_id" oninput="onSiftPalletIdInputChanged()" placeholder="ยิงสแกน QR พาเลท เช่น PAL-..." class="flex-1 px-3 py-2.5 border-2 border-black rounded-lg font-mono font-black text-black uppercase text-xs focus:outline-none">
-                <button type="button" onclick="startScanner('sift_pallet_id')" class="bg-black hover:bg-gray-800 text-white px-4 rounded-lg font-bold text-xs transition cursor-pointer">
-                  เปิดกล้อง
-                </button>
-              </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">ชนิดสารกาแฟเบื้องต้น</label>
+              <input type="text" id="wo_gen_bean" placeholder="ระบุหรือไม่ระบุก็ได้" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl font-bold text-slate-900">
             </div>
-
-            <!-- กล่องแสดงรายละเอียดพาเลทต้นทางที่สแกนพบ -->
-            <div id="sift-pallet-info" class="hidden p-4 bg-gray-50 rounded-xl border border-gray-200 space-y-2 text-xs">
-              <div class="flex justify-between items-start">
-                <div>
-                  <span class="text-[10px] text-gray-400 font-bold uppercase block">สารกาแฟที่ตรวจพบ</span>
-                  <h4 id="info-bean-name" class="text-sm font-black text-black">-</h4>
-                </div>
-                <span id="info-pallet-loc" class="font-mono font-black text-black bg-white px-2 py-0.5 rounded border border-gray-200">-</span>
-              </div>
-              <div class="grid grid-cols-3 gap-2 pt-1 border-t border-gray-200 text-center">
-                <div><span class="text-gray-400 block">น้ำหนักเดิม</span><b id="info-raw-weight" class="text-black font-bold">0.00 kg</b></div>
-                <div><span class="text-gray-400 block">จำนวนกระสอบเดิม</span><b id="info-raw-sacks" class="text-black font-bold">0 กระสอบ</b></div>
-                <div><span class="text-gray-400 block">รหัส Lot</span><b id="info-lot-code" class="text-black font-mono font-black">-</b></div>
-              </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">ระดับคั่วเป้าหมาย</label>
+              <select id="wo_gen_level" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl font-bold bg-white">
+                <option value="M">M คั่วกลาง</option>
+                <option value="L">L คั่วอ่อน</option>
+                <option value="MD">MD กลางเข้ม</option>
+                <option value="D">D คั่วเข้ม</option>
+              </select>
             </div>
+          </div>
 
-            <!-- ระบุจำนวนกระสอบและน้ำหนักที่เบิกมาร่อนจริง -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-              <div>
-                <label class="block text-xs font-bold text-black mb-1">จำนวนกระสอบที่เบิกมาร่อน (กระสอบ) *</label>
-                <input type="number" id="sift_picked_sacks" oninput="calculateSiftingMath()" placeholder="เช่น 2" class="w-full px-3 py-2.5 border-2 border-black rounded-lg font-black text-black text-base focus:outline-none">
-                <span class="text-[10px] text-gray-400 mt-0.5 block">กระสอบจะถูกหักออกจากแร็ค BJ ตามจำนวนนี้</span>
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-black mb-1">สารพร้อมคั่วที่ได้จริง (kg) *</label>
-                <input type="number" id="sift_clean_weight" oninput="calculateSiftingMath()" step="0.01" placeholder="เช่น 98.50" class="w-full px-3 py-2.5 border-2 border-black rounded-lg font-black text-black text-base focus:outline-none">
-                <span id="calc-sacks-hint" class="text-[11px] text-gray-500 font-medium block mt-0.5">แบ่งหน่วยคั่ว 30 kg ได้: 0 ถุง</span>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-bold text-black mb-1">สิ่งเจือปนคัดทิ้ง (kg) *</label>
-                <input type="number" id="sift_waste_weight" oninput="calculateSiftingMath()" step="0.01" value="0.00" placeholder="เช่น 1.20" class="w-full px-3 py-2.5 border border-gray-300 rounded-lg font-black text-black text-base focus:border-black focus:outline-none">
-                <span class="text-[11px] text-gray-400 block mt-0.5">น้ำหนักหินและเมล็ดเสียที่ชั่งทิ้ง</span>
-              </div>
-              <div class="p-3 bg-gray-50 rounded-xl border border-gray-200 flex flex-col justify-center text-center text-xs">
-                <span class="text-gray-400 block font-medium">จะเหลือกองอยู่บนแร็ค BJ:</span>
-                <b id="math-bj-remaining-label" class="text-sm font-black text-black">-</b>
-              </div>
-            </div>
-
-            <div class="p-3 bg-gray-50 rounded-xl border border-gray-200 grid grid-cols-2 gap-2 text-center text-xs">
-              <div>
-                <span class="text-gray-400 block font-medium">อัตราสิ่งเจือปน</span>
-                <b id="math-waste-percent" class="text-sm font-black text-black">0.00%</b>
-              </div>
-              <div>
-                <span class="text-gray-400 block font-medium">ส่วนต่างระเหย</span>
-                <b id="math-shrinkage" class="text-sm font-black text-black">0.00 kg</b>
-              </div>
-            </div>
-
-            <!-- ขั้นตอนสุดท้าย: ยิงสแกน QR ถังพักสารสะอาดปลายทาง -->
-            <div class="p-4 bg-gray-50 rounded-xl border-2 border-black space-y-2 text-xs">
-              <div class="flex justify-between items-center">
-                <label class="block font-black text-black text-sm">ขั้นตอนสุดท้าย: ยิงสแกน QR ถังพักสารสะอาดปลายทาง (Destination Bin) *</label>
-                <span class="text-[10px] text-gray-500 font-bold">ยิง QR ป้ายข้างถัง</span>
-              </div>
-              <div class="flex gap-2">
-                <input type="text" id="sift_dest_location" placeholder="ยิงสแกน QR ป้ายข้างถัง เช่น RT-SIFT-L-01 หรือ RT-ROAST-01" class="flex-1 px-3 py-2.5 border-2 border-black rounded-lg font-mono font-black text-black uppercase text-xs focus:outline-none">
-                <button type="button" onclick="startScanner('sift_dest_location')" class="bg-black hover:bg-gray-800 text-white px-4 rounded-lg font-bold text-xs transition cursor-pointer">
-                  เปิดกล้อง
-                </button>
-              </div>
-              <p class="text-[10px] text-gray-400">สแกนรหัสถังพักที่นำสารสะอาดไปเทใส่ เพื่อย้ายสต๊อกเข้าตำแหน่งจริงก่อนกดจบงาน</p>
-            </div>
-
-            <button type="button" onclick="submitSiftingProcess()" id="btn-submit-sift" class="w-full bg-black hover:bg-gray-800 text-white font-bold py-3.5 rounded-lg text-sm transition active:scale-95 cursor-pointer">
-              บันทึกสารพร้อมคั่วและย้ายเข้าถังพัก RT (Done)
+          <div class="flex gap-3">
+            <button type="button" onclick="openWOPrintModal()" class="flex-1 py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl font-bold text-xs shadow-sm transition cursor-pointer">
+              พรีวิวและพิมพ์ใบนำงาน A4
+            </button>
+            <button type="button" onclick="initDefaultRoastWO()" class="px-4 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold text-xs cursor-pointer">
+              รันเลขใหม่
             </button>
           </div>
+        </div>
 
-          <!-- ตารางประวัติการเตรียมสาร -->
-          <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden p-5 space-y-3">
-            <div class="flex justify-between items-center border-b border-gray-100 pb-2">
-              <h3 class="font-bold text-black text-sm">ประวัติการเตรียมสารล่าสุด</h3>
-              <button onclick="loadSiftingData()" class="text-xs font-bold text-black bg-gray-100 hover:bg-gray-200 px-3 py-1 rounded-lg transition cursor-pointer">รีเฟรช</button>
+        <!-- ========================================================================= -->
+        <!-- 🌾 แท็บ 3: เตรียมสารและร่อนสาร (Sifting & Waste Log) 🌾 -->
+        <!-- ========================================================================= -->
+        <div id="view-wip-sift" class="hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5 max-w-3xl text-xs">
+          <div class="border-b border-slate-100 pb-3">
+            <h2 class="text-base font-black text-slate-900">เตรียมสารและบันทึกการร่อนสาร</h2>
+            <p class="text-xs text-slate-500">ตัดเบิกบางกระสอบจากแร็ค BJI ชั่งสิ่งเจือปนทิ้ง และย้ายสารสะอาดเข้าถังพัก</p>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="block font-bold text-slate-700">สแกนรหัสพาเลทจากแร็ค BJI</label>
+            <div class="flex gap-2">
+              <input type="text" id="sift_pallet_input" oninput="onSiftPalletChanged()" placeholder="สแกนรหัส PAL-..." class="flex-1 px-3 py-2.5 border-2 border-emerald-700 rounded-xl font-mono font-black text-slate-900 uppercase">
+              <button type="button" onclick="startScanner('sift_pallet_input')" class="px-4 bg-emerald-700 text-white rounded-xl font-bold cursor-pointer">สแกน</button>
             </div>
-            <div class="overflow-x-auto">
-              <table class="min-w-full text-xs">
-                <thead class="bg-gray-50 text-gray-500 border-b border-gray-200">
-                  <tr>
-                    <th class="py-2 px-3 text-left font-bold">สารกาแฟ</th>
-                    <th class="py-2 px-3 text-center font-bold">รหัส Lot</th>
-                    <th class="py-2 px-3 text-center font-bold">พาเลทต้นทาง</th>
-                    <th class="py-2 px-3 text-center font-bold">ถังปลายทาง</th>
-                    <th class="py-2 px-3 text-right font-bold">เบิกมา</th>
-                    <th class="py-2 px-3 text-right font-bold">สารสะอาดที่ได้</th>
-                    <th class="py-2 px-3 text-right font-bold">สิ่งเจือปน</th>
-                    <th class="py-2 px-3 text-center font-bold">ผู้บันทึก</th>
-                  </tr>
-                </thead>
-                <tbody id="sift-history-tbody" class="text-black divide-y divide-gray-100">
-                  <tr><td colspan="8" class="py-6 text-center text-gray-400">ยังไม่มีประวัติการเตรียมสาร</td></tr>
-                </tbody>
-              </table>
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex justify-between items-center mt-2">
+              <span>สารที่พบ: <b id="sift-bean-name" class="text-slate-900">-</b></span>
+              <span>คงเหลือบนแร็ค: <b id="sift-pallet-remain" class="font-mono text-emerald-700">0 kg</b></span>
             </div>
           </div>
 
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div>
+              <label class="block font-bold text-slate-600 mb-1">เบิกมากี่กระสอบ</label>
+              <input type="number" id="sift_picked_sacks" value="1" min="1" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold">
+            </div>
+            <div>
+              <label class="block font-bold text-slate-600 mb-1">นน. ดิบที่เบิกมา</label>
+              <input type="number" id="sift_raw_weight" step="0.1" oninput="calcSiftMath()" placeholder="50.0" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold">
+            </div>
+            <div>
+              <label class="block font-bold text-emerald-800 mb-1">นน. สารสะอาดที่ได้</label>
+              <input type="number" id="sift_clean_weight" step="0.01" oninput="calcSiftMath()" placeholder="48.5" class="w-full px-3 py-2 border-2 border-emerald-700 rounded-xl font-black text-emerald-800">
+            </div>
+            <div>
+              <label class="block font-bold text-rose-600 mb-1">หินและขยะคัดทิ้ง</label>
+              <input type="number" id="sift_waste_weight" step="0.01" oninput="calcSiftMath()" placeholder="1.0" class="w-full px-3 py-2 border border-rose-300 rounded-xl font-black text-rose-600">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
+            <div><span class="text-[10px] text-slate-400 block">อัตราของเสีย</span><b id="sift-waste-pct" class="font-black text-rose-600">0.00%</b></div>
+            <div><span class="text-[10px] text-slate-400 block">ส่วนต่างฝุ่นระเหย</span><b id="sift-shrinkage" class="font-black text-slate-900">0.00 kg</b></div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">พิกัดถังปลายทาง</label>
+            <div class="flex gap-2">
+              <input type="text" id="sift_dest_bin" value="RT-SIFT-01" class="flex-1 px-3 py-2.5 border border-slate-300 rounded-xl font-mono font-bold uppercase">
+              <button type="button" onclick="startScanner('sift_dest_bin')" class="px-4 bg-emerald-700 text-white rounded-xl font-bold cursor-pointer">สแกนถัง</button>
+            </div>
+          </div>
+
+          <button type="button" onclick="submitSiftingProcess()" id="btn-submit-sift" class="w-full py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl text-sm shadow-sm transition cursor-pointer">
+            บันทึกการร่อนสารและย้ายเข้าถัง
+          </button>
         </div>
 
       </div>
     </main>
   </div>
 
-  <!-- 🖨️ MODAL พิมพ์ชุดใบนำงานคั่ว A4 เปล่า -->
-  <div id="a4-traveler-modal" style="display: none;" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex-col overflow-y-auto p-4 md:p-8">
-    <div class="max-w-[194mm] w-full mx-auto bg-black text-white p-3 rounded-xl mb-4 shadow-2xl flex justify-between items-center no-print sticky top-2 z-50 border border-gray-700">
-      <span class="text-xs font-bold">พรีวิวใบนำงานคั่ว A4 เปล่า (รวม <span id="traveler-pages-count" class="text-green-400 font-bold">1</span> ใบ)</span>
+  <!-- 🖨️ MODAL พิมพ์ใบนำงานคั่ว A4 -->
+  <div id="wo-print-modal" style="display: none;" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex-col overflow-y-auto p-4 md:p-8">
+    <div class="max-w-[190mm] w-full mx-auto bg-emerald-900 text-white p-3 rounded-xl mb-4 shadow-xl flex justify-between items-center no-print sticky top-2 z-50">
+      <span class="text-xs font-bold">พรีวิวใบนำงานคั่ว A4</span>
       <div class="flex gap-2">
-        <button type="button" onclick="window.print()" class="bg-white hover:bg-gray-100 text-black font-black px-4 py-1.5 rounded-lg text-xs transition active:scale-95 cursor-pointer">สั่งพิมพ์ A4</button>
-        <button type="button" onclick="closeA4TravelerModal()" class="bg-gray-800 text-gray-300 px-3 py-1.5 rounded-lg text-xs cursor-pointer">ปิด</button>
+        <button type="button" onclick="window.print()" class="bg-white text-emerald-900 font-black px-4 py-1.5 rounded-lg text-xs cursor-pointer">สั่งพิมพ์ A4</button>
+        <button type="button" onclick="closeWOPrintModal()" class="bg-emerald-800 text-white px-3 py-1.5 rounded-lg text-xs cursor-pointer">ปิด</button>
       </div>
     </div>
-    <div id="traveler-pages-container" class="space-y-6"></div>
-  </div>
 
-  <!-- 📱 Bottom Navigation มือถือ -->
-  <div id="bottom-nav" class="fixed bottom-0 w-full bg-white border-t border-gray-200 pb-safe z-50 md:hidden shadow-lg no-print">
-    <div class="flex justify-around items-center pt-2.5 pb-1 px-1">
-      <div onclick="window.location.href='index.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 hover:text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg><span class="text-[10px] font-medium">หน้าแรก</span>
+    <div class="a4-traveler-sheet shadow-2xl border-2 border-black bg-white rounded-lg p-8 mx-auto text-black flex flex-col justify-between">
+      <div class="border-b-2 border-black pb-4 flex justify-between items-start">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 bg-black text-white font-black flex items-center justify-center rounded-xl text-xl">BJ</div>
+          <div>
+            <h1 class="text-xl font-black leading-none">BJ ROASTER</h1>
+            <span class="text-xs font-bold text-gray-600 uppercase tracking-widest block mt-1">ROASTING WORK ORDER TRAVELER</span>
+          </div>
+        </div>
+        <div class="text-right">
+          <div id="print-wo-qr" class="p-1 bg-white border-2 border-black inline-block mb-1"></div>
+          <span class="font-mono font-black text-xs block" id="prt-wo-num">-</span>
+        </div>
       </div>
-      <div onclick="window.location.href='planner.html'" class="flex flex-col items-center justify-center w-[20%] text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.78.929l-.15.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg><span class="text-[10px] font-bold">ทำงาน</span>
+
+      <div class="my-4 space-y-4 text-xs flex-1">
+        <div class="grid grid-cols-3 gap-3 border border-black p-3 rounded">
+          <div><span class="text-gray-500 block">สารกาแฟ</span><b id="prt-wo-bean" class="text-sm font-black">-</b></div>
+          <div><span class="text-gray-500 block">ระดับคั่วเป้าหมาย</span><b id="prt-wo-level" class="text-sm font-black">-</b></div>
+          <div><span class="text-gray-500 block">วันที่ออกใบงาน</span><b id="prt-wo-date" class="text-sm font-black">-</b></div>
+        </div>
+
+        <table class="w-full border-collapse border border-black text-xs">
+          <thead class="bg-gray-100 font-bold">
+            <tr>
+              <th class="border border-black p-2">แบทช์</th>
+              <th class="border border-black p-2">ดิบเข้าเตา</th>
+              <th class="border border-black p-2">สุกก่อนยิงสี</th>
+              <th class="border border-black p-2">ดีหลังยิงสี</th>
+              <th class="border border-black p-2">Defect</th>
+              <th class="border border-black p-2">Agtron</th>
+              <th class="border border-black p-2">ถังพัก</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="h-12">
+              <td class="border border-black p-2 text-center">1</td>
+              <td class="border border-black p-2"></td><td class="border border-black p-2"></td><td class="border border-black p-2"></td><td class="border border-black p-2"></td><td class="border border-black p-2"></td><td class="border border-black p-2"></td>
+            </tr>
+            <tr class="h-12">
+              <td class="border border-black p-2 text-center">2</td>
+              <td class="border border-black p-2"></td><td class="border border-black p-2"></td><td class="border border-black p-2"></td><td class="border border-black p-2"></td><td class="border border-black p-2"></td><td class="border border-black p-2"></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <div onclick="window.location.href='report.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 hover:text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg><span class="text-[10px] font-medium">รายงาน</span>
-      </div>
-      <div onclick="window.location.href='stock.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 hover:text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg><span class="text-[10px] font-medium">สต๊อก</span>
-      </div>
-      <div onclick="window.location.href='profile.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 hover:text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg><span class="text-[10px] font-medium">โปรไฟล์</span>
+
+      <div class="border-t-2 border-black pt-3 flex justify-between text-xs font-bold">
+        <span>ผู้คั่ว: _____________________</span>
+        <span>ผู้ตรวจสอบ QC: _____________________</span>
+        <span>แผนกบรรจุรับช่วง: _____________________</span>
       </div>
     </div>
   </div>
 
   <!-- 📷 CAMERA SCANNER MODAL -->
-  <div id="camera-modal" style="display: none;" class="fixed inset-0 bg-black/90 z-50 flex flex-col items-center justify-center p-4 no-print">
-    <div class="max-w-sm w-full bg-black text-white rounded-xl overflow-hidden shadow-2xl border border-gray-800 space-y-3 p-4">
+  <div id="camera-modal" style="display: none;" class="fixed inset-0 bg-slate-900/90 z-50 flex flex-col items-center justify-center p-4 no-print">
+    <div class="max-w-sm w-full bg-white rounded-2xl overflow-hidden shadow-2xl space-y-3 p-4">
       <div class="flex justify-between items-center">
-        <span class="text-xs font-bold text-gray-300">กล้องสแกน QR Code</span>
-        <button type="button" onclick="stopScanner()" class="text-gray-400 hover:text-white font-bold">&times;</button>
+        <span class="text-xs font-bold text-slate-800">สแกน QR Code</span>
+        <button type="button" onclick="stopScanner()" class="text-slate-400 hover:text-slate-800 font-bold">&times;</button>
       </div>
-      <div id="scanner-view" class="w-full aspect-square bg-gray-900 rounded-lg overflow-hidden border border-gray-800"></div>
-      <button type="button" onclick="stopScanner()" class="w-full py-2 bg-gray-800 text-white rounded-lg text-xs font-bold">ปิดกล้อง</button>
+      <div id="scanner-view" class="w-full aspect-square bg-slate-100 rounded-xl overflow-hidden"></div>
+      <button type="button" onclick="stopScanner()" class="w-full py-2.5 bg-slate-100 text-slate-700 rounded-xl text-xs font-bold">ปิดกล้อง</button>
+    </div>
+  </div>
+
+  <!-- 📱 Bottom Navigation มือถือ 5 ปุ่มมาตรฐาน z-50 -->
+  <div id="bottom-nav" class="fixed bottom-0 w-full bg-white border-t border-slate-200 pb-safe z-50 md:hidden shadow-lg no-print">
+    <div class="flex justify-around items-center pt-2.5 pb-1 px-1">
+      <div onclick="window.location.href='index.html'" class="flex flex-col items-center justify-center w-[20%] text-slate-400 hover:text-emerald-700 cursor-pointer">
+        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg>
+        <span class="text-[10px] font-medium">หน้าแรก</span>
+      </div>
+      <div onclick="window.location.href='planner.html'" class="flex flex-col items-center justify-center w-[20%] text-slate-400 hover:text-emerald-700 cursor-pointer">
+        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>
+        <span class="text-[10px] font-medium">วางแผน</span>
+      </div>
+      <div onclick="window.location.href='wip.html'" class="flex flex-col items-center justify-center w-[20%] text-emerald-700 cursor-pointer">
+        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" /></svg>
+        <span class="text-[10px] font-bold">เบิกคั่ว</span>
+      </div>
+      <div onclick="window.location.href='stock.html'" class="flex flex-col items-center justify-center w-[20%] text-slate-400 hover:text-emerald-700 cursor-pointer">
+        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg>
+        <span class="text-[10px] font-medium">สต๊อก</span>
+      </div>
+      <div onclick="window.location.href='report.html'" class="flex flex-col items-center justify-center w-[20%] text-slate-400 hover:text-emerald-700 cursor-pointer">
+        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
+        <span class="text-[10px] font-medium">รายงาน</span>
+      </div>
     </div>
   </div>
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxQywqP4da0BYdt_dHQtQl-kYlvGxmdJWNA59oqnZ_AM7SRyEESbMd73UD3Xx6VffQ/exec";
-    let allInventoryData = [];
-    let selectedRawPallet = null;
 
-    let selectedReadyBean = null;
-    let activeWOPool = [];
-
-    let dailySiftRecords = [];
-    let dailyRoastRecords = [];
-
+    let allInventory = [];
+    let roastingHistory = [];
+    let selectedRoastSource = null;
+    let selectedSiftPallet = null;
+    let roastCurveChart = null;
     let html5QrScanner = null;
     let activeTargetInputId = null;
 
+    document.addEventListener('DOMContentLoaded', () => {
+      const userName = localStorage.getItem('name') || 'ช่างคั่ว';
+      document.getElementById('header-user-name').innerText = userName;
+      document.getElementById('header-user-role').innerText = localStorage.getItem('role') || 'Roaster';
+      document.getElementById('header-avatar').innerText = userName.slice(0, 2).toUpperCase();
+
+      const now = new Date();
+      document.getElementById('roast-date-badge').innerText = now.toISOString().split('T')[0];
+
+      initDefaultRoastWO();
+      updateRoastCurveChart();
+      loadWIPInitialData();
+    });
+
     function handleLogout() {
-      if(confirm("ต้องการออกจากระบบใช่หรือไม่?")) {
+      if (confirm("ต้องการออกจากระบบใช่หรือไม่?")) {
         localStorage.clear();
-        window.location.href='index.html';
+        window.location.href = 'index.html';
       }
     }
 
-    window.onload = function() {
-      const now = new Date();
-      document.getElementById('today-date-badge').innerText = now.toISOString().split('T')[0];
-      initDefaultStartWO();
-      loadSavedActiveWOs();
-      loadSiftingData();
-      loadRoastingData();
-    };
-
-    // 🌟 เปิด/ปิด กล่องคู่มือ SOP ประจำหน้าจอ 🌟
     function toggleGlobalSOPGuide() {
-      const drawer = document.getElementById('sop-guide-drawer');
-      const icon = document.getElementById('sop-toggle-icon');
-      const isHidden = drawer.classList.contains('hidden');
-      drawer.classList.toggle('hidden', !isHidden);
-      icon.innerText = isHidden ? '▲' : '▼';
+      document.getElementById('sop-guide-drawer').classList.toggle('hidden');
     }
 
     function switchWIPTab(tab) {
-      document.getElementById('zone-hub').classList.toggle('hidden', tab !== 'hub');
-      document.getElementById('zone-roast').classList.toggle('hidden', tab !== 'roast');
-      document.getElementById('zone-sift').classList.toggle('hidden', tab !== 'sift');
-
-      document.getElementById('tab-btn-hub').className = tab === 'hub'
-        ? "px-4 py-2 font-bold rounded-lg bg-black text-white text-xs md:text-sm whitespace-nowrap shadow-sm transition cursor-pointer"
-        : "px-4 py-2 font-bold rounded-lg text-gray-500 hover:text-black hover:bg-gray-100 text-xs md:text-sm whitespace-nowrap transition cursor-pointer";
-
-      document.getElementById('tab-btn-roast').className = tab === 'roast'
-        ? "px-4 py-2 font-bold rounded-lg bg-black text-white text-xs md:text-sm whitespace-nowrap shadow-sm transition cursor-pointer"
-        : "px-4 py-2 font-bold rounded-lg text-gray-500 hover:text-black hover:bg-gray-100 text-xs md:text-sm whitespace-nowrap transition cursor-pointer";
-
-      document.getElementById('tab-btn-sift').className = tab === 'sift'
-        ? "px-4 py-2 font-bold rounded-lg bg-black text-white text-xs md:text-sm whitespace-nowrap shadow-sm transition cursor-pointer"
-        : "px-4 py-2 font-bold rounded-lg text-gray-500 hover:text-black hover:bg-gray-100 text-xs md:text-sm whitespace-nowrap transition cursor-pointer";
-
-      if(tab === 'roast') {
-        loadRoastingData();
-      }
-    }
-
-    function initDefaultStartWO() {
-      const now = new Date();
-      const yyyy = now.getFullYear();
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const dd = String(now.getDate()).padStart(2, '0');
-      const defaultWO = `WO-R${String(yyyy).slice(-2)}${mm}${dd}-01`;
-      document.getElementById('start_wo_input').value = defaultWO;
-      updateWOPreviewBadges();
-    }
-
-    function parseStartingWO(inputStr) {
-      const trimmed = (inputStr || '').trim().toUpperCase();
-      const match = trimmed.match(/^(.*?)(\d+)$/);
-      if (match) {
-        return { prefix: match[1], startNum: parseInt(match[2], 10), padLen: match[2].length };
-      }
-      return { prefix: trimmed + '-', startNum: 1, padLen: 2 };
-    }
-
-    function updateWOPreviewBadges() {
-      const startStr = document.getElementById('start_wo_input').value.trim();
-      const count = parseInt(document.getElementById('batch_wo_count_input').value) || 1;
-      const rangeLabel = document.getElementById('wo-range-label');
-
-      if (!startStr) {
-        if(rangeLabel) rangeLabel.innerText = "กรุณาระบุรหัส WO เริ่มต้น";
-        return;
-      }
-
-      const parsed = parseStartingWO(startStr);
-      const startWO = `${parsed.prefix}${String(parsed.startNum).padStart(parsed.padLen, '0')}`;
-      const endWO = `${parsed.prefix}${String(parsed.startNum + count - 1).padStart(parsed.padLen, '0')}`;
-
-      if (rangeLabel) {
-        rangeLabel.innerText = `${startWO} ➔ ${endWO} (${count} ใบ)`;
-      }
-    }
-
-    function loadSavedActiveWOs() {
-      const saved = localStorage.getItem('bj_active_roast_wos');
-      if (saved) {
-        try { activeWOPool = JSON.parse(saved); } catch(e) { activeWOPool = []; }
-      }
-      renderWOBadges();
-    }
-
-    function saveActiveWOs() {
-      localStorage.setItem('bj_active_roast_wos', JSON.stringify(activeWOPool));
-      renderWOBadges();
-    }
-
-    function createBlankWOsAction() {
-      const startStr = document.getElementById('start_wo_input').value.trim();
-      const count = parseInt(document.getElementById('batch_wo_count_input').value) || 1;
-
-      if (!startStr) return alert("กรุณาระบุรหัส WO เริ่มต้น");
-
-      const parsed = parseStartingWO(startStr);
-      const newCreated = [];
-
-      for (let i = 0; i < count; i++) {
-        const currentNum = parsed.startNum + i;
-        const woNum = `${parsed.prefix}${String(currentNum).padStart(parsed.padLen, '0')}`;
-        if (!activeWOPool.includes(woNum)) {
-          activeWOPool.push(woNum);
-          newCreated.push(woNum);
-        }
-      }
-
-      saveActiveWOs();
-      const nextStartNum = parsed.startNum + count;
-      document.getElementById('start_wo_input').value = `${parsed.prefix}${String(nextStartNum).padStart(parsed.padLen, '0')}`;
-      updateWOPreviewBadges();
-
-      alert(`สร้างรหัสใบงานคั่วใหม่ ${newCreated.length} ใบเรียบร้อยแล้ว!\nช่วงเลข: ${newCreated[0]} ถึง ${newCreated[newCreated.length - 1]}`);
-    }
-
-    function openA4PrintForActiveWOs() {
-      if (activeWOPool.length === 0) {
-        return alert("ยังไม่มีรายการรหัส WO วันนี้ กรุณากด '1. สร้างรหัส WO' ก่อนครับ");
-      }
-
-      const container = document.getElementById('traveler-pages-container');
-      container.innerHTML = '';
-      document.getElementById('traveler-pages-count').innerText = activeWOPool.length;
-
-      const now = new Date();
-      const dd = String(now.getDate()).padStart(2, '0');
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const yyyy = now.getFullYear();
-      const dateStr = `${dd}/${mm}/${yyyy + 543}`;
-
-      activeWOPool.forEach((woNum, idx) => {
-        const page = document.createElement('div');
-        page.className = "a4-traveler-page shadow-2xl border-2 border-black bg-white rounded-lg p-6 mx-auto space-y-3 text-black text-xs";
-        page.innerHTML = `
-          <div class="flex justify-between items-start border-b-2 border-black pb-2.5">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 bg-black text-white font-black flex items-center justify-center rounded-lg text-lg">BJ</div>
-              <div>
-                <h1 class="text-base font-black tracking-tight leading-none">BJ ROASTER - ใบนำงานการผลิตและคั่วกาแฟ</h1>
-                <p class="text-[10px] text-gray-600 font-bold mt-1">Roasting Production Traveler & QC Card</p>
-              </div>
-            </div>
-            <div class="text-right flex flex-col items-end">
-              <div id="tvl-qr-${idx}" class="p-1 bg-white border border-black mb-1"></div>
-              <span class="font-mono font-black text-lg tracking-wider text-black">${woNum}</span>
-            </div>
-          </div>
-
-          <div class="border-2 border-black p-3 rounded-lg bg-gray-50 space-y-1.5">
-            <div class="grid grid-cols-2 gap-2">
-              <p class="font-bold">วันที่: <span class="font-normal">${dateStr}</span></p>
-              <p class="font-bold">ผู้คั่ว: [ ____________________ ]</p>
-            </div>
-            <div class="grid grid-cols-2 gap-2 pt-1 border-t border-gray-200">
-              <p class="font-bold">ชื่อสารกาแฟ: [ _________________________________ ]</p>
-              <p class="font-bold">รหัส Lot: [ ________________________ ]</p>
-            </div>
-            <div class="pt-1 flex justify-between items-center">
-              <span class="font-bold">ระดับคั่ว: [ &nbsp; ] Light &nbsp;&nbsp; [ &nbsp; ] Medium &nbsp;&nbsp; [ &nbsp; ] Medium-Dark &nbsp;&nbsp; [ &nbsp; ] Dark</span>
-              <span class="font-bold">นน. สารเข้าเตา: [ _________ kg ]</span>
-            </div>
-          </div>
-
-          <div class="space-y-1">
-            <span class="font-black text-xs uppercase block border-b border-black pb-0.5">1. บันทึกอุณหภูมิและเวลาการคั่ว</span>
-            <table class="w-full border-collapse border border-black text-center text-[11px]">
-              <thead class="bg-gray-100 font-bold">
-                <tr>
-                  <th class="border border-black p-1.5">CT อุณหภูมิชาร์จ</th>
-                  <th class="border border-black p-1.5">TP จุดกลับตัว</th>
-                  <th class="border border-black p-1.5">YE จุดสีเหลือง / เวลา</th>
-                  <th class="border border-black p-1.5">FC แตกแรก / เวลา</th>
-                  <th class="border border-black p-1.5">SC แตกสอง</th>
-                  <th class="border border-black p-1.5">อุณหภูมิออก / เวลาออก</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="h-10">
-                  <td class="border border-black p-1.5 font-bold">[ _________ °C ]</td>
-                  <td class="border border-black p-1.5 font-bold">[ _________ °C ]</td>
-                  <td class="border border-black p-1.5 font-bold">[ _____ °C / ___:___ ]</td>
-                  <td class="border border-black p-1.5 font-bold">[ _____ °C / ___:___ ]</td>
-                  <td class="border border-black p-1.5 font-bold">[ _________ °C ]</td>
-                  <td class="border border-black p-1.5 font-bold">[ _____ °C / ___:___ ]</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="space-y-1">
-            <span class="font-black text-xs uppercase block border-b border-black pb-0.5">2. บันทึกน้ำหนักและผลตรวจวัดสี</span>
-            <div class="grid grid-cols-3 gap-2 text-center text-[11px] font-bold">
-              <div class="p-2 border-2 border-black rounded">นน. สารเข้าเตา:<br><span class="text-sm">[ ___________ kg ]</span></div>
-              <div class="p-2 border-2 border-black rounded">นน. ก่อนยิงสี:<br><span class="text-sm">[ ___________ kg ]</span></div>
-              <div class="p-2 border-2 border-black rounded">นน. หลังยิงสี (กาแฟดี):<br><span class="text-sm">[ ___________ kg ]</span></div>
-            </div>
-
-            <table class="w-full border-collapse border border-black text-center text-[11px] mt-1.5">
-              <thead class="bg-gray-100 font-bold">
-                <tr>
-                  <th class="border border-black p-1.5">นน. Defect ชั่งจริง</th>
-                  <th class="border border-black p-1.5">วัดค่าสี 1</th>
-                  <th class="border border-black p-1.5">วัดค่าสี 2</th>
-                  <th class="border border-black p-1.5">วัดค่าสี 3</th>
-                  <th class="border border-black p-1.5 bg-gray-200">ค่าสีเฉลี่ย</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="h-8">
-                  <td class="border border-black p-1.5 font-bold">[ __________ kg ]</td>
-                  <td class="border border-black p-1.5">[ ____________ ]</td>
-                  <td class="border border-black p-1.5">[ ____________ ]</td>
-                  <td class="border border-black p-1.5">[ ____________ ]</td>
-                  <td class="border border-black p-1.5 font-black bg-gray-50">[ ____________ ]</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="border-2 border-black rounded-lg p-2.5 space-y-2">
-            <p class="font-bold">หมายเหตุการผลิต: [ __________________________________________________________________________________ ]</p>
-            <div class="grid grid-cols-2 gap-4 pt-2 border-t border-gray-300 text-center font-bold">
-              <div>ลายเซ็นผู้คั่ว: __________________________</div>
-              <div>ลายเซ็นผู้รับมอบ Packing: __________________________</div>
-            </div>
-          </div>
-        `;
-        container.appendChild(page);
-
-        setTimeout(() => {
-          const qrBox = document.getElementById(`tvl-qr-${idx}`);
-          if (qrBox && typeof QRCode !== 'undefined') {
-            new QRCode(qrBox, { text: woNum, width: 80, height: 80, correctLevel: QRCode.CorrectLevel.M });
-          }
-        }, 50);
-      });
-
-      document.getElementById('a4-traveler-modal').style.display = 'flex';
-    }
-
-    function closeA4TravelerModal() {
-      document.getElementById('a4-traveler-modal').style.display = 'none';
-    }
-
-    function renderWOBadges() {
-      const container = document.getElementById('generated-wo-badges');
-      if (!container) return;
-      container.innerHTML = '';
-
-      if (activeWOPool.length === 0) {
-        container.innerHTML = `<span class="text-gray-400 text-xs py-1">ยังไม่มีรหัส WO กดปุ่ม "1. สร้างรหัส WO" เพื่อเริ่มงาน</span>`;
-        return;
-      }
-
-      activeWOPool.forEach((wo) => {
-        const itemBox = document.createElement('div');
-        itemBox.className = "flex items-center gap-1.5 px-3 py-1.5 bg-white border border-gray-300 rounded-lg shadow-sm hover:border-black transition";
-        itemBox.innerHTML = `
-          <span class="font-mono font-black text-xs cursor-pointer text-black hover:underline" title="คลิกเพื่อนำรหัสไปใส่ในช่องสแกนหน้าเตาคั่ว">${wo}</span>
-          <button type="button" onclick="deleteSingleWO('${wo}')" class="text-gray-400 hover:text-black font-bold text-sm pl-1.5 border-l border-gray-200 cursor-pointer" title="ลบใบงานนี้">&times;</button>
-        `;
-        itemBox.children[0].onclick = () => {
-          switchWIPTab('roast');
-          document.getElementById('roast_wo_input').value = wo;
-          document.getElementById('roast_green_weight').focus();
-        };
-        container.appendChild(itemBox);
+      ['roast', 'wo', 'sift'].forEach(t => {
+        document.getElementById(`view-wip-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`wip-tab-${t}`).className = t === tab
+          ? "px-4 py-2 rounded-full text-xs font-bold bg-emerald-700 text-white shadow-sm cursor-pointer whitespace-nowrap"
+          : "px-4 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 cursor-pointer whitespace-nowrap";
       });
     }
 
-    function deleteSingleWO(woNum) {
-      if (!confirm(`ต้องการลบใบงาน [${woNum}] ออกใช่หรือไม่?`)) return;
-      activeWOPool = activeWOPool.filter(w => w !== woNum);
-      saveActiveWOs();
+    function initDefaultRoastWO() {
+      const now = new Date();
+      const yy = String(now.getFullYear()).slice(-2);
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const rand = String(now.getTime()).slice(-2);
+      const wo = `WO-R${yy}${mm}${dd}-${rand}`;
+      document.getElementById('wo_gen_number').value = wo;
+      if (!document.getElementById('roast_wo_input').value) {
+        document.getElementById('roast_wo_input').value = wo;
+      }
     }
 
-    function clearAllUnusedWOs() {
-      if (activeWOPool.length === 0) return alert("ไม่มีใบงานค้างอยู่ในรายการ");
-      if (!confirm(`ต้องการล้างใบงานที่สร้างเผื่อไว้ทั้งหมด (${activeWOPool.length} ใบ) ใช่หรือไม่?`)) return;
-      activeWOPool = [];
-      saveActiveWOs();
-      alert("ล้างรายการใบงานเผื่อเรียบร้อยแล้ว");
-    }
-
-    // =========================================================================
-    // 🌾 ฟังก์ชันเตรียมสาร (แท็บ 3)
-    // =========================================================================
-    async function loadSiftingData() {
+    async function loadWIPInitialData() {
       try {
-        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: 'get_inventory' }) });
+        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: 'get_full_factory_reports' }) });
         const result = await res.json();
-        if(result.success && result.data) {
-          allInventoryData = result.data;
+        if (result.success && result.data) {
+          allInventory = result.data.inventory || [];
+          roastingHistory = result.data.roasting || [];
+          updateWIPKPIs();
+          renderHistoryTable();
         }
-      } catch(e) {}
+      } catch (e) {}
     }
 
-    function onSiftPalletIdInputChanged() {
-      const val = document.getElementById('sift_pallet_id').value.trim();
-      if(!val) {
-        document.getElementById('sift-pallet-info').classList.add('hidden');
-        selectedRawPallet = null;
-        return;
-      }
+    function updateWIPKPIs() {
+      const batches = roastingHistory.length;
+      const goodSum = roastingHistory.reduce((s, r) => s + (parseFloat(r.postsort_weight) || 0), 0);
+      const openSum = allInventory.filter(i => i.location === 'RT-OPEN-01' && i.status === 'Active').reduce((s, i) => s + (parseFloat(i.weight_current) || 0), 0);
+      const defSum = allInventory.filter(i => i.barcode_id === 'PAL-DEF-01' || i.location === 'RT-DEFECT-01').reduce((s, i) => s + (parseFloat(i.weight_current) || 0), 0);
 
-      selectedRawPallet = allInventoryData.find(p => 
-        (p.barcode_id === val || p.pallet_id === val) &&
-        p.status === 'Active' &&
-        parseFloat(p.weight_current) > 0
-      );
+      document.getElementById('kpi-roast-batches').innerText = `${batches} แบทช์`;
+      document.getElementById('kpi-good-roasted').innerText = `${goodSum.toFixed(1)} kg`;
+      document.getElementById('kpi-open-sacks').innerText = `${openSum.toFixed(1)} kg`;
+      document.getElementById('kpi-defect-accum').innerText = `${defSum.toFixed(1)} kg`;
+    }
 
-      if (selectedRawPallet) {
-        setSiftPallet(selectedRawPallet);
+    function toggleDirectPickUI() {
+      const checked = document.getElementById('chk_direct_bj_pick').checked;
+      document.getElementById('direct-pick-box').classList.toggle('hidden', !checked);
+      calcMassBalance();
+    }
+
+    function onRoastBeanSourceChanged() {
+      const val = document.getElementById('roast_bean_barcode').value.trim().toUpperCase();
+      selectedRoastSource = allInventory.find(i => i.status === 'Active' && (i.barcode_id === val || i.location === val));
+      if (selectedRoastSource) {
+        document.getElementById('roast-source-name').innerText = selectedRoastSource.item_name;
+        document.getElementById('roast-source-weight').innerText = `${parseFloat(selectedRoastSource.weight_current).toFixed(1)} kg`;
+        if (selectedRoastSource.location && selectedRoastSource.location.startsWith('BJI')) {
+          document.getElementById('chk_direct_bj_pick').checked = true;
+          toggleDirectPickUI();
+        }
       } else {
-        document.getElementById('sift-pallet-info').classList.add('hidden');
-        selectedRawPallet = null;
+        document.getElementById('roast-source-name').innerText = "ไม่พบข้อมูล";
+        document.getElementById('roast-source-weight').innerText = "0.0 kg";
       }
     }
 
-    function setSiftPallet(p) {
-      selectedRawPallet = p;
-      document.getElementById('sift_pallet_id').value = p.barcode_id || p.pallet_id;
-      document.getElementById('info-bean-name').innerText = p.item_name || 'สารกาแฟ';
-      document.getElementById('info-pallet-loc').innerText = p.location || 'แร็ค BJ';
-      document.getElementById('info-raw-weight').innerText = `${parseFloat(p.weight_current).toFixed(2)} kg`;
-      document.getElementById('info-raw-sacks').innerText = `${p.sacks || Math.round(parseFloat(p.weight_current)/50) || 1} กระสอบ`;
-      document.getElementById('info-lot-code').innerText = p.lot_code || '-';
+    function calcMassBalance() {
+      const greenW = parseFloat(document.getElementById('roast_green_w').value) || 0;
+      const preW = parseFloat(document.getElementById('roast_presort_w').value) || 0;
+      const postW = parseFloat(document.getElementById('roast_postsort_w').value) || 0;
+      const defW = parseFloat(document.getElementById('roast_defect_w').value) || 0;
 
-      document.getElementById('sift-pallet-info').classList.remove('hidden');
-      calculateSiftingMath();
-      document.getElementById('sift_picked_sacks').focus();
+      const lossPct = greenW > 0 && preW > 0 ? (((greenW - preW) / greenW) * 100).toFixed(2) : "0.00";
+      const dustLoss = preW > 0 ? Math.max(0, preW - postW - defW).toFixed(2) : "0.00";
+
+      document.getElementById('calc-roast-loss').innerText = `${lossPct}%`;
+      document.getElementById('calc-dust-loss').innerText = `${dustLoss} kg`;
+
+      if (document.getElementById('chk_direct_bj_pick').checked) {
+        const pickedW = parseFloat(document.getElementById('roast_picked_weight').value) || 0;
+        const openLeft = Math.max(0, pickedW - greenW);
+        document.getElementById('open-sack-calc-note').innerText = `เศษเปิดค้าง 1 กระสอบเข้า RT-OPEN-01: ${openLeft.toFixed(2)} kg`;
+      }
     }
 
-    function calculateSiftingMath() {
-      if(!selectedRawPallet) return;
-      const totalRawWeight = parseFloat(selectedRawPallet.weight_current) || 0;
-      const totalRawSacks = parseInt(selectedRawPallet.sacks) || Math.round(totalRawWeight / 50) || 1;
-      const avgSackWeight = totalRawSacks > 0 ? (totalRawWeight / totalRawSacks) : 50;
+    function calcAvgColor() {
+      const vals = [1, 2, 3].map(n => parseFloat(document.getElementById(`color_${n}`).value)).filter(v => !isNaN(v) && v > 0);
+      document.getElementById('color_avg').value = vals.length > 0 ? (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1) : '-';
+    }
 
-      const pickedSacks = parseInt(document.getElementById('sift_picked_sacks').value) || 0;
-      const cleanWeight = parseFloat(document.getElementById('sift_clean_weight').value) || 0;
-      const wasteWeight = parseFloat(document.getElementById('sift_waste_weight').value) || 0;
+    function updateRoastCurveChart() {
+      const ct = parseFloat(document.getElementById('ct_temp').value) || 195;
+      const tp = parseFloat(document.getElementById('tp_temp').value) || 88;
+      const ye = parseFloat(document.getElementById('ye_temp').value) || 152;
+      const fc = parseFloat(document.getElementById('fc_temp').value) || 196;
+      const drop = parseFloat(document.getElementById('drop_temp').value) || 208;
 
-      const pickedRawWeight = pickedSacks * avgSackWeight;
-      const remainSacks = totalRawSacks - pickedSacks;
-      const remainWeight = totalRawWeight - pickedRawWeight;
+      const ctx = document.getElementById('roast-curve-chart');
+      if (!ctx) return;
+      if (roastCurveChart) roastCurveChart.destroy();
 
-      if (pickedSacks > 0) {
-        document.getElementById('math-bj-remaining-label').innerText = `${remainSacks > 0 ? remainSacks : 0} กระสอบ (${(remainWeight > 0 ? remainWeight : 0).toFixed(1)} kg)`;
+      roastCurveChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['Charge', 'Turning', 'Yellow', 'First Crack', 'Drop'],
+          datasets: [{
+            label: 'อุณหภูมิเมล็ดกาแฟ',
+            data: [ct, tp, ye, fc, drop],
+            borderColor: '#15803D',
+            backgroundColor: 'rgba(21, 128, 61, 0.12)',
+            borderWidth: 2.5,
+            fill: true,
+            tension: 0.35,
+            pointBackgroundColor: '#15803D',
+            pointRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false } },
+            y: { suggestedMin: 60, suggestedMax: 225, grid: { color: '#F1F5F9' } }
+          }
+        }
+      });
+    }
+
+    async function submitRoastBatch() {
+      const woNum = document.getElementById('roast_wo_input').value.trim().toUpperCase();
+      const greenW = parseFloat(document.getElementById('roast_green_w').value) || 0;
+      const postW = parseFloat(document.getElementById('roast_postsort_w').value) || 0;
+      const destBin = document.getElementById('roast_dest_bin').value.trim().toUpperCase();
+
+      if (!woNum || greenW <= 0 || postW <= 0) return alert("กรุณาระบุเลขใบงานและน้ำหนักคั่วให้ครบถ้วน");
+
+      const isDirect = document.getElementById('chk_direct_bj_pick').checked;
+      const pickedW = parseFloat(document.getElementById('roast_picked_weight').value) || greenW;
+      const openLeft = isDirect ? Math.max(0, pickedW - greenW) : 0;
+
+      const btn = document.getElementById('btn-submit-roast');
+      btn.innerText = "กำลังบันทึกข้อมูล...";
+      btn.disabled = true;
+
+      const payload = {
+        action: 'issue_roast_batch_super',
+        wo_number: woNum,
+        batch_no: document.getElementById('roast_batch_no').value,
+        barcode_id: selectedRoastSource ? selectedRoastSource.barcode_id : document.getElementById('roast_bean_barcode').value,
+        bean_name: selectedRoastSource ? selectedRoastSource.item_name : 'กาแฟคั่ว',
+        lot_code: selectedRoastSource ? selectedRoastSource.lot_code : '-',
+        is_direct_bj_pick: isDirect,
+        picked_sacks: parseInt(document.getElementById('roast_picked_sacks').value) || 1,
+        picked_weight: pickedW,
+        open_sack_weight: openLeft,
+        green_weight: greenW,
+        presort_weight: parseFloat(document.getElementById('roast_presort_w').value) || postW,
+        postsort_weight: postW,
+        defect_weight: parseFloat(document.getElementById('roast_defect_w').value) || 0,
+        defect_pallet: 'PAL-DEF-01',
+        dust_loss: parseFloat(document.getElementById('calc-dust-loss').innerText) || 0,
+        destination_location: destBin,
+        roast_level: document.getElementById('roast_level').value,
+        color_avg: document.getElementById('color_avg').value,
+        ct_temp: document.getElementById('ct_temp').value,
+        tp_temp: document.getElementById('tp_temp').value,
+        ye_temp: document.getElementById('ye_temp').value,
+        ye_time: document.getElementById('ye_time').value,
+        fc_temp: document.getElementById('fc_temp').value,
+        fc_time: document.getElementById('fc_time').value,
+        sc_temp: document.getElementById('sc_temp').value,
+        drop_temp: document.getElementById('drop_temp').value,
+        drop_time: document.getElementById('drop_time').value,
+        total_time: document.getElementById('total_time').value,
+        notes: document.getElementById('roast_notes').value,
+        operator: localStorage.getItem('name') || 'Roaster'
+      };
+
+      try {
+        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
+        const result = await res.json();
+        alert(result.message);
+        initDefaultRoastWO();
+        loadWIPInitialData();
+      } catch (e) {
+        alert("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้");
+      } finally {
+        btn.innerText = "บันทึกจบการคั่วและส่งเข้าถังพัก";
+        btn.disabled = false;
+      }
+    }
+
+    function onSiftPalletChanged() {
+      const val = document.getElementById('sift_pallet_input').value.trim().toUpperCase();
+      selectedSiftPallet = allInventory.find(i => i.status === 'Active' && (i.barcode_id === val || i.location === val));
+      if (selectedSiftPallet) {
+        document.getElementById('sift-bean-name').innerText = selectedSiftPallet.item_name;
+        document.getElementById('sift-pallet-remain').innerText = `${parseFloat(selectedSiftPallet.weight_current).toFixed(1)} kg`;
       } else {
-        document.getElementById('math-bj-remaining-label').innerText = `${totalRawSacks} กระสอบ (${totalRawWeight.toFixed(1)} kg)`;
+        document.getElementById('sift-bean-name').innerText = "-";
+        document.getElementById('sift-pallet-remain').innerText = "0 kg";
       }
+    }
 
-      const bags = Math.floor(cleanWeight / 30);
-      const remainder = (cleanWeight % 30).toFixed(2);
-      document.getElementById('calc-sacks-hint').innerText = `แบ่งหน่วยคั่ว 30 kg ได้: ${bags} ถุง (เศษ ${remainder} kg)`;
-
-      const wastePct = pickedRawWeight > 0 ? ((wasteWeight / pickedRawWeight) * 100).toFixed(2) : '0.00';
-      document.getElementById('math-waste-percent').innerText = `${wastePct}%`;
-
-      const diff = pickedRawWeight - (cleanWeight + wasteWeight);
-      document.getElementById('math-shrinkage').innerText = `${diff.toFixed(2)} kg`;
+    function calcSiftMath() {
+      const rawW = parseFloat(document.getElementById('sift_raw_weight').value) || 0;
+      const cleanW = parseFloat(document.getElementById('sift_clean_weight').value) || 0;
+      const wasteW = parseFloat(document.getElementById('sift_waste_weight').value) || 0;
+      const pct = rawW > 0 ? ((wasteW / rawW) * 100).toFixed(2) : "0.00";
+      const shrink = Math.max(0, rawW - cleanW - wasteW).toFixed(2);
+      document.getElementById('sift-waste-pct').innerText = `${pct}%`;
+      document.getElementById('sift-shrinkage').innerText = `${shrink} kg`;
     }
 
     async function submitSiftingProcess() {
-      const palletId = document.getElementById('sift_pallet_id').value.trim();
-      const pickedSacks = parseInt(document.getElementById('sift_picked_sacks').value) || 0;
-      const cleanWeight = parseFloat(document.getElementById('sift_clean_weight').value) || 0;
-      const wasteWeight = parseFloat(document.getElementById('sift_waste_weight').value) || 0;
-      const destLocation = document.getElementById('sift_dest_location').value.trim();
-
-      if(!selectedRawPallet && palletId) {
-        onSiftPalletIdInputChanged();
-      }
-
-      if(!selectedRawPallet) return alert("กรุณายิงสแกน QR ป้ายพาเลทต้นทางก่อน");
-      if(pickedSacks <= 0) return alert("กรุณาระบุจำนวนกระสอบที่เบิกมาร่อน");
-      if(cleanWeight <= 0) return alert("กรุณาระบุน้ำหนักสารพร้อมคั่ว");
-      if(!destLocation) return alert("กรุณายิงสแกน QR ถังพักสารสะอาดปลายทาง (เช่น RT-SIFT-L-01 หรือ RT-ROAST-01)");
-
-      const totalRawWeight = parseFloat(selectedRawPallet.weight_current) || 0;
-      const totalRawSacks = parseInt(selectedRawPallet.sacks) || Math.round(totalRawWeight / 50) || 1;
-      const avgSackWeight = totalRawSacks > 0 ? (totalRawWeight / totalRawSacks) : 50;
-      const pickedRawWeight = pickedSacks * avgSackWeight;
-
-      const confirmMsg = `ยืนยันบันทึกผลการเตรียมสาร [${selectedRawPallet.item_name}]?\n\n` +
-        `- พาเลทเดิมบนแร็ค BJ: ตัดเบิก ${pickedSacks} กระสอบ (หัก ${pickedRawWeight.toFixed(1)} kg)\n` +
-        `- สารสะอาดพร้อมคั่ว: ${cleanWeight} kg ➔ ย้ายเข้าถัง [${destLocation}]\n` +
-        `- สิ่งเจือปนคัดทิ้ง: ${wasteWeight} kg\n` +
-        `- จะเหลือกองบนแร็ค BJ: ${totalRawSacks - pickedSacks} กระสอบ (${(totalRawWeight - pickedRawWeight).toFixed(1)} kg)\n\n` +
-        `*สต๊อกบนแร็ค BJ และถังปลายทางจะถูกอัปเดตตามจริง*`;
-
-      if(!confirm(confirmMsg)) return;
+      if (!selectedSiftPallet) return alert("กรุณาสแกนพาเลทสารดิบก่อน");
+      const rawW = parseFloat(document.getElementById('sift_raw_weight').value) || 0;
+      const cleanW = parseFloat(document.getElementById('sift_clean_weight').value) || 0;
+      if (rawW <= 0 || cleanW <= 0) return alert("กรุณากรอกน้ำหนักสารดิบและสารสะอาด");
 
       const btn = document.getElementById('btn-submit-sift');
       btn.innerText = "กำลังบันทึก...";
@@ -1157,376 +931,93 @@
           method: "POST",
           body: JSON.stringify({
             action: 'process_sifting_advanced',
-            pallet_id: selectedRawPallet.barcode_id || selectedRawPallet.pallet_id,
-            bean_name: selectedRawPallet.item_name,
-            lot_code: selectedRawPallet.lot_code,
-            picked_sacks: pickedSacks,
-            picked_raw_weight: pickedRawWeight,
-            clean_weight: cleanWeight,
-            waste_weight: wasteWeight,
-            shrinkage: (pickedRawWeight - (cleanWeight + wasteWeight)).toFixed(2),
-            destination_location: destLocation,
-            raw_location: selectedRawPallet.location,
-            operator: localStorage.getItem('name') || "Operator"
+            pallet_id: selectedSiftPallet.barcode_id,
+            bean_name: selectedSiftPallet.item_name,
+            lot_code: selectedSiftPallet.lot_code,
+            picked_sacks: parseInt(document.getElementById('sift_picked_sacks').value) || 1,
+            picked_raw_weight: rawW,
+            clean_weight: cleanW,
+            waste_weight: parseFloat(document.getElementById('sift_waste_weight').value) || 0,
+            shrinkage: document.getElementById('sift-shrinkage').innerText,
+            destination_location: document.getElementById('sift_dest_bin').value.trim().toUpperCase(),
+            operator: localStorage.getItem('name') || 'Operator'
           })
         });
         const result = await res.json();
         alert(result.message);
-
-        dailySiftRecords.push({ raw: pickedRawWeight, clean: cleanWeight, waste: wasteWeight });
-        updateDailySiftSummary();
-
-        addSiftHistoryRow(selectedRawPallet.item_name, selectedRawPallet.lot_code, selectedRawPallet.barcode_id, destLocation, pickedSacks, cleanWeight, wasteWeight);
-
-        document.getElementById('sift_pallet_id').value = '';
-        document.getElementById('sift_picked_sacks').value = '';
-        document.getElementById('sift_clean_weight').value = '';
-        document.getElementById('sift_waste_weight').value = '0.00';
-        document.getElementById('sift_dest_location').value = '';
-        document.getElementById('sift-pallet-info').classList.add('hidden');
-        selectedRawPallet = null;
-
-        loadSiftingData();
-        loadRoastingData();
-      } catch(e) {
-        alert("เชื่อมต่อไม่สำเร็จ");
+        loadWIPInitialData();
+      } catch (e) {
+        alert("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้");
       } finally {
-        btn.innerText = "บันทึกสารพร้อมคั่วและย้ายเข้าถังพัก RT (Done)";
+        btn.innerText = "บันทึกการร่อนสารและย้ายเข้าถัง";
         btn.disabled = false;
       }
     }
 
-    function updateDailySiftSummary() {
-      const count = dailySiftRecords.length;
-      const rawSum = dailySiftRecords.reduce((sum, r) => sum + r.raw, 0);
-      const cleanSum = dailySiftRecords.reduce((sum, r) => sum + r.clean, 0);
-      const wasteSum = dailySiftRecords.reduce((sum, r) => sum + r.waste, 0);
+    function renderHistoryTable() {
+      const box = document.getElementById('recent-roast-list');
+      const q = document.getElementById('wip_search_input').value.trim().toLowerCase();
+      let list = roastingHistory.slice().reverse();
+      if (q) list = list.filter(r => (r.wo_number && r.wo_number.toLowerCase().includes(q)) || (r.bean_name && r.bean_name.toLowerCase().includes(q)));
 
-      document.getElementById('kpi-sift-count').innerText = `${count} รอบ`;
-      document.getElementById('kpi-sift-raw-weight').innerText = `${rawSum.toFixed(1)} kg`;
-      document.getElementById('kpi-sift-clean-weight').innerText = `${cleanSum.toFixed(1)} kg`;
-      const wastePct = rawSum > 0 ? ((wasteSum / rawSum) * 100).toFixed(1) : '0.0';
-      document.getElementById('kpi-sift-waste-weight').innerText = `${wasteSum.toFixed(1)} kg (${wastePct}%)`;
-    }
-
-    function addSiftHistoryRow(name, lot, pallet, dest, sacks, clean, waste) {
-      const tbody = document.getElementById('sift-history-tbody');
-      const tr = document.createElement('tr');
-      tr.className = "hover:bg-gray-50";
-      tr.innerHTML = `
-        <td class="py-2 px-3 font-bold text-black">${name}</td>
-        <td class="py-2 px-3 text-center font-mono font-bold text-black">${lot || '-'}</td>
-        <td class="py-2 px-3 text-center font-mono text-gray-500">${pallet}</td>
-        <td class="py-2 px-3 text-center font-mono font-black text-black">${dest}</td>
-        <td class="py-2 px-3 text-right font-black text-black">${sacks} กระสอบ</td>
-        <td class="py-2 px-3 text-right font-black text-black">${clean.toFixed(2)} kg</td>
-        <td class="py-2 px-3 text-right text-black font-semibold">${waste.toFixed(2)} kg</td>
-        <td class="py-2 px-3 text-center text-gray-500">${localStorage.getItem('name') || 'Admin'}</td>
-      `;
-      if(tbody.children[0] && tbody.children[0].children.length === 1) tbody.innerHTML = '';
-      tbody.prepend(tr);
-    }
-
-    // =========================================================================
-    // 🔥 ฟังก์ชันคั่วกาแฟหน้าเตา (แท็บ 2)
-    // =========================================================================
-    async function loadRoastingData() {
-      try {
-        const resInv = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: 'get_inventory' }) });
-        const resultInv = await resInv.json();
-        if(resultInv.success && resultInv.data) {
-          allInventoryData = resultInv.data;
-        }
-      } catch(e) {}
-    }
-
-    function onRoastBarcodeInputChanged() {
-      const val = document.getElementById('roast_barcode_input').value.trim();
-      if(!val) return;
-
-      selectedReadyBean = allInventoryData.find(b => 
-        (b.barcode_id === val || b.pallet_id === val) &&
-        b.status === 'Active' &&
-        parseFloat(b.weight_current) > 0
-      );
-
-      const pickBox = document.getElementById('bj-pallet-pick-box');
-
-      if (selectedReadyBean) {
-        document.getElementById('roast-info-name').innerText = selectedReadyBean.item_name || 'สารกาแฟ';
-        document.getElementById('roast-info-barcode').innerText = selectedReadyBean.barcode_id;
-        document.getElementById('roast-info-location').innerText = selectedReadyBean.location || 'คลัง RT';
-        document.getElementById('roast-info-stock').innerText = `${parseFloat(selectedReadyBean.weight_current).toFixed(2)} kg`;
-        
-        const sacksCount = parseInt(selectedReadyBean.sacks) || Math.round(parseFloat(selectedReadyBean.weight_current)/50) || 1;
-        document.getElementById('roast-info-sacks').innerText = `${sacksCount} กระสอบ`;
-        document.getElementById('roast-info-lot').innerText = selectedReadyBean.lot_code || '-';
-
-        if (selectedReadyBean.location && selectedReadyBean.location.startsWith('BJI')) {
-          pickBox.classList.remove('hidden');
-          const avgPerSack = parseFloat(selectedReadyBean.weight_current) / sacksCount;
-          document.getElementById('roast_picked_sacks').value = '1';
-          document.getElementById('roast_picked_weight').value = avgPerSack.toFixed(2);
-          document.getElementById('roast_green_weight').value = avgPerSack.toFixed(2);
-        } else {
-          pickBox.classList.add('hidden');
-          document.getElementById('roast_green_weight').value = parseFloat(selectedReadyBean.weight_current).toFixed(2);
-        }
-
-        calculateRoastYieldMath();
-      } else {
-        document.getElementById('roast-info-name').innerText = "ไม่พบสารรหัสนี้ในระบบ";
-        document.getElementById('roast-info-barcode').innerText = val;
-        document.getElementById('roast-info-location').innerText = "-";
-        document.getElementById('roast-info-stock').innerText = "0.00 kg";
-        document.getElementById('roast-info-sacks').innerText = "0 กระสอบ";
-        document.getElementById('roast-info-lot').innerText = "-";
-        pickBox.classList.add('hidden');
-        selectedReadyBean = null;
-      }
-    }
-
-    function calculateRoastYieldMath() {
-      const greenW = parseFloat(document.getElementById('roast_green_weight').value) || 0;
-      const preW = parseFloat(document.getElementById('roast_presort_weight').value) || 0;
-      const postW = parseFloat(document.getElementById('roast_postsort_weight').value) || 0;
-      const defectW = parseFloat(document.getElementById('roast_defect_weight').value) || 0;
-
-      if (selectedReadyBean && selectedReadyBean.location && selectedReadyBean.location.startsWith('BJI')) {
-        const totalBJWeight = parseFloat(selectedReadyBean.weight_current) || 0;
-        const totalBJSacks = parseInt(selectedReadyBean.sacks) || Math.round(totalBJWeight / 50) || 1;
-        
-        const pickedSacks = parseInt(document.getElementById('roast_picked_sacks').value) || 0;
-        const pickedWeight = parseFloat(document.getElementById('roast_picked_weight').value) || 0;
-
-        const remainBJSacks = totalBJSacks - pickedSacks;
-        const remainBJWeight = totalBJWeight - pickedWeight;
-
-        document.getElementById('bj-rack-remain-label').innerText = `${remainBJSacks > 0 ? remainBJSacks : 0} กระสอบ (${(remainBJWeight > 0 ? remainBJWeight : 0).toFixed(1)} kg)`;
-
-        const openSackWeight = pickedWeight - greenW;
-        if (openSackWeight > 0) {
-          document.getElementById('open-sack-remain-label').innerText = `1 กระสอบ (${openSackWeight.toFixed(2)} kg)`;
-        } else {
-          document.getElementById('open-sack-remain-label').innerText = `0 กระสอบ (0.00 kg)`;
-        }
+      if (list.length === 0) {
+        box.innerHTML = `<div class="py-4 text-center text-slate-400">ยังไม่มีประวัติการคั่ว</div>`;
+        return;
       }
 
-      if (greenW > 0 && preW > 0) {
-        document.getElementById('math-roast-loss').innerText = `${(((greenW - preW) / greenW) * 100).toFixed(2)}%`;
-      } else {
-        document.getElementById('math-roast-loss').innerText = `0.00%`;
-      }
-
-      if (preW > 0 && defectW > 0) {
-        document.getElementById('math-defect-rate').innerText = `${((defectW / preW) * 100).toFixed(2)}%`;
-      } else {
-        document.getElementById('math-defect-rate').innerText = `0.00%`;
-      }
-
-      if (preW > 0) {
-        const dustDiff = preW - (postW + defectW);
-        document.getElementById('math-dust-loss').innerText = `${dustDiff.toFixed(2)} kg`;
-      } else {
-        document.getElementById('math-dust-loss').innerText = `0.00 kg`;
-      }
-
-      const c1 = parseFloat(document.getElementById('color_val_1').value);
-      const c2 = parseFloat(document.getElementById('color_val_2').value);
-      const c3 = parseFloat(document.getElementById('color_val_3').value);
-      let sum = 0, count = 0;
-      if (!isNaN(c1)) { sum += c1; count++; }
-      if (!isNaN(c2)) { sum += c2; count++; }
-      if (!isNaN(c3)) { sum += c3; count++; }
-      document.getElementById('color_val_avg').innerText = count > 0 ? (sum / count).toFixed(1) : '-';
+      box.innerHTML = list.slice(0, 8).map(r => `
+        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 flex justify-between items-center">
+          <div>
+            <span class="font-mono font-bold text-[10px] text-emerald-700 block">${r.wo_number}</span>
+            <b class="text-slate-900">${r.bean_name}</b>
+            <span class="text-[10px] text-slate-400 block">ค่าสี: ${r.color_avg || '-'} | Loss: ${r.roast_loss_pct}%</span>
+          </div>
+          <div class="text-right">
+            <b class="text-sm font-black text-slate-900 block">${parseFloat(r.postsort_weight || 0).toFixed(1)} kg</b>
+            <span class="text-[10px] text-slate-400">${r.operator || 'Roaster'}</span>
+          </div>
+        </div>
+      `).join('');
     }
 
-    async function submitFullRoastBatch() {
-      const greenW = parseFloat(document.getElementById('roast_green_weight').value) || 0;
-      const preW = parseFloat(document.getElementById('roast_presort_weight').value) || 0;
-      const postW = parseFloat(document.getElementById('roast_postsort_weight').value) || 0;
-      const defectW = parseFloat(document.getElementById('roast_defect_weight').value) || 0;
-
-      const barcode = document.getElementById('roast_barcode_input').value.trim();
-      const woNum = document.getElementById('roast_wo_input').value.trim();
-      const destLocation = document.getElementById('roast_dest_location').value.trim();
-      const defectPallet = document.getElementById('select_defect_pallet').value;
-
-      if(!woNum) return alert("กรุณาระบุหรือสแกน QR รหัสใบงานคั่วจากกระดาษ A4");
-      if(!destLocation) return alert("กรุณายิงสแกน QR ถังพักกาแฟคั่วปลายทาง (เช่น RT-REST-01)");
-
-      if(!selectedReadyBean && barcode) {
-        onRoastBarcodeInputChanged();
-      }
-
-      if(!selectedReadyBean) return alert("กรุณายิงสแกน QR ถังสารสะอาดหรือพาเลท BJ ก่อน");
-      if(greenW <= 0 || postW <= 0) return alert("กรุณาระบุน้ำหนักสารที่เทลงเตา และน้ำหนักกาแฟดีหลังยิงสี");
-
-      const isDirectBJPick = selectedReadyBean.location && selectedReadyBean.location.startsWith('BJI');
-      const pickedSacks = isDirectBJPick ? (parseInt(document.getElementById('roast_picked_sacks').value) || 1) : 0;
-      const pickedWeight = isDirectBJPick ? (parseFloat(document.getElementById('roast_picked_weight').value) || greenW) : greenW;
-      const openSackWeight = (pickedWeight - greenW > 0) ? (pickedWeight - greenW).toFixed(2) : 0;
-
-      const dustLoss = (preW > 0 ? preW - (postW + defectW) : 0).toFixed(2);
-      const roastLevel = document.getElementById('roast_level_select').value;
-      const lotCode = selectedReadyBean.lot_code || '-';
-      const colorAvg = document.getElementById('color_val_avg').innerText;
-      const rLoss = greenW > 0 && preW > 0 ? ((greenW - preW) / greenW) * 100 : 0;
-
-      const confirmMsg = `ยืนยันบันทึกผลการคั่ว [${selectedReadyBean.item_name}]?\n\n` +
-        `- เลขใบงานคั่ว: ${woNum}\n` +
-        `- รหัส Lot: ${lotCode}\n` +
-        `- นน. สารเข้าเตา: ${greenW} kg\n` +
-        `- นน. กาแฟดี: ${postW} kg ➔ เข้าถัง [${destLocation}]\n` +
-        `- นน. Defect: ${defectW} kg ➔ เข้าพาเลท [${defectPallet}]\n` +
-        (isDirectBJPick ? `- แร็ค BJ: ตัดเบิก ${pickedSacks} กระสอบ (${pickedWeight} kg)\n` : '') +
-        (openSackWeight > 0 ? `👉 สารเปิดค้างหน้าเตา: 1 กระสอบ (${openSackWeight} kg) ➔ เข้า RT-OPEN-01\n` : '') +
-        `\n*พร้อมส่งมอบใบนำงาน A4 ไปยังแผนก Packing*`;
-
-      if(!confirm(confirmMsg)) return;
-
-      const btn = document.getElementById('btn-submit-roast');
-      btn.innerText = "กำลังตัดสต๊อกและบันทึก...";
-      btn.disabled = true;
-
-      const payload = {
-        action: 'issue_roast_batch_super',
-        wo_number: woNum,
-        batch_no: woNum,
-        barcode_id: selectedReadyBean.barcode_id || selectedReadyBean.pallet_id,
-        bean_name: selectedReadyBean.item_name,
-        lot_code: lotCode,
-        is_direct_bj_pick: isDirectBJPick,
-        picked_sacks: pickedSacks,
-        picked_weight: pickedWeight,
-        open_sack_weight: parseFloat(openSackWeight),
-        green_weight: greenW,
-        presort_weight: preW,
-        postsort_weight: postW,
-        defect_weight: defectW,
-        defect_pallet: defectPallet,
-        dust_loss: dustLoss,
-        destination_location: destLocation,
-        roast_level: roastLevel,
-        color_1: document.getElementById('color_val_1').value || '-',
-        color_2: document.getElementById('color_val_2').value || '-',
-        color_3: document.getElementById('color_val_3').value || '-',
-        color_avg: colorAvg !== '-' ? colorAvg : '-',
-        ct_temp: document.getElementById('param_ct').value || '-',
-        tp_temp: document.getElementById('param_tp').value || '-',
-        ye_temp: document.getElementById('param_ye').value || '-',
-        ye_time: document.getElementById('param_ye_time').value || '-',
-        fc_temp: document.getElementById('param_fc').value || '-',
-        fc_time: document.getElementById('param_fc_time').value || '-',
-        sc_temp: document.getElementById('param_sc').value || '-',
-        drop_temp: document.getElementById('param_drop_temp').value || '-',
-        drop_time: document.getElementById('param_drop_time').value || '-',
-        total_time: document.getElementById('param_total_minutes').value || '-',
-        notes: document.getElementById('roast_notes').value || '-',
-        operator: localStorage.getItem('name') || "Roaster"
-      };
-
-      try {
-        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
-        const result = await res.json();
-        alert(result.message);
-
-        dailyRoastRecords.push({ green: greenW, post: postW, loss: rLoss });
-        updateDailyRoastSummary();
-
-        activeWOPool = activeWOPool.filter(w => w !== woNum);
-        saveActiveWOs();
-
-        addRoastHistoryRow(woNum, selectedReadyBean.item_name, lotCode, destLocation, postW, defectW, colorAvg);
-
-        document.getElementById('roast_wo_input').value = '';
-        document.getElementById('roast_barcode_input').value = '';
-        document.getElementById('roast_dest_location').value = '';
-        document.getElementById('roast_green_weight').value = '';
-        document.getElementById('roast_presort_weight').value = '';
-        document.getElementById('roast_postsort_weight').value = '';
-        document.getElementById('roast_defect_weight').value = '0.00';
-        document.getElementById('bj-pallet-pick-box').classList.add('hidden');
-        selectedReadyBean = null;
-
-        loadRoastingData();
-      } catch(e) {
-        alert("เชื่อมต่อไม่สำเร็จ");
-      } finally {
-        btn.innerText = "บันทึกจบงานคั่วและส่งต่อถังพักปลายทาง (Done)";
-        btn.disabled = false;
-      }
+    function openWOPrintModal() {
+      const wo = document.getElementById('wo_gen_number').value.trim().toUpperCase() || 'WO-R01';
+      document.getElementById('prt-wo-num').innerText = wo;
+      document.getElementById('prt-wo-bean').innerText = document.getElementById('wo_gen_bean').value || 'ตามหน้างาน';
+      document.getElementById('prt-wo-level').innerText = document.getElementById('wo_gen_level').value;
+      document.getElementById('prt-wo-date').innerText = new Date().toLocaleDateString('th-TH');
+      const qrEl = document.getElementById('print-wo-qr');
+      qrEl.innerHTML = '';
+      new QRCode(qrEl, { text: wo, width: 85, height: 85 });
+      document.getElementById('wo-print-modal').style.display = 'flex';
     }
 
-    function updateDailyRoastSummary() {
-      const count = dailyRoastRecords.length;
-      const greenSum = dailyRoastRecords.reduce((sum, r) => sum + r.green, 0);
-      const postSum = dailyRoastRecords.reduce((sum, r) => sum + r.post, 0);
-      const avgLoss = count > 0 ? (dailyRoastRecords.reduce((sum, r) => sum + r.loss, 0) / count).toFixed(2) : '0.00';
-
-      document.getElementById('kpi-roast-batches').innerText = `${count} แบทช์`;
-      document.getElementById('kpi-roast-green-weight').innerText = `${greenSum.toFixed(1)} kg`;
-      document.getElementById('kpi-roast-post-weight').innerText = `${postSum.toFixed(1)} kg`;
-      document.getElementById('kpi-roast-loss-avg').innerText = `${avgLoss}%`;
+    function closeWOPrintModal() {
+      document.getElementById('wo-print-modal').style.display = 'none';
     }
 
-    function addRoastHistoryRow(wo, name, lot, dest, post, defect, color) {
-      const tbody = document.getElementById('roast-history-tbody');
-      const tr = document.createElement('tr');
-      tr.className = "hover:bg-gray-50";
-      tr.innerHTML = `
-        <td class="py-2 px-3 font-mono font-bold text-black">${wo}</td>
-        <td class="py-2 px-3 font-bold text-black">${name}</td>
-        <td class="py-2 px-3 text-center font-mono font-bold text-black">${lot}</td>
-        <td class="py-2 px-3 text-center font-mono font-black text-black">${dest}</td>
-        <td class="py-2 px-3 text-right font-black text-black">${post.toFixed(2)} kg</td>
-        <td class="py-2 px-3 text-right text-gray-500 font-bold">${defect.toFixed(2)} kg</td>
-        <td class="py-2 px-3 text-center font-bold text-black">${color}</td>
-        <td class="py-2 px-3 text-center text-gray-500">${localStorage.getItem('name') || 'Roaster'}</td>
-      `;
-      if(tbody.children[0] && tbody.children[0].children.length === 1) tbody.innerHTML = '';
-      tbody.prepend(tr);
-    }
-
-    // 📷 CAMERA SCANNER
     function startScanner(targetInputId) {
       activeTargetInputId = targetInputId;
       document.getElementById('camera-modal').style.display = 'flex';
-
-      if (!html5QrScanner) {
-        html5QrScanner = new Html5Qrcode("scanner-view");
-      }
-
+      if (!html5QrScanner) html5QrScanner = new Html5Qrcode("scanner-view");
       html5QrScanner.start(
         { facingMode: "environment" },
         { fps: 10, qrbox: { width: 220, height: 220 } },
         (decodedText) => {
           if (activeTargetInputId) {
-            const val = decodedText.trim();
-            document.getElementById(activeTargetInputId).value = val;
-
-            if(activeTargetInputId === 'sift_pallet_id') {
-              onSiftPalletIdInputChanged();
-            } else if(activeTargetInputId === 'roast_barcode_input') {
-              onRoastBarcodeInputChanged();
-            }
+            document.getElementById(activeTargetInputId).value = decodedText.trim();
+            if (activeTargetInputId === 'roast_bean_barcode') onRoastBeanSourceChanged();
+            if (activeTargetInputId === 'sift_pallet_input') onSiftPalletChanged();
           }
           stopScanner();
         },
-        (error) => {}
-      ).catch(err => {
-        alert("กรุณาอนุญาตสิทธิ์การเข้าถึงกล้องครับ");
-        stopScanner();
-      });
+        () => {}
+      ).catch(() => { alert("กรุณาอนุญาตสิทธิ์การเข้าถึงกล้อง"); stopScanner(); });
     }
 
     function stopScanner() {
       if (html5QrScanner && html5QrScanner.isScanning) {
-        html5QrScanner.stop().then(() => {
-          document.getElementById('camera-modal').style.display = 'none';
-        }).catch(() => {
-          document.getElementById('camera-modal').style.display = 'none';
-        });
+        html5QrScanner.stop().then(() => { document.getElementById('camera-modal').style.display = 'none'; });
       } else {
         document.getElementById('camera-modal').style.display = 'none';
       }
