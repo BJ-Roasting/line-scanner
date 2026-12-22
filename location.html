@@ -3,451 +3,218 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>BJ Roaster - ตั้งค่าผังแร็ค & พิกัดจัดเก็บ</title>
+  <title>BJ Roaster ERP - พิกัดจัดเก็บ</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     ::-webkit-scrollbar { display: none; }
-    body { -ms-overflow-style: none; scrollbar-width: none; }
+    body { -ms-overflow-style: none; scrollbar-width: none; background-color: #F8FAFC; }
     .pb-safe { padding-bottom: env(safe-area-inset-bottom, 24px); }
-
-    /* 🌟 ระบบพิมพ์สติ๊กเกอร์ QR พิกัด 1 แผ่นถ้วนเป๊ะ 🌟 */
-    @page { size: auto; margin: 4mm; }
+    @page { size: A4 portrait; margin: 8mm; }
     @media print {
-      #app-layout, aside, #bottom-nav, .no-print, nav, button, header { display: none !important; }
+      #app-layout, #bottom-nav, .no-print { display: none !important; }
       html, body { background: white !important; margin: 0 !important; padding: 0 !important; width: 100% !important; overflow: visible !important; }
-      #qr-modal { display: block !important; position: static !important; width: 100% !important; padding: 0 !important; background: transparent !important; }
-      .qr-sticker-card {
-        width: 80mm !important; height: 60mm !important; page-break-inside: avoid !important; break-inside: avoid !important;
-        border: 2.5px solid #000 !important; margin: 0 auto !important; padding: 6mm !important; background: white !important;
-        box-sizing: border-box !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important;
-      }
+      #qr-print-modal { display: block !important; position: static !important; width: 100% !important; padding: 0 !important; background: transparent !important; }
+      .qr-grid-sheet { width: 194mm !important; margin: 0 auto !important; }
+      .qr-card { page-break-inside: avoid !important; break-inside: avoid !important; }
     }
   </style>
 </head>
-<body class="bg-white text-black font-sans antialiased selection:bg-gray-200">
-
+<body class="text-slate-800 font-sans antialiased selection:bg-emerald-100">
   <div id="app-layout" class="flex min-h-screen">
-    
-    <!-- 💻 Sidebar Desktop (4 เมนูมาตรฐาน สะอาด คลีน) -->
-    <aside class="hidden md:flex flex-col w-64 fixed left-0 top-0 h-screen bg-white border-r border-gray-200 pt-7 pb-6 px-4 z-40 shadow-sm no-print">
-      <div class="px-2 mb-7">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 bg-black text-white font-black flex items-center justify-center rounded-lg text-sm tracking-tighter">BJ</div>
-          <div>
-            <h2 class="text-sm font-black text-black tracking-tight leading-none">BJ ROASTER</h2>
-            <span class="text-[9px] font-bold text-gray-400 uppercase tracking-widest block mt-0.5">ROASTERY & WMS</span>
-          </div>
-        </div>
+    <aside class="hidden md:flex flex-col w-64 fixed left-0 top-0 h-screen bg-white border-r border-slate-200 pt-5 pb-4 px-3.5 z-40 no-print">
+      <div class="px-2 mb-6 flex items-center gap-2.5">
+        <div class="w-9 h-9 bg-emerald-700 text-white rounded-xl flex items-center justify-center shadow-sm"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" /></svg></div>
+        <div><span class="text-sm font-black text-slate-900 block leading-none">BJ ROASTER</span><span class="text-[10px] font-bold text-emerald-700 uppercase tracking-widest mt-0.5 block">ERP & WMS</span></div>
       </div>
-
-      <div class="flex-1 space-y-6 overflow-y-auto">
+      <div class="flex-1 space-y-5 overflow-y-auto pr-1">
+        <div><a href="index.html" class="flex items-center gap-3 text-slate-600 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2.5 rounded-xl font-semibold text-xs transition"><svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" /></svg>แดชบอร์ดภาพรวม</a></div>
         <div>
-          <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest px-3 mb-2">การปฏิบัติการ</p>
-          <nav class="space-y-1">
-            <a href="index.html" class="flex items-center gap-3 text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg font-bold text-xs transition">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg> หน้าแรก
-            </a>
-            <a href="planner.html" class="flex items-center gap-3 text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg font-bold text-xs transition">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.78.929l-.15.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg> ทำงาน
-            </a>
-            <a href="stock.html" class="flex items-center gap-3 bg-black text-white px-3 py-2 rounded-lg font-bold text-xs transition shadow-sm">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg> สต๊อกสินค้า
-            </a>
-            <a href="report.html" class="flex items-center gap-3 text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg font-bold text-xs transition">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg> รายงาน
-            </a>
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-1.5">สายการผลิต</p>
+          <nav class="space-y-0.5 text-xs font-semibold text-slate-600">
+            <a href="planner.html" class="flex items-center gap-3 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl transition">วางแผนและออเดอร์</a>
+            <a href="wip.html" class="flex items-center gap-3 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl transition">เบิกคั่วและร่อนสาร</a>
+            <a href="packing.html" class="flex items-center gap-3 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl transition">บรรจุสินค้า</a>
+            <a href="shipping.html" class="flex items-center gap-3 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl transition">จัดส่งสินค้า</a>
           </nav>
         </div>
-
         <div>
-          <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest px-3 mb-2">การจัดการระบบ</p>
-          <nav class="space-y-1">
-            <a href="profile.html" class="flex items-center gap-3 text-gray-500 hover:text-black hover:bg-gray-100 px-3 py-2 rounded-lg font-bold text-xs transition">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg> โปรไฟล์
-            </a>
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-1.5">คลังสินค้าและวัตถุดิบ</p>
+          <nav class="space-y-0.5 text-xs font-semibold text-slate-600">
+            <a href="inbound.html" class="flex items-center gap-3 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl transition">รับสินค้าเข้า</a>
+            <a href="stock.html" class="flex items-center gap-3 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl transition">สต๊อกและผังแร็ค</a>
+            <a href="location.html" class="flex items-center gap-3 bg-emerald-50 text-emerald-800 border-l-4 border-emerald-700 px-3 py-2.5 rounded-r-xl font-bold transition">พิกัดจัดเก็บ</a>
+            <a href="item_master.html" class="flex items-center gap-3 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl transition">ฐานข้อมูลสารกาแฟ</a>
           </nav>
         </div>
-      </div>
-
-      <div class="pt-4 border-t border-gray-100">
-        <button onclick="handleLogout()" class="w-full flex items-center gap-3 text-gray-400 hover:text-black hover:bg-gray-50 px-3 py-2 rounded-lg font-bold text-xs transition cursor-pointer">
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" /></svg> ออกจากระบบ
-        </button>
+        <div>
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-1.5">รายงานและระบบ</p>
+          <nav class="space-y-0.5 text-xs font-semibold text-slate-600">
+            <a href="report.html" class="flex items-center gap-3 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl transition">รายงานสรุปผลผลิต</a>
+            <a href="profile.html" class="flex items-center gap-3 hover:text-emerald-800 hover:bg-slate-50 px-3 py-2 rounded-xl transition">บัญชีและระบบ</a>
+          </nav>
+        </div>
       </div>
     </aside>
 
-    <main class="w-full md:ml-64 relative flex flex-col min-h-screen">
-      <div class="p-4 md:p-8 pb-32 space-y-6 max-w-5xl">
-        
-        <!-- Header -->
-        <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3 border-b border-gray-100 pb-4 no-print">
+    <main class="w-full md:ml-64 flex flex-col min-h-screen">
+      <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 md:px-8 py-3 flex items-center justify-between gap-4 no-print">
+        <div class="flex items-center gap-3 flex-1 max-w-md">
+          <div class="w-8 h-8 bg-emerald-700 text-white rounded-lg flex md:hidden items-center justify-center font-black text-xs">BJ</div>
+          <input type="text" id="loc_search" oninput="renderLocTable()" placeholder="ค้นหาพิกัด เช่น BJI01A หรือ RT-REST..." class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:border-emerald-700 focus:outline-none">
+        </div>
+        <button onclick="openPrintQRModal()" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold shadow-sm cursor-pointer">พิมพ์ป้าย QR พิกัดที่เลือก</button>
+      </header>
+
+      <div class="p-4 md:p-8 pb-32 max-w-7xl w-full space-y-6 no-print">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 class="text-xl font-black text-black tracking-tight">ตั้งค่าผังแร็ค & พิกัดจัดเก็บ</h1>
-            <p class="text-xs text-gray-400">จัดการช่องแร็คเหล็กและพิกัดทำงานบนพื้นโรงคั่ว (Floor Staging)</p>
+            <h1 class="text-xl font-black text-slate-900">จัดการพิกัดจัดเก็บและพิมพ์ป้าย QR</h1>
+            <p class="text-xs text-slate-500">สร้างผังแร็คอัตโนมัติ เพิ่มถังพักหมุนเวียน และพิมพ์สติ๊กเกอร์ติดชั้นวาง</p>
           </div>
-          <button onclick="window.location.href='stock.html'" class="bg-black text-white font-bold px-4 py-2 rounded-lg text-xs hover:bg-gray-800 transition cursor-pointer self-start sm:self-auto">
-            ดูภาพรวมสต๊อก ➔
-          </button>
-        </div>
-
-        <!-- 🌟 การ์ดที่ 1: สร้างแร็คมาตรฐานอัตโนมัติ (BJ 65 ช่อง & RT 8 ช่อง) 🌟 -->
-        <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm space-y-4 no-print">
-          <div class="border-b border-gray-100 pb-2 flex justify-between items-center">
-            <div>
-              <h2 class="text-sm font-black text-black">1. สร้างแร็คมาตรฐานอัตโนมัติ</h2>
-              <p class="text-[11px] text-gray-400">สร้างผังแร็คประจำคลังสินค้า ไม่สร้างซ้ำหากมีอยู่แล้วในระบบ</p>
-            </div>
-            <span class="text-xs font-mono font-bold bg-gray-100 text-black px-2.5 py-1 rounded">รวม 73 ช่อง</span>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-            <!-- ปุ่มสร้างแร็ค BJ 65 ช่อง -->
-            <div class="p-4 bg-gray-50 rounded-xl border border-gray-200 flex flex-col justify-between space-y-3">
-              <div>
-                <span class="text-xs font-black text-black block">คลังใหญ่ BJ (65 ช่อง)</span>
-                <p class="text-[11px] text-gray-400 mt-0.5">BJI01A ถึง BJI05M รวม 5 ชั้น x 13 ช่อง (A-M)</p>
-              </div>
-              <button type="button" onclick="generateBJIRacksAction()" id="btn-gen-bji" class="w-full bg-black hover:bg-gray-800 text-white font-bold py-2.5 rounded-lg text-xs transition cursor-pointer active:scale-95">
-                สร้างผังแร็ค BJ (65 ช่อง)
-              </button>
-            </div>
-
-            <!-- 🌟 ปุ่มสร้างแร็ค RT 8 ช่อง (อัปเดตข้อความเป็น 8 ช่องเรียบร้อย) 🌟 -->
-            <div class="p-4 bg-gray-50 rounded-xl border-2 border-black flex flex-col justify-between space-y-3">
-              <div>
-                <span class="text-xs font-black text-black block">คลังโรงคั่ว RT (8 ช่อง)</span>
-                <p class="text-[11px] text-gray-400 mt-0.5">RTA01A ถึง RTA02D รวม 8 ช่อง (2 ชั้น x 4 ช่อง A-D)</p>
-              </div>
-              <button type="button" onclick="generateRTRacksAction()" id="btn-gen-rt" class="w-full bg-black hover:bg-gray-800 text-white font-bold py-2.5 rounded-lg text-xs transition cursor-pointer active:scale-95">
-                สร้างผังแร็ค RT (8 ช่อง)
-              </button>
-            </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="runLocAction('generate_bj_racks_65')" class="px-3 py-2 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold cursor-pointer">สร้างแร็ค BJ 65 ช่อง</button>
+            <button onclick="runLocAction('generate_rt_racks_8')" class="px-3 py-2 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold cursor-pointer">สร้างแร็ค RT 8 ช่อง</button>
+            <button onclick="runLocAction('generate_floor_staging_points')" class="px-3 py-2 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold cursor-pointer">สร้างจุด Staging</button>
           </div>
         </div>
 
-        <!-- 🌟 การ์ดที่ 2: สร้างถังทำงานและพิกัดบนพื้นรันเลขอัตโนมัติ (Floor Staging) 🌟 -->
-        <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm space-y-4 no-print">
-          <div class="border-b border-gray-100 pb-2">
-            <h2 class="text-sm font-black text-black">2. สร้างถังทำงานและพิกัดบนพื้น (Dynamic Floor Staging)</h2>
-            <p class="text-[11px] text-gray-400">สร้างถังร่อนแยกขนาด, ถังพักคลายก๊าซ, ถัง Defect หรือชั้นวางพักถุงกาแฟรันเลข</p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end pt-1">
-            <div class="sm:col-span-2">
-              <label class="block text-xs font-bold text-gray-700 mb-1">คำนำหน้าพิกัด *</label>
-              <input type="text" id="custom_prefix_input" value="RT-PACK-" placeholder="เช่น RT-PACK-, RT-SIFT-L-, RT-REST-" class="w-full px-3 py-2 border-2 border-black rounded-lg font-mono font-black text-black uppercase text-xs focus:outline-none">
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">จำนวนจุด/ถัง *</label>
-              <input type="number" id="custom_count_input" value="10" min="1" max="50" class="w-full px-3 py-2 border-2 border-black rounded-lg font-black text-black text-center text-xs focus:outline-none">
-            </div>
-
-            <div>
-              <button type="button" onclick="createCustomLocationsAction()" id="btn-gen-custom" class="w-full bg-black hover:bg-gray-800 text-white font-bold py-2.5 rounded-lg text-xs transition cursor-pointer active:scale-95">
-                สร้างพิกัดรันเลข
-              </button>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- ฟอร์มเพิ่มพิกัด -->
+          <div class="lg:col-span-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4 text-xs">
+            <h2 class="text-sm font-black text-slate-900 border-b border-slate-100 pb-2">เพิ่มพิกัดจัดเก็บใหม่</h2>
+            <div class="space-y-3">
+              <div><label class="block font-bold text-slate-700 mb-1">รหัสพิกัด</label><input type="text" id="new_loc_id" placeholder="เช่น RT-REST-03" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono font-bold uppercase focus:border-emerald-700 focus:outline-none"></div>
+              <div><label class="block font-bold text-slate-700 mb-1">โซน</label><select id="new_loc_zone" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold bg-white"><option value="RT-STAGE">จุดทำงานโรงคั่ว</option><option value="RT-PACK">ชั้นวางสินค้าสำเร็จรูป</option><option value="BJ-MAIN">คลังใหญ่ BJ</option></select></div>
+              <div><label class="block font-bold text-slate-700 mb-1">รายละเอียด</label><input type="text" id="new_loc_desc" placeholder="คำอธิบายพิกัด" class="w-full px-3 py-2 border border-slate-300 rounded-xl"></div>
+              <button onclick="saveCustomLocation()" class="w-full py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl cursor-pointer">บันทึกพิกัดใหม่</button>
             </div>
           </div>
 
-          <!-- ตัวอย่างปุ่มคีย์ลัดสำหรับพิกัดยอดนิยม -->
-          <div class="pt-2 border-t border-gray-100 space-y-1.5 text-xs">
-            <span class="text-[10px] font-bold text-gray-400 uppercase">คีย์ลัดสร้างพิกัดยอดนิยม (คลิกเพื่อใส่คำนำหน้า):</span>
-            <div class="flex flex-wrap gap-1.5 pt-0.5">
-              <button type="button" onclick="setQuickPrefix('RT-PACK-', 10)" class="px-2.5 py-1 bg-gray-100 hover:bg-black hover:text-white rounded text-[11px] font-mono transition">RT-PACK- (10 ช่องชั้นวาง)</button>
-              <button type="button" onclick="setQuickPrefix('RT-REST-', 5)" class="px-2.5 py-1 bg-gray-100 hover:bg-black hover:text-white rounded text-[11px] font-mono transition">RT-REST- (5 ถังพัก)</button>
-              <button type="button" onclick="setQuickPrefix('RT-DEFECT-', 3)" class="px-2.5 py-1 bg-gray-100 hover:bg-black hover:text-white rounded text-[11px] font-mono transition">RT-DEFECT- (3 ถังขยะ)</button>
-              <button type="button" onclick="setQuickPrefix('RT-OPEN-', 3)" class="px-2.5 py-1 bg-gray-100 hover:bg-black hover:text-white rounded text-[11px] font-mono transition">RT-OPEN- (3 ถังสารเปิด)</button>
-              <button type="button" onclick="setQuickPrefix('RT-SIFT-L-', 5)" class="px-2.5 py-1 bg-gray-100 hover:bg-black hover:text-white rounded text-[11px] font-mono transition">RT-SIFT-L- (5 ถังเบอร์ใหญ่)</button>
+          <!-- ตารางพิกัดทั้งหมด -->
+          <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-4 border-b border-slate-100 flex justify-between items-center text-xs">
+              <span class="font-black text-slate-900">รายการพิกัดทั้งหมด <b id="loc-total-count" class="text-emerald-700">0</b> จุด</span>
+              <button onclick="toggleAllCheckboxes()" class="text-emerald-700 font-bold hover:underline cursor-pointer">เลือกทั้งหมดในหน้านี้</button>
+            </div>
+            <div class="overflow-x-auto max-h-[500px]">
+              <table class="min-w-full text-xs">
+                <thead class="bg-slate-50 text-slate-500 border-b border-slate-200 sticky top-0">
+                  <tr>
+                    <th class="py-2.5 px-3 text-center w-10">เลือก</th>
+                    <th class="py-2.5 px-3 text-left font-bold">รหัสพิกัด</th>
+                    <th class="py-2.5 px-3 text-left font-bold">โซน</th>
+                    <th class="py-2.5 px-3 text-left font-bold">รายละเอียด</th>
+                    <th class="py-2.5 px-3 text-center font-bold">สถานะ</th>
+                  </tr>
+                </thead>
+                <tbody id="loc-tbody" class="divide-y divide-slate-100"></tbody>
+              </table>
             </div>
           </div>
         </div>
-
-        <!-- 🌟 ตารางรายชื่อพิกัดทั้งหมดในระบบ 🌟 -->
-        <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden p-5 space-y-3 no-print">
-          <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-gray-100 pb-3">
-            <div>
-              <h3 class="font-bold text-black text-sm">รายการพิกัดทั้งหมดในระบบ</h3>
-              <p class="text-[11px] text-gray-400">ค้นหาพิกัด สั่งพิมพ์ป้าย QR Code หรือลบพิกัดที่ไม่ได้ใช้งาน</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <input type="text" id="locSearchInput" onkeyup="filterLocationsTable()" placeholder="ค้นหารหัสพิกัด เช่น RTA, RT-PACK..." class="px-3 py-1.5 border border-gray-300 rounded-lg text-xs w-56 focus:border-black focus:outline-none">
-              <span id="loc-total-badge" class="text-xs font-bold bg-gray-100 text-black px-2.5 py-1 rounded-lg">0 พิกัด</span>
-            </div>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="min-w-full text-xs">
-              <thead class="bg-gray-50 text-gray-500 border-b border-gray-200">
-                <tr>
-                  <th class="py-2.5 px-3 text-left font-bold">รหัสพิกัด (Location Code)</th>
-                  <th class="py-2.5 px-3 text-center font-bold">โซน</th>
-                  <th class="py-2.5 px-3 text-center font-bold">ประเภท</th>
-                  <th class="py-2.5 px-3 text-center font-bold">สถานะ</th>
-                  <th class="py-2.5 px-3 text-center font-bold">จัดการ</th>
-                </tr>
-              </thead>
-              <tbody id="locations-tbody" class="text-black divide-y divide-gray-100">
-                <tr><td colspan="5" class="py-6 text-center text-gray-400">กำลังโหลดรายการพิกัด...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
       </div>
     </main>
   </div>
 
-  <!-- 🖨️ MODAL พิมพ์สติ๊กเกอร์ QR Code ป้ายพิกัด (พิมพ์ 1 แผ่นถ้วนเป๊ะ) -->
-  <div id="qr-modal" style="display: none;" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex-col overflow-y-auto p-4 md:p-8">
-    <div class="max-w-xs w-full mx-auto bg-black text-white p-3 rounded-xl mb-4 shadow-2xl flex justify-between items-center no-print sticky top-2 z-50 border border-gray-700">
-      <span class="text-xs font-bold">พรีวิวป้ายพิกัด QR Code</span>
+  <!-- MODAL พิมพ์สติ๊กเกอร์ QR พิกัด -->
+  <div id="qr-print-modal" style="display: none;" class="fixed inset-0 bg-slate-900/80 z-50 flex-col overflow-y-auto p-4 md:p-8">
+    <div class="max-w-[194mm] w-full mx-auto bg-emerald-900 text-white p-3 rounded-xl mb-4 flex justify-between items-center no-print sticky top-2">
+      <span class="text-xs font-bold">พรีวิวป้ายคิวอาร์โค้ดพิกัด A4</span>
       <div class="flex gap-2">
-        <button type="button" onclick="window.print()" class="bg-white hover:bg-gray-100 text-black font-black px-4 py-1.5 rounded-lg text-xs transition cursor-pointer active:scale-95">สั่งพิมพ์</button>
-        <button type="button" onclick="closeQRModal()" class="bg-gray-800 text-gray-300 px-3 py-1.5 rounded-lg text-xs cursor-pointer">ปิด</button>
+        <button onclick="window.print()" class="bg-white text-emerald-900 font-black px-4 py-1.5 rounded-lg text-xs cursor-pointer">สั่งพิมพ์ A4</button>
+        <button onclick="document.getElementById('qr-print-modal').style.display='none'" class="bg-emerald-800 text-white px-3 py-1.5 rounded-lg text-xs cursor-pointer">ปิด</button>
       </div>
     </div>
-
-    <!-- บัตรสติ๊กเกอร์ขนาด 80x60 mm -->
-    <div class="qr-sticker-card shadow-2xl border-2 border-black bg-white rounded-xl p-4 mx-auto text-black flex flex-col justify-between items-center text-center space-y-2">
-      <div class="border-b-2 border-black pb-1 w-full">
-        <span class="text-[9px] font-black uppercase tracking-widest text-gray-500 block">BJ ROASTER WMS</span>
-        <h3 class="text-xl font-mono font-black text-black leading-none mt-0.5" id="qr-label-code">RTA01A</h3>
-      </div>
-
-      <div id="qr-box-container" class="p-1 bg-white border-2 border-black rounded"></div>
-
-      <div class="w-full pt-1 border-t border-gray-300 flex justify-between items-center text-[9px] font-bold text-gray-500">
-        <span id="qr-label-zone">โซน: RT</span>
-        <span id="qr-label-type">Rack</span>
-      </div>
-    </div>
+    <div id="qr-grid-sheet" class="qr-grid-sheet bg-white p-4 grid grid-cols-3 gap-3 mx-auto rounded-lg"></div>
   </div>
 
-  <!-- 📱 Bottom Navigation มือถือ -->
-  <div id="bottom-nav" class="fixed bottom-0 w-full bg-white border-t border-gray-200 pb-safe z-50 md:hidden shadow-lg no-print">
-    <div class="flex justify-around items-center pt-2.5 pb-1 px-1">
-      <div onclick="window.location.href='index.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 hover:text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg><span class="text-[10px] font-medium">หน้าแรก</span>
-      </div>
-      <div onclick="window.location.href='planner.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 hover:text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.78.929l-.15.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg><span class="text-[10px] font-medium">ทำงาน</span>
-      </div>
-      <div onclick="window.location.href='stock.html'" class="flex flex-col items-center justify-center w-[20%] text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg><span class="text-[10px] font-bold">สต๊อก</span>
-      </div>
-      <div onclick="window.location.href='report.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 hover:text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg><span class="text-[10px] font-medium">รายงาน</span>
-      </div>
-      <div onclick="window.location.href='profile.html'" class="flex flex-col items-center justify-center w-[20%] text-gray-400 hover:text-black cursor-pointer">
-        <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg><span class="text-[10px] font-medium">โปรไฟล์</span>
-      </div>
+  <!-- Mobile Bottom Nav -->
+  <div id="bottom-nav" class="fixed bottom-0 w-full bg-white border-t border-slate-200 pb-safe z-50 md:hidden shadow-lg no-print">
+    <div class="flex justify-around items-center pt-2.5 pb-1 text-[10px]">
+      <div onclick="window.location.href='index.html'" class="w-[20%] text-center text-slate-400">หน้าแรก</div>
+      <div onclick="window.location.href='planner.html'" class="w-[20%] text-center text-slate-400">วางแผน</div>
+      <div onclick="window.location.href='stock.html'" class="w-[20%] text-center text-slate-400">สต๊อก</div>
+      <div onclick="window.location.href='location.html'" class="w-[20%] text-center text-emerald-700 font-bold">พิกัด</div>
+      <div onclick="window.location.href='report.html'" class="w-[20%] text-center text-slate-400">รายงาน</div>
     </div>
   </div>
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxQywqP4da0BYdt_dHQtQl-kYlvGxmdJWNA59oqnZ_AM7SRyEESbMd73UD3Xx6VffQ/exec";
-    let allLocations = [];
-    let inventoryData = [];
+    let locationsList = [];
+    let allChecked = false;
 
-    function handleLogout() {
-      if(confirm("ต้องการออกจากระบบใช่หรือไม่?")) {
-        localStorage.clear();
-        window.location.href='index.html';
-      }
-    }
-
-    window.onload = function() {
-      loadInitialData();
-    };
-
-    async function loadInitialData() {
-      await Promise.all([loadLocations(), loadInventory()]);
-      renderLocationsTable(allLocations);
-    }
+    document.addEventListener('DOMContentLoaded', loadLocations);
 
     async function loadLocations() {
       try {
         const res = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: 'get_locations' }) });
         const result = await res.json();
-        if(result.success && result.data) {
-          allLocations = result.data;
-          document.getElementById('loc-total-badge').innerText = `${allLocations.length} พิกัด`;
+        if (result.success && result.data) {
+          locationsList = result.data;
+          renderLocTable();
         }
-      } catch(e) {}
+      } catch (e) {}
     }
 
-    async function loadInventory() {
-      try {
-        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: 'get_inventory' }) });
-        const result = await res.json();
-        if(result.success && result.data) {
-          inventoryData = result.data;
-        }
-      } catch(e) {}
+    function renderLocTable() {
+      const q = document.getElementById('loc_search').value.trim().toLowerCase();
+      const filtered = q ? locationsList.filter(l => l.location_id.toLowerCase().includes(q) || l.zone.toLowerCase().includes(q)) : locationsList;
+      document.getElementById('loc-total-count').innerText = filtered.length;
+      document.getElementById('loc-tbody').innerHTML = filtered.map(l => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 text-center"><input type="checkbox" class="loc-chk accent-emerald-700 w-3.5 h-3.5" value="${l.location_id}" data-desc="${l.description}"></td>
+          <td class="py-2 px-3 font-mono font-bold text-emerald-700">${l.location_id}</td>
+          <td class="py-2 px-3 font-semibold text-slate-600">${l.zone}</td>
+          <td class="py-2 px-3 text-slate-600">${l.description}</td>
+          <td class="py-2 px-3 text-center"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>พร้อมใช้</span></td>
+        </tr>`).join('');
     }
 
-    // 🌟 สร้างแร็ค BJ 65 ช่อง 🌟
-    async function generateBJIRacksAction() {
-      if(!confirm("ยืนยันสร้างผังแร็คคลังใหญ่ BJ (65 ช่อง: BJI01A - BJI05M)?")) return;
-      const btn = document.getElementById('btn-gen-bji');
-      btn.innerText = "กำลังสร้าง...";
-      btn.disabled = true;
+    function toggleAllCheckboxes() {
+      allChecked = !allChecked;
+      document.querySelectorAll('.loc-chk').forEach(c => c.checked = allChecked);
+    }
 
+    async function runLocAction(action) {
+      if (!confirm("ยืนยันการสร้างผังพิกัดอัตโนมัติในฐานข้อมูลใช่หรือไม่?")) return;
       try {
-        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: 'generate_bji_racks' }) });
+        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action }) });
         const result = await res.json();
         alert(result.message);
-        loadInitialData();
-      } catch(e) {
-        alert("เชื่อมต่อไม่สำเร็จ");
-      } finally {
-        btn.innerText = "สร้างผังแร็ค BJ (65 ช่อง)";
-        btn.disabled = false;
-      }
+        loadLocations();
+      } catch (e) { alert("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้"); }
     }
 
-    // 🌟 สร้างแร็ค RT 8 ช่อง (อัปเดตเป็น 8 ช่องเรียบร้อย) 🌟
-    async function generateRTRacksAction() {
-      if(!confirm("ยืนยันสร้างผังแร็คคลัง RT (8 ช่อง: RTA01A - RTA02D)?")) return;
-      const btn = document.getElementById('btn-gen-rt');
-      btn.innerText = "กำลังสร้าง...";
-      btn.disabled = true;
-
-      try {
-        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: 'generate_rt_racks' }) });
-        const result = await res.json();
-        alert(result.message);
-        loadInitialData();
-      } catch(e) {
-        alert("เชื่อมต่อไม่สำเร็จ");
-      } finally {
-        btn.innerText = "สร้างผังแร็ค RT (8 ช่อง)";
-        btn.disabled = false;
-      }
-    }
-
-    // 🌟 สร้างพิกัดถังร่อน / จุดจอดรันเลข 🌟
-    async function createCustomLocationsAction() {
-      const prefix = document.getElementById('custom_prefix_input').value.trim().toUpperCase();
-      const count = parseInt(document.getElementById('custom_count_input').value) || 1;
-
-      if(!prefix) return alert("กรุณาระบุคำนำหน้าพิกัด เช่น RT-PACK-");
-
-      if(!confirm(`ยืนยันสร้างพิกัด [${prefix}] จำนวน ${count} จุด?`)) return;
-
-      const btn = document.getElementById('btn-gen-custom');
-      btn.innerText = "กำลังสร้าง...";
-      btn.disabled = true;
-
+    async function saveCustomLocation() {
+      const id = document.getElementById('new_loc_id').value.trim().toUpperCase();
+      if (!id) return alert("กรุณาระบุรหัสพิกัด");
       try {
         const res = await fetch(API_URL, {
           method: "POST",
-          body: JSON.stringify({
-            action: 'add_custom_locations',
-            prefix: prefix,
-            count: count,
-            zone: 'RT',
-            type: 'Floor Staging'
-          })
+          body: JSON.stringify({ action: 'save_locations', location_id: id, zone: document.getElementById('new_loc_zone').value, level: 'Custom', description: document.getElementById('new_loc_desc').value || id, max_weight: 1000 })
         });
         const result = await res.json();
         alert(result.message);
-        loadInitialData();
-      } catch(e) {
-        alert("เชื่อมต่อไม่สำเร็จ");
-      } finally {
-        btn.innerText = "สร้างพิกัดรันเลข";
-        btn.disabled = false;
-      }
+        document.getElementById('new_loc_id').value = '';
+        loadLocations();
+      } catch (e) { alert("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้"); }
     }
 
-    function setQuickPrefix(prefix, count) {
-      document.getElementById('custom_prefix_input').value = prefix;
-      document.getElementById('custom_count_input').value = count;
-    }
-
-    // แสดงตารางพิกัด
-    function renderLocationsTable(list) {
-      const tbody = document.getElementById('locations-tbody');
-      if(list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-gray-400">ไม่พบข้อมูลพิกัด</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = list.map(loc => {
-        const itemInLoc = inventoryData.find(i => i.location === loc.name && i.status === 'Active' && parseFloat(i.weight_current) > 0);
-        const isOccupied = !!itemInLoc;
-
-        return `
-          <tr class="hover:bg-gray-50 transition">
-            <td class="py-2.5 px-3 font-mono font-black text-black text-sm">${loc.name}</td>
-            <td class="py-2.5 px-3 text-center text-gray-600 font-semibold">${loc.name.startsWith('BJI') ? 'BJ' : 'RT'}</td>
-            <td class="py-2.5 px-3 text-center text-gray-500">${loc.type || 'Rack'}</td>
-            <td class="py-2.5 px-3 text-center">
-              <span class="px-2.5 py-0.5 rounded text-[10px] font-bold ${isOccupied ? 'bg-black text-white' : 'bg-gray-100 text-gray-500 border border-gray-200'}">
-                ${isOccupied ? `มีของ (${parseFloat(itemInLoc.weight_current).toFixed(1)} kg)` : 'ว่าง'}
-              </span>
-            </td>
-            <td class="py-2.5 px-3 text-center">
-              <div class="flex justify-center items-center gap-1.5">
-                <button type="button" onclick="printQRLabel('${loc.name}', '${loc.name.startsWith('BJI') ? 'BJ' : 'RT'}', '${loc.type || 'Rack'}')" class="px-2.5 py-1 bg-white hover:bg-gray-100 text-black border border-gray-300 rounded text-xs font-bold transition cursor-pointer">
-                  🖨️ พิมพ์ QR
-                </button>
-                <button type="button" onclick="deleteLocationAction('${loc.name}')" class="px-2 py-1 bg-gray-100 hover:bg-black hover:text-white text-gray-500 rounded text-xs font-bold transition cursor-pointer" title="ลบพิกัดนี้">
-                  ✕
-                </button>
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function filterLocationsTable() {
-      const q = document.getElementById('locSearchInput').value.toLowerCase().trim();
-      const filtered = allLocations.filter(l => 
-        l.name.toLowerCase().includes(q) ||
-        (l.type && l.type.toLowerCase().includes(q))
-      );
-      renderLocationsTable(filtered);
-    }
-
-    // ลบพิกัด
-    async function deleteLocationAction(code) {
-      if(!confirm(`ต้องการลบพิกัด [${code}] ออกจากระบบใช่หรือไม่?\n\n*หมายเหตุ: หากยังมีสินค้าตกค้างอยู่ในพิกัดนี้ ระบบจะไม่อนุญาตให้ลบ*`)) return;
-
-      try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          body: JSON.stringify({ action: 'delete_location', location_code: code })
-        });
-        const result = await res.json();
-        alert(result.message);
-        loadInitialData();
-      } catch(e) {
-        alert("เชื่อมต่อไม่สำเร็จ");
-      }
-    }
-
-    // 🖨️ พิมพ์สติ๊กเกอร์ QR Code 1 แผ่นถ้วนเป๊ะ
-    function printQRLabel(code, zone, type) {
-      document.getElementById('qr-label-code').innerText = code;
-      document.getElementById('qr-label-zone').innerText = `โซน: ${zone}`;
-      document.getElementById('qr-label-type').innerText = type;
-
-      const qrContainer = document.getElementById('qr-box-container');
-      qrContainer.innerHTML = '';
-      if(typeof QRCode !== 'undefined') {
-        new QRCode(qrContainer, { text: code, width: 120, height: 120, correctLevel: QRCode.CorrectLevel.H });
-      }
-
-      document.getElementById('qr-modal').style.display = 'flex';
-    }
-
-    function closeQRModal() {
-      document.getElementById('qr-modal').style.display = 'none';
+    function openPrintQRModal() {
+      const selected = Array.from(document.querySelectorAll('.loc-chk:checked')).map(c => ({ id: c.value, desc: c.dataset.desc }));
+      if (selected.length === 0) return alert("กรุณาติ๊กเลือกพิกัดที่ต้องการพิมพ์อย่างน้อย 1 รายการ");
+      const sheet = document.getElementById('qr-grid-sheet');
+      sheet.innerHTML = '';
+      selected.forEach((loc, i) => {
+        const card = document.createElement('div');
+        card.className = "qr-card border-2 border-black p-4 rounded-xl flex flex-col items-center text-center space-y-2";
+        card.innerHTML = `<div id="lqr-${i}" class="p-1 bg-white"></div><b class="font-mono text-lg font-black">${loc.id}</b><span class="text-[10px] text-gray-600">${loc.desc}</span>`;
+        sheet.appendChild(card);
+        setTimeout(() => new QRCode(document.getElementById(`lqr-${i}`), { text: loc.id, width: 95, height: 95 }), 20);
+      });
+      document.getElementById('qr-print-modal').style.display = 'flex';
     }
   </script>
 </body>
